@@ -1,8 +1,20 @@
 This page defines the current language being used to describe elements of the DAQ Application Framework.
 
 * **DAQ System**: A set of DAQ Applications working in concert to perform the functions needed to effect data acquisition.
-* **DAQ Application**: A single unit of the DAQ System. DAQ Applications perform a defined set of tasks based on their configured User Modules.
+* **DAQ Application**: A single unit (executable program?) of the DAQ System. DAQ Applications perform a defined set of tasks based on their configured User Modules.
 * **User Module**: A distinct set of code which performs a specific task. Implemented by users, will be loaded into a DAQ Application. Can load plugins. Connected to other User Modules within a DAQ Application via queues.
-* **Plugin**: A piece of code provided by the toolkit, characterized by a specific interface, to perform a single task. Multiple plugins with different implementations can exist for a single interface. Users of plugins should be shielded from any implementation details.
-* **Queue**: A class which transports data between User Modules within a DAQ Application. May provide a queue-like interface or random access.
-* **Interface**: As in C++, a defined set of methods which must be implemented.
+* **Plugin**: A piece of code provided by the toolkit (bv: I'm confused, "plugins" are user provided), characterized by a specific interface, to perform a single task. Multiple plugins with different implementations can exist for a single interface. Users of plugins should be shielded from any implementation details.
+* **Plugin(bv)** a shared library containing **Components**
+* **Component** an implementation of one or more **Interfaces**
+* **Factory** a method to instantiate and later look up a *Component* via its *Interface* C++ type a *component type name* and an *instance name*
+* **Component Type Name** string data (not code) identifying a *Component*, may be the C++ type name or another
+* **Component Instance Name** string data identifying one instantiation of a component
+* **Queue**: A class which transports data between User Modules within a DAQ Application. May provide a queue-like interface or random access. (bv: I think we need a different term, a queue is both more and less than this, also transport involves much more than a single class)
+* **Interface**: A pure abstract base class.
+* **Data Flow Programming**: (DFP) a paradigm to describe a larger system as a graph in terms of data transformation nodes and data transportation edges
+* **DFP Node**: a unit of code with an identifier (name) unique in the system with zero or more **DFP Ports**
+* **DFP Port**: an identified point on a **DFP Node** which may produce or accept DFP data message (or both).  It typically as a **Socket**
+* **DFP Edge**: a data transport conduit between two **DFP Ports**
+* **Socket**: the endpoints of a *DFP Edge*, each associated with a **DFP Port**.  An application may `send()` a message to a **Socket** and it may `recv()` a message from a **Socket** (eg: BSD sockets, ZeroMQ sockets)
+* **Transport**: act of transmitting a message between a **Socket** `send()` to another **Socket** `recv()`, transports include transmission over TCP/IP, Unix domain sockets ("FIFO"s) and inter-thread via shared memory.
+
