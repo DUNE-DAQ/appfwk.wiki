@@ -1,4 +1,4 @@
-This page defines the current language being used to describe elements of the DAQ Application Framework.
+This page defines the current language being used to describe elements of the DAQ Application Framework. [[discuss|discuss_Glossary_of_Terms]]
 
 * **DAQ System**: A set of DAQ Applications working in concert to perform the functions needed to effect data acquisition.
 * **DAQ Application**: A single unit (executable program?) of the DAQ System. DAQ Applications perform a defined set of tasks based on their configured User Modules.
