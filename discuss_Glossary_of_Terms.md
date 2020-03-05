@@ -1,0 +1,1 @@
+This page is for discussion of the Glossary while we are developing it.
