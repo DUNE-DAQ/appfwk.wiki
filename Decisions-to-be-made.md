@@ -1,1 +1,0 @@
-There are a number of _urgent_ items to be defined in order to advance in the design of the code. This page is supposed to be a reference for the choices we have to make
