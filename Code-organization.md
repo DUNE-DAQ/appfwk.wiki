@@ -1,1 +1,0 @@
-[Link to initial hackmd document](https://hackmd.io/ByhKXK8BI)
