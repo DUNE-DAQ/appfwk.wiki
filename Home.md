@@ -7,4 +7,4 @@ This wiki lives in the **app-framework-base** but it supposed to serve as a guid
 ## Content overview
 * [Glossay](https://github.com/DUNE-DAQ/app-framework-base/wiki/Glossary-of-Terms)
 * [Coding style](https://github.com/DUNE-DAQ/app-framework-base/wiki/Code-style)
-* [Decisions to be made](https://github.com/DUNE-DAQ/app-framework-base/wiki/Decisions-to-be-made)
+* [Decisions to be taken](https://github.com/DUNE-DAQ/app-framework-base/wiki/Decisions-to-be-made)
