@@ -4,7 +4,7 @@ This area can be used as a collaborative working area for documentation that has
 
 This wiki lives in the **app-framework-base** but it supposed to serve as a guideline for all the project.
 
-## Content
+## Content overview
 * [Glossay](https://github.com/DUNE-DAQ/app-framework-base/wiki/Glossary-of-Terms)
 * [Coding style](https://github.com/DUNE-DAQ/app-framework-base/wiki/Code-style)
 * [Decisions to be made](https://github.com/DUNE-DAQ/app-framework-base/wiki/Decisions-to-be-made)
