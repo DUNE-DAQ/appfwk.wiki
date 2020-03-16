@@ -5,5 +5,4 @@ What are the states we want/need? A starting point can be seen in the code attem
 
 ## Configuration
 Right now we are assuming a very simple configuration interface 
-`std::list<std::string> args`
-Is it enough?
+`std::list<std::string> args` which is probably not enough. We need to make a decision on how to handle reconfiguration. 
