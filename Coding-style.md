@@ -1,4 +1,4 @@
-Here is a list of documents about different aspects the code style we would like to adopt for the DUNE DAQ software. These links points to documents developed by the team. 
+Here is a list of documents about different aspects the code style we would like to adopt for the DUNE DAQ software. These links points to documents developed by the team on platforms outside this Wiki. 
 
 * [Code organization](https://hackmd.io/ByhKXK8BI)
 * [CMake coding style](https://hackmd.io/SkaBKF8BI)
