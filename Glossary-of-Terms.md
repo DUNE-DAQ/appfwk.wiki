@@ -18,4 +18,4 @@ This page defines the current language being used to describe elements of the DA
 * **Factory** a component with restricted construct-ability that provides instantiated *Components*. 
 * **Component Type Name** string data (not code) identifying a *Component* type, may be the C++ type name or another.
 * **Component Instance Name** string data identifying one instantiation of a component.
-* **Queue**: A class which transports data between User Modules within a DAQ Application and provides methods for storage and retrieval. May provide a queue-like interface or random access. 
+* **Queue**: A class which moves data between User Modules within a DAQ Application and provides methods for storage and retrieval. May provide a queue-like interface or random access. 
