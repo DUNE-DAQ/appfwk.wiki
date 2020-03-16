@@ -5,7 +5,7 @@ This page defines the current language being used to describe elements of the DA
 * **DAQ Application**: A single unit of the DAQ System in the form of an executable program that is started and controlled through the CCM. DAQ Applications perform a defined set of tasks based on their configuration.
 * **Plugin**: A piece of code provided either by the toolkit or by users (generally-useful plugins should be incorporated into the toolkit if possible), characterized by a specific interface, to perform a single task. Multiple plugins with different implementations can exist for a single interface. Users of plugins should be shielded from any implementation details. The plugin compiled code should be a shared library containing **Components** 
 * **Component** an implementation of one or more **Interfaces**
-* **Factory** a component that provides instantiated *Components* via its *Interface* C++ type a *component type name* and an *instance name*
+* **Factory** a component with restricted construct-ability that provides instantiated *Components* via its *Interface* C++ type a *component type name* and an *instance name*
 * **Component Type Name** string data (not code) identifying a *Component*, may be the C++ type name or another
 * **Component Instance Name** string data identifying one instantiation of a component
 * **Queue**: A class which stores data between User Modules within a DAQ Application and provides methods for storage and retrieval. May provide a queue-like interface or random access. 
