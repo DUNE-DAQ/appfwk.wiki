@@ -1,7 +1,7 @@
 Keeping in mind that these is a fast developing system, here some minimal instructions to compile and run the code.
 
 ## Get the software
-From the GitHub page, download all the different repositories that are necessary. Put the in the same directory with a `CMakeList.txt`. An example of the file is:
+From the GitHub page, download all the different repositories that are necessary. Put them in the same directory (let's call it `TopDir`) together with a `CMakeLists.txt`. An example of the file is:
 
 ```cmake
 cmake_minimum_required(VERSION 3.12)
