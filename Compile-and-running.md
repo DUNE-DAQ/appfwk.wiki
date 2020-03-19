@@ -15,5 +15,13 @@ add_subdirectory(app-framework)
 ```
 
 ## Compiling
+Once the structure is set up, you can prepare your `Makefiles` using `cmake`
+
+```bash
+[MyTopDir]$ cmake .
+
+[MyTopDir]$ make 
+```
 
 ## Running
+This will build all the app from the app directories in each repository. Just run the one you need.
