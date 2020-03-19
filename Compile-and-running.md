@@ -11,7 +11,8 @@ project(dune-app-framework)
 set(CMAKE_CXX_STANDARD 17)
 
 add_subdirectory(app-framework-base)
-add_subdirectory(app-framework)```
+add_subdirectory(app-framework)
+```
 
 ## Compiling
 
