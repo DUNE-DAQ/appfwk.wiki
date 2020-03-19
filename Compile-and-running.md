@@ -3,7 +3,8 @@ Keeping in mind that these is a fast developing system, here some minimal instru
 ## Get the software
 From the GitHub page, download all the different repositories that are necessary. Put the in the same directory with a `CMakeList.txt`. An example of the file is:
 
-```cmake_minimum_required(VERSION 3.12)
+```cmake
+cmake_minimum_required(VERSION 3.12)
 
 project(dune-app-framework)
 
