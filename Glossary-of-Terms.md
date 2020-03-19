@@ -14,7 +14,7 @@ This page defines the current language being used to describe elements of the DA
 
 ## Implementation definitions 
 * **User Module**: A distinct set of code which performs a specific task. Implemented by users, will be loaded into a DAQ Application according to the application configuration. Can load plugins. Connected to other User Modules within a DAQ Application via queues.
-* **DAQProcess**: A central class which will be called from a program's main function, responsible for loading core services and reading the Module List for that program
+* **DAQProcess**: A central class which will be called from a program's main function, responsible for loading core services and reading the Module List for that program. Every *DAQProcess* has a unique name and it is spawned by the CCM.
 * **ModuleList**: A class which is responsible for loading the set of *User Modules* and *Buffers* needed for a given DAQ Application, as well as linking them together. It returns the loaded modules and buffers to the *DAQProcess*
 * **Component** an implementation of one or more **Interfaces**. Components shall be instantiated via a Factory mechanism,via their *component type name* and an *instance name*. 
 * **Factory** a component with restricted construct-ability that provides instantiated *Components*. 
