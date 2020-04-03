@@ -42,6 +42,12 @@ spack install trace@3.15.08 %gcc@8.2.0
 Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 
 ```bash
+[MyTopDir]$ export SPACK_ROOT=<your spack root here>
+[MyTopDir]$ source $SPACK_ROOT/setup-env.sh
+[MyTopDir]$ spack load gcc
+[MyTopDir]$ spack load cmake
+[MyTopDir]$ spack load trace
+
 [MyTopDir]$ cmake .
 
 [MyTopDir]$ make 
