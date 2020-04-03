@@ -13,6 +13,30 @@ set(CMAKE_CXX_STANDARD 17)
 add_subdirectory(app-framework-base)
 add_subdirectory(app-framework)
 ```
+## Setting up Spack repository
+
+Dependencies for the app-framework packages are managed via Spack:
+
+```bash
+git clone https://github.com/spack/spack.git
+cd spack
+echo "export SPACK_ROOT=$PWD;. \$SPACK_ROOT/share/spack/setup-env.sh" >setup-env.sh
+source setup-env.sh
+spack bootstrap
+spack mirror add  --scope site fnal https://spack-cache-1.fnal.gov/binaries/
+spack buildcache keys --install --force
+spack buildcache keys --trust
+cd var/spack/repos
+git clone https://cdcvs.fnal.gov/projects/spack-planning-spack_art spack_art
+cd ../../../etc/spack
+cp defaults/repos.yaml .
+echo '  - $spack/var/spack/repos/spack_art' >>repos.yaml
+cd ../..
+spack install gcc@8.2.0
+spack load gcc@8.2.0
+spack compiler find
+spack install trace@3.15.08 %gcc@8.2.0
+```
 
 ## Compiling
 Once the structure is set up, you can prepare your `Makefiles` using `cmake`
