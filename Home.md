@@ -8,4 +8,5 @@ This wiki lives in the **app-framework-base** but it supposed to serve as a guid
 * [Glossary](https://github.com/DUNE-DAQ/app-framework-base/wiki/Glossary-of-Terms)
 * [Coding style](https://github.com/DUNE-DAQ/app-framework-base/wiki/Code-style)
 * [Decisions to be taken](https://github.com/DUNE-DAQ/app-framework-base/wiki/Decisions-to-make)
+* [Interfaces](https://github.com/DUNE-DAQ/app-framework-base/wiki/Interfaces-between-DAQ-objects)
 * [Compiling and running](https://github.com/DUNE-DAQ/app-framework-base/wiki/Compiling-and-running)
