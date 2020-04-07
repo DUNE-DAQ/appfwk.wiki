@@ -45,6 +45,10 @@ spack compiler find
 spack install trace@3.15.08 %gcc@8.2.0
 ```
 
+<details><summary>Some details</summary>
+The spack installation of gcc first installs A, B, C, ...
+</details>
+
 ## Compiling
 Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 
