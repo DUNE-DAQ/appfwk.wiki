@@ -42,6 +42,7 @@ cd ../..
 spack install gcc@8.2.0
 spack load gcc@8.2.0
 spack compiler find
+spack install boost@1.70.0 %gcc@8.2.0
 spack install trace@3.15.08 %gcc@8.2.0
 ```
 
@@ -57,9 +58,13 @@ As of early April 2020, special branches of the app-framework and app-framework-
 
 ### Note 2:
 
-It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some as-yet unexplained modification to $HOME/.spack/linux/compilers.yaml when we run XYZ.  With a single spack installation, the modifications to this file don't keep multiplying.
+It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to $HOME/.spack/linux/compilers.yaml when we run 'spack compiler find'.  With a single spack installation, the modifications to this file don't keep multiplying.
 
 ### Note 3:
+
+Currently, the fermilab spack cache (https://spack-cache-1.fnal.gov/binaries/build_cache/index.html) doesn't have all of the packages that we want for the flavors that we want.  As these get populated, this cache will become more useful.
+
+### Note 4:
 
 Just for reference, 
 
