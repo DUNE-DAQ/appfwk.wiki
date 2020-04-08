@@ -43,7 +43,7 @@ spack install gcc@8.2.0
 spack load gcc@8.2.0
 spack compiler find
 spack install boost@1.70.0 %gcc@8.2.0
-spack install [--no-checksum] trace@3.15.08 %gcc@8.2.0
+spack install --no-checksum trace@3.15.08 %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
@@ -70,12 +70,12 @@ If you lose your connection before completing the spack installation instruction
 
 ### Note 5:
 
-Just for reference, 
+For reference, 
 
 * the spack bootstrap installs zlib, tcl, and environment-modules
 * the installation of gcc includes libsigsegv, pkgconf, zlib, m4, nurses, libtool, readline, gdbm, perl, autoconf, automake, gmp, mpfr, isl, and mpc
-* the installation of boost includes
-* the installation of trace includes openssl, cmake, and cetmodules
+* the installation of boost includes libiconv, zlib, diffutils, and bzip2
+* the installation of trace includes pkgconf, ncurses, readline, gdbm, perl, openssl, cmake, and cetmodules
 
 </details>
 
