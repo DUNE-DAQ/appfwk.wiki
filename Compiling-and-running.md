@@ -46,6 +46,7 @@ spack install trace@3.15.08 %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
+
 ### Note 1:
 
 As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
