@@ -87,6 +87,7 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 [MyTopDir]$ source $SPACK_ROOT/setup-env.sh
 [MyTopDir]$ spack load gcc
 [MyTopDir]$ spack load cmake
+[MyTopDir]$ spack load boost
 [MyTopDir]$ spack load trace
 
 [MyTopDir]$ cmake .
