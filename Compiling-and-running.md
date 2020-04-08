@@ -13,6 +13,18 @@ set(CMAKE_CXX_STANDARD 17)
 add_subdirectory(app-framework-base)
 add_subdirectory(app-framework)
 ```
+<details><summary>Some details</summary>
+
+### Note 1:
+
+As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
+
+* cd MyTopDir
+* git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base
+* git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework
+
+</details>
+
 ## Setting up Spack repository
 
 Dependencies for the app-framework packages are managed via Spack:
@@ -47,14 +59,6 @@ spack install --no-checksum trace@3.15.08 %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
-
-### Note 1:
-
-As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
-
-* cd MyTopDir
-* git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base
-* git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework
 
 ### Note 2:
 
