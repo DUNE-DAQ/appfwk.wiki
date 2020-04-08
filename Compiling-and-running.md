@@ -96,4 +96,4 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 ```
 
 ## Running
-This will build all the app from the app directories in each repository. Just run the one you need.
+This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, 'app-framework/apps/simple_test_app'.
