@@ -43,7 +43,7 @@ spack install gcc@8.2.0
 spack load gcc@8.2.0
 spack compiler find
 spack install boost@1.70.0 %gcc@8.2.0
-spack install trace@3.15.08 %gcc@8.2.0
+spack install [--no-checksum] trace@3.15.08 %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
@@ -66,9 +66,16 @@ Currently, the fermilab spack cache (https://spack-cache-1.fnal.gov/binaries/bui
 
 ### Note 4:
 
+If you lose your connection before completing the spack installation instructions above, you can simply 'cd' to the spack installation directory and run 'source setup-env.sh'.
+
+### Note 5:
+
 Just for reference, 
 
-* the spack installation of gcc first installs A, B, C, ...
+* the spack bootstrap installs zlib, tcl, and environment-modules
+* the installation of gcc includes libsigsegv, pkgconf, zlib, m4, nurses, libtool, readline, gdbm, perl, autoconf, automake, gmp, mpfr, isl, and mpc
+* the installation of boost includes
+* the installation of trace includes openssl, cmake, and cetmodules
 
 </details>
 
