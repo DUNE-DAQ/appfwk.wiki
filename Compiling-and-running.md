@@ -46,13 +46,24 @@ spack install trace@3.15.08 %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
+### Note 1:
+
 As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
 
 * cd MyTopDir
 * git clone --branch eflumerf/InitialStructureForDAQProcess app-framework-base
 * git clone --branch eflumerf/InitialDAQProcess app-framework
 
-The spack installation of gcc first installs A, B, C, ...
+### Note 2:
+
+It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some as-yet unexplained modification to $HOME/.spack/linux/compilers.yaml when we run XYZ.  With a single spack installation, the modifications to this file don't keep multiplying.
+
+### Note 3:
+
+Just for reference, 
+
+* the spack installation of gcc first installs A, B, C, ...
+
 </details>
 
 ## Compiling
