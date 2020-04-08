@@ -66,7 +66,7 @@ Currently, the fermilab spack cache (https://spack-cache-1.fnal.gov/binaries/bui
 
 ### Note 4:
 
-If you lose your connection before completing the spack installation instructions above, you can simply 'cd' to the spack installation directory and run 'source setup-env.sh'.
+If you lose your connection before completing the spack installation instructions above, you can simply 'cd' to the spack installation directory, re-run 'source setup-env.sh', and then continue with the steps that you haven't done already.
 
 ### Note 5:
 
@@ -96,4 +96,4 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 ```
 
 ## Running
-This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, 'app-framework/apps/simple_test_app'.
+This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run 'app-framework/apps/simple_test_app'.
