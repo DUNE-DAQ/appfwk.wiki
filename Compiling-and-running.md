@@ -53,8 +53,8 @@ spack install --no-checksum trace@3.15.08 %gcc@8.2.0
 As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
 
 * cd MyTopDir
-* git clone --branch eflumerf/InitialStructureForDAQProcess app-framework-base
-* git clone --branch eflumerf/InitialDAQProcess app-framework
+* git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base
+* git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework
 
 ### Note 2:
 
