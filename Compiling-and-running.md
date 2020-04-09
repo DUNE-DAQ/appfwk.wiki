@@ -105,11 +105,13 @@ This will build all the app from the app directories in each repository. Just ru
 
 <details><summary>Some additional details</summary>
 
+### TRACE Messages
+
 To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables before running _app-framework/apps/simple_test_app_, using a command like _export TRACE_NAME=TRACE_.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki).)
 
 To view the TRACE messages in the memory buffer, you can use the following additional steps:
 
-* export SPACK_ROOT=<your spack root here>
+* export SPACK_ROOT=&lt;your spack root here&gt;
 * source $SPACK_ROOT/setup-env.sh
 * spack load trace
 * trace_cntl show
