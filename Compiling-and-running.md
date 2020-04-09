@@ -13,6 +13,7 @@ set(CMAKE_CXX_STANDARD 17)
 add_subdirectory(app-framework-base)
 add_subdirectory(app-framework)
 ```
+
 <details><summary>Some details</summary>
 
 ### Note 1:
@@ -100,4 +101,17 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 ```
 
 ## Running
-This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run 'app-framework/apps/simple_test_app'.
+This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run _app-framework/apps/simple_test_app_.
+
+<details><summary>Some additional details</summary>
+
+To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables before running _app-framework/apps/simple_test_app_, using a command like _export TRACE_NAME=TRACE_.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki).)
+
+To view the TRACE messages in the memory buffer, you can use the following additional steps:
+
+* export SPACK_ROOT=<your spack root here>
+* source $SPACK_ROOT/setup-env.sh
+* spack load trace
+* trace_cntl show
+
+</details>
