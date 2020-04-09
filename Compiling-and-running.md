@@ -102,7 +102,7 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 ```
 
 ## Running
-This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `app-framework/apps/simple_test_app`.
+The commands listed above will build all the apps from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `app-framework/apps/simple_test_app`.
 
 <details><summary>Some additional information</summary>
 
@@ -114,6 +114,6 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 * [if not done already] `export SPACK_ROOT=<your spack root> ; source $SPACK_ROOT/setup-env.sh`
 * [if not done already] `spack load trace`
-* `trace_cntl show`
+* `trace_cntl show` or `trace_cntl show | trace_delta -ct 1` (The latter displays the timestamps in human-readable format.  Note that the messages are listed in reverse chronological order in both cases.)
 
 </details>
