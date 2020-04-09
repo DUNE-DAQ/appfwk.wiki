@@ -108,7 +108,7 @@ This will build all the app from the app directories in each repository. Just ru
 
 ### TRACE Messages
 
-To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables _before_ running `app-framework/apps/simple_test_app`.  One example is to use a command like `export TRACE_NAME=TRACE`.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki).)
+To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables _before_ running `app-framework/apps/simple_test_app`.  One example is to use a command like `export TRACE_NAME=TRACE`.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki). For example, the [Circular Memory Buffer](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Circular_Memory_Buffer) section in the TRACE Quick Start talks about the env vars that you can use to enable tracing.)
 
 To view the TRACE messages in the memory buffer, you can use the following additional steps:
 
