@@ -20,9 +20,9 @@ add_subdirectory(app-framework)
 
 As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
 
-* cd MyTopDir
-* git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base
-* git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework
+* `cd MyTopDir`
+* `git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base`
+* `git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework`
 
 </details>
 
@@ -63,7 +63,7 @@ spack install --no-checksum trace@3.15.08 %gcc@8.2.0
 
 ### Note 2:
 
-It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to $HOME/.spack/linux/compilers.yaml when we run 'spack compiler find'.  With a single spack installation, the modifications to this file don't keep multiplying.
+It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to `$HOME/.spack/linux/compilers.yaml` when we run `spack compiler find`.  With a single spack installation, the modifications to this file don't keep multiplying.
 
 ### Note 3:
 
@@ -71,7 +71,7 @@ Currently, the fermilab spack cache (https://spack-cache-1.fnal.gov/binaries/bui
 
 ### Note 4:
 
-If you lose your connection before completing the spack installation instructions above, you can simply 'cd' to the spack installation directory, re-run 'source setup-env.sh', and then continue with the steps that you haven't done already.
+If you lose your connection before completing the spack installation instructions above, you can simply `cd` to the spack installation directory, re-run `source setup-env.sh`, and then continue with the steps that you haven't done already.
 
 ### Note 5:
 
@@ -81,6 +81,7 @@ For reference,
 * the installation of gcc includes libsigsegv, pkgconf, zlib, m4, nurses, libtool, readline, gdbm, perl, autoconf, automake, gmp, mpfr, isl, and mpc
 * the installation of boost includes libiconv, zlib, diffutils, and bzip2
 * the installation of trace includes pkgconf, ncurses, readline, gdbm, perl, openssl, cmake, and cetmodules
+* the installed products are placed into `$SPACK_ROOT/opt/spack/<arch>/<compiler>/<package>`
 
 </details>
 
@@ -101,9 +102,9 @@ Once the structure is set up, you can prepare your `Makefiles` using `cmake`
 ```
 
 ## Running
-This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run _app-framework/apps/simple_test_app_.
+This will build all the app from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `app-framework/apps/simple_test_app`.
 
-<details><summary>Some additional details</summary>
+<details><summary>Some additional information</summary>
 
 ### TRACE Messages
 
@@ -111,7 +112,7 @@ To enable the sending of TRACE messages to a memory buffer, you can set one of s
 
 To view the TRACE messages in the memory buffer, you can use the following additional steps:
 
-* [if not done already] `export SPACK_ROOT=&lt;your spack root here&gt; ; source $SPACK_ROOT/setup-env.sh`
+* [if not done already] `export SPACK_ROOT=<your spack root> ; source $SPACK_ROOT/setup-env.sh`
 * [if not done already] `spack load trace`
 * `trace_cntl show`
 
