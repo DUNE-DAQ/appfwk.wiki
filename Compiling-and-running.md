@@ -18,11 +18,7 @@ add_subdirectory(app-framework)
 
 ### Note 1:
 
-As of early April 2020, special branches of the app-framework and app-framework-base repositories need to be checked out.  The following steps can be used to do that:
-
-* `cd MyTopDir`
-* `git clone --branch eflumerf/InitialStructureForDAQProcess https://github.com/DUNE-DAQ/app-framework-base`
-* `git clone --branch eflumerf/InitialDAQProcess https://github.com/DUNE-DAQ/app-framework`
+As of early April 10, 2020, the `develop` branches in the `app-framework-base` and `app-framework` repos have the latest approved code. (Prior to the merge of the Pull Request on the 10th, we needed to check out special branches to build the code associated with the initial pull request.)
 
 </details>
 
