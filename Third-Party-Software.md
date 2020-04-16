@@ -7,6 +7,16 @@ These are the only strict requirements on the depencies.
 We understand that managing different version of libraries is a nuisance and therefore we provide instructions here so that the required software is managed via Spack. 
 Anyone is welcome to contribute with other solutions if any are necessary. 
 
+## Using UPS
+
+As usual when using UPS, retrieve the necessary products (including UPS itself) from https://scisoft.fnal.gov/scisoft
+
+```bash
+setup gcc v8_2_0
+setup TRACE v3_15_08
+setup boost v1_70_0 -qe19:prof
+```
+
 ## Setting up Spack repository
 
 Dependencies for the app-framework packages are managed via Spack. The instructions below describe how to install Spack and relevant software packages. It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to `$HOME/.spack/linux/compilers.yaml` when we run `spack compiler find`.  With a single spack installation, the modifications to this file don't keep multiplying.
