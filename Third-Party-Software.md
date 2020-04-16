@@ -62,3 +62,15 @@ For reference,
 * the installed products are placed into `$SPACK_ROOT/opt/spack/<arch>/<compiler>/<package>`
 
 </details>
+
+### Before compiling
+Before compiling the software you have to make sure that Spack has loaded the correct libraries. You can do it with these commands.
+
+```bash
+[MyTopDir]$ export SPACK_ROOT=<your spack root here>
+[MyTopDir]$ source $SPACK_ROOT/setup-env.sh
+[MyTopDir]$ spack load gcc
+[MyTopDir]$ spack load cmake
+[MyTopDir]$ spack load boost
+[MyTopDir]$ spack load trace
+```
