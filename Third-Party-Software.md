@@ -17,7 +17,7 @@ setup TRACE v3_15_08
 setup boost v1_70_0 -qe19:prof
 ```
 
-Once setup, @cmake;make@ will build the software using the setup products.
+Once setup, `cmake;make` will build the software using the setup products.
 
 ## Setting up Spack repository
 
