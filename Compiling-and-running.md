@@ -22,77 +22,11 @@ As of April 10, 2020, the `develop` branches in the `app-framework-base` and `ap
 
 </details>
 
-## Setting up Spack repository
+Before going on with the compilation, make sure your environment has all the necessary requirements, plese see the [complete list here](https://github.com/DUNE-DAQ/app-framework-base/wiki/Third-Party-Software).
 
-Dependencies for the app-framework packages are managed via Spack. The instructions below describe how to install Spack and relevant software packages. It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to `$HOME/.spack/linux/compilers.yaml` when we run `spack compiler find`.  With a single spack installation, the modifications to this file don't keep multiplying.
-[Another caveat: when these instructions were tried on an AFS disk on the lxplus cluster, the `spack bootstrap` failed because of a failed `chmod 02755` call.  We could look into this problem, or maybe we just avoid AFS.]
-
-```bash
-# Install Spack
-git clone https://github.com/spack/spack.git
-cd spack
-echo "export SPACK_ROOT=$PWD;. \$SPACK_ROOT/share/spack/setup-env.sh" >setup-env.sh
-source setup-env.sh
-spack bootstrap
-
-# OPTIONAL: Install FNAL Spack buildcache
-spack mirror add  --scope site fnal https://spack-cache-1.fnal.gov/binaries/
-spack buildcache keys --install --force
-spack buildcache keys --trust
-
-# Install spack_art repository for FNAL-developed products (TRACE & cetlib)
-cd var/spack/repos
-git clone https://cdcvs.fnal.gov/projects/spack-planning-spack_art spack_art
-cd ../../../etc/spack
-cp defaults/repos.yaml .
-echo '  - $spack/var/spack/repos/spack_art' >>repos.yaml
-cd ../..
-
-# Install dependencies
-spack install gcc@8.2.0
-spack load gcc@8.2.0
-spack compiler find
-spack install boost@1.70.0 %gcc@8.2.0
-spack install --no-checksum trace@3.15.08 %gcc@8.2.0
-```
-
-<details><summary>Some details</summary>
-
-### Note 2:
-
-Currently, the fermilab spack cache (https://spack-cache-1.fnal.gov/binaries/build_cache/index.html) doesn't have all of the packages that we want for the flavors that we want.  As these get populated, this cache will become more useful.
-
-### Note 3:
-
-If you lose your connection before completing the spack installation instructions above, you can simply `cd` to the spack installation directory, re-run `source setup-env.sh`, and then continue with the steps that you haven't done already.
-
-### Note 4:
-
-For reference, 
-
-* the spack bootstrap installs zlib, tcl, and environment-modules
-* the installation of gcc includes libsigsegv, pkgconf, zlib, m4, nurses, libtool, readline, gdbm, perl, autoconf, automake, gmp, mpfr, isl, and mpc
-* the installation of boost includes libiconv, zlib, diffutils, and bzip2
-* the installation of trace includes pkgconf, ncurses, readline, gdbm, perl, openssl, cmake, and cetmodules
-* the installed products are placed into `$SPACK_ROOT/opt/spack/<arch>/<compiler>/<package>`
-
-</details>
 
 ## Compiling
-Once the structure is set up, you can prepare your `Makefiles` using `cmake`
-
-```bash
-[MyTopDir]$ export SPACK_ROOT=<your spack root here>
-[MyTopDir]$ source $SPACK_ROOT/setup-env.sh
-[MyTopDir]$ spack load gcc
-[MyTopDir]$ spack load cmake
-[MyTopDir]$ spack load boost
-[MyTopDir]$ spack load trace
-
-[MyTopDir]$ cmake .
-
-[MyTopDir]$ make 
-```
+Once the structure is set up, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
 
 ## Running
 The commands listed above will build all the apps from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `app-framework/apps/simple_test_app`.
