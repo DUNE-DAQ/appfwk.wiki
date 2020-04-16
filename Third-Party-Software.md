@@ -1,5 +1,5 @@
 The application framework relies on third party software. The *complete* list of the required packages is:
-* +Compiler* - There are no specif requirements for the compiler right now, yet the selected C++ standard is C++17. This puts some constraints on the minimum version of the compiler you might want to use. In cae of gcc, that is 7.0. Please note that on the target system where the DAQ applications are supposed to run (CentOS) the default gcc version is usually around 4.8. 
+* *Compiler* - There are no specif requirements for the compiler right now, yet the selected C++ standard is C++17. This puts some constraints on the minimum version of the compiler you might want to use. In cae of gcc, that is 7.0. Please note that on the target system where the DAQ applications are supposed to run (CentOS) the default gcc version is usually around 4.8. 
 * *Boost libraries* - minimum required version is ???
 * *Trace* - Minimum required version is ???
 
