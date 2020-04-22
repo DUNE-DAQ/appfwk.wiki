@@ -1,0 +1,1 @@
+This page should contain the documentation for UserModule interface. 
