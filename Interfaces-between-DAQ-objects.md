@@ -1,3 +1,7 @@
 This page is hosting a description of how the different objects inside a DAQ process are supposed to interface to each other. At the moment nothing is definitive, this is simply reflecting the code status.
 
-[Link to UML](https://www.dropbox.com/s/qdefe76h55zp5wd/user_modules.png?dl=0)
+![Global UML](https://user-images.githubusercontent.com/31312964/79981783-2abd4380-849d-11ea-811f-c31f266db19a.png)
+
+Documentations on the specific objects can be find at these links:
+* [UserModeules]
+* [Buffers]
