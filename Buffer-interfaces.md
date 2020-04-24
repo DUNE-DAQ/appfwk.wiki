@@ -10,7 +10,7 @@ This is the basic interface for all Buffer classes. Buffers are stored by `DAQPr
 
 This interface introduces template semantics for buffers. Any buffer implementations which can move multiple types of data should inherit from this interface or one of its descendants.
 
-## `QueueInput<T>`, `QueueOutput<T>`
+## `QueueSink<T>`, `QueueSource<T>`, `RandomAccessSource<T>`
 
 These are "behavior" interfaces, which define methods which are of interest to UserModules. UserModules should prefer behavior interfaces over specific implementations, as the `ModuleList` is responsible for instantiating implementations that satisfy the requirements of the UserModules on each end of the Buffer.
 
