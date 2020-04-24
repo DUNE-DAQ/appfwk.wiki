@@ -16,6 +16,6 @@ These are "behavior" interfaces, which define methods which are of interest to U
 
 # Buffer Interface usage notes
 
-`DAQProcess` owns the Buffer instances via a map of name/`BufferI` shared pointers.
-UserModules should take behavior interface shared pointers for their needed Buffers in their constructor and store them as members for as long as they are needed.
+* `DAQProcess` owns the Buffer instances via a map of name/`BufferI` shared pointers.
+* UserModules should take behavior interface shared pointers for their needed Buffers in their constructor and store them as members for as long as they are needed.
 
