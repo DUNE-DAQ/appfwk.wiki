@@ -9,6 +9,8 @@ The UserModule interfaces is quite simple and it consists of just a few methods.
 
 * execute_command is *the* way the commands are propagated from DAQProcess to the modules. Following CCM command definitions, each developers should implement the command identification and the proper response to each of them according to the functionalities of the Module. The function is supposed to return some information that can be sent back to CCM by the DAQProcess.
 
+* Constructors are not specified in the diagram but they are playing an important role. The pointers to the buffer(s) necessary for the module are passed via the constructor. 
+
 ### Returning a future for a transition request
 The system is a multi-thread infrastructure so transitioning between states in an asynchronous way is expected. Under these assumptions there two choices: the asynchronous command is handled by the module or by the DAQ Process. 
 Returning a future is not an intuitive choice and it corresponds to let the UserModule developers to handle the asynchronicity. This choice came out of some observations/requests, which are summarised here, not in a specific order, numbers are added for easy referral. 
