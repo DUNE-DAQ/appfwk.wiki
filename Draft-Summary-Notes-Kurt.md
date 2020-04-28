@@ -1,5 +1,3 @@
-work in progress...
-
 28-Apr-2020, KAB: these are just some notes to help me keep track of various topics.  They reflect my understanding and opinions.
 
 Question of philosophy: I wonder if sample-application-driven-development might be a way to help us decide what to focus on and decide what features should be part of a first release.  Like test-driven-development, this would mean writing the sample app(s) first and then creating the infrastructure that brings them to life.
@@ -9,9 +7,9 @@ High-priority discussions to be had:
     * This will be discussed on 01-May, with follow-up discussions, if needed.
 
 Issues that describe code changes that can probably be implemented first and discussed by the group second:
-1. [app-framework-base Issue #14](https://github.com/DUNE-DAQ/app-framework-base/issues/14) Buffer->Queue renaming
-1. [app-framework-base Issue #12](https://github.com/DUNE-DAQ/app-framework-base/issues/12) Buffer timeouts
-1. [app-framework-base Issue #10](https://github.com/DUNE-DAQ/app-framework-base/issues/10) constant reference args
+1. [app-framework-base Issue #14](https://github.com/DUNE-DAQ/app-framework-base/issues/14) : Buffer->Queue renaming
+1. [app-framework-base Issue #12](https://github.com/DUNE-DAQ/app-framework-base/issues/12) : Buffer timeouts
+1. [app-framework-base Issue #10](https://github.com/DUNE-DAQ/app-framework-base/issues/10) : constant reference args
 
 Other topics:
 1. Asynchronous command handling
