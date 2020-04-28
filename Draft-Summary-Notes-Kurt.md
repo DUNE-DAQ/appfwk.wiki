@@ -9,7 +9,9 @@ High-priority discussions to be had:
     * This will be discussed on 01-May, with follow-up discussions, if needed.
 
 Issues that describe code changes that can probably be implemented first and discussed by the group second:
-1. 
+1. [app-framework-base Issue #14](https://github.com/DUNE-DAQ/app-framework-base/issues/14) Buffer->Queue renaming
+1. [app-framework-base Issue #12](https://github.com/DUNE-DAQ/app-framework-base/issues/12) Buffer timeouts
+1. [app-framework-base Issue #10](https://github.com/DUNE-DAQ/app-framework-base/issues/10) constant reference args
 
 Other topics:
 1. Asynchronous command handling
@@ -17,7 +19,7 @@ Other topics:
     * This isn't needed for either of the two sample demonstrations that I have in mind at the moment ([SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application) and [SmallHLFDispatcherDemo](https://github.com/DUNE-DAQ/app-framework-base/wiki/Small-HLF-dispatcher-demo)), so I wonder if this topic can be deferred until later.
 1. UserModule state flag
     * [app-framework-base Pull Request #13](https://github.com/DUNE-DAQ/app-framework-base/pull/13)
-    * I;m not sure why this is needed now, but maybe we extend one of the sample applications to include a Status command that tickles the DAQProcess to print out the state of its UserModules?
+    * I'm not sure why this is needed now, but maybe we extend one of the sample applications to include a Status command that tickles the DAQProcess to print out the state of its UserModules?
 
 Sample(s) that I would like to see or create:
 1. Receiving a Start and a Stop command.  This would be useful for the [SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application).
