@@ -2,6 +2,8 @@ work in progress...
 
 28-Apr-2020, KAB: these are just some notes to help me keep track of various topics.  They reflect my understanding and opinions.
 
+Question of philosophy: I wonder if sample-application-driven-development might be a way to help us decide what to focus on and decide what features should be part of a first release.  Like test-driven-development, this would mean writing the sample app(s) first and then creating the infrastructure that brings them to life.
+
 High-priority discussions to be had:
 1. Whether _Buffers_ are more queue-like or more socket-like.  
     * This will be discussed on 01-May, with follow-up discussions, if needed.
