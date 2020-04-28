@@ -22,3 +22,14 @@ Other topics:
 Sample(s) that I would like to see or create:
 1. Receiving a Start and a Stop command.  This would be useful for the [SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application).
 1. In a DAQProcess with more than one UserModule, specifying the order that each of the UserModules should receive a command of type X and a command of type Y.  This would be useful for the [SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application).
+
+Simplifications that I will gladly entertain:
+* keep the existing command-line command infrastructure
+* log messages to the console
+* hard-code configuration parameters, or start using a simple container
+    * I looked a bit at nlohmann::json.  
+        * In terms of what we're familiar with, it looks like
+            * ParameterSet::get<T>(key) would become json::at(key)
+            * ParameterSet::get<T>(key, defaultValue) would become json::value(key, defaultValue)
+            * the getter methods in nlohmann::json objects don't seem to have template parameters.  My guess is that this might be related to JSON values being less flexible in the type that they can be interpreted as (which is not necessarily a bad thing)
+        * In one of my app-framework sandboxes, I modified simple_test_app.cc to demonstrate some simple use of nlohmann::json objects, and that was straightforward.
