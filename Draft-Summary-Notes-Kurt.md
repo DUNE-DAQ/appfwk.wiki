@@ -33,3 +33,7 @@ Simplifications that I will gladly entertain:
             * ParameterSet::get<T>(key, defaultValue) would become json::value(key, defaultValue)
             * the getter methods in nlohmann::json objects don't seem to have template parameters.  My guess is that this might be related to JSON values being less flexible in the type that they can be interpreted as (which is not necessarily a bad thing)
         * In one of my app-framework sandboxes, I modified simple_test_app.cc to demonstrate some simple use of nlohmann::json objects, and that was straightforward.
+
+Thoughts on 'needs' from the Software Coordination group:
+* recommendations and samples of deploying third-part software packages
+* other...
