@@ -12,8 +12,11 @@ Issues that describe code changes that can probably be implemented first and dis
 Other topics:
 1. Asynchronous command handling
     * This is the topic of [app-framework-base Issue #11](https://github.com/DUNE-DAQ/app-framework-base/issues/11) and [app-framework Pull Request #10](https://github.com/DUNE-DAQ/app-framework/pull/10)
-    * Asynchronous handling of commands isn't needed for either of the two sample demonstrations (here and here) that I have in mind, so I wonder why this is a topic that needs to be addressed now.
+    * This isn't needed for either of the two sample demonstrations that I have in mind at the moment ([SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application) and [SmallHLFDispatcherDemo](https://github.com/DUNE-DAQ/app-framework-base/wiki/Small-HLF-dispatcher-demo)), so I wonder if this topic can be deferred until later.
+1. UserModule state flag
+    * [app-framework-base Pull Request #13](https://github.com/DUNE-DAQ/app-framework-base/pull/13)
+    * I;m not sure why this is needed now, but maybe we extend one of the sample applications to include a Status command that tickles the DAQProcess to print out the state of its UserModules?
 
 Sample(s) that I would like to see or create:
-1. Receiving a Start and a Stop command.  This would be useful for sample demo XYZ.
-1. In a DAQProcess with more than one UserModule, specifying the order that each of the UserModules should receive a command of type X and a command of type Y.  This would be useful for sample demo XYZ.
+1. Receiving a Start and a Stop command.  This would be useful for the [SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application).
+1. In a DAQProcess with more than one UserModule, specifying the order that each of the UserModules should receive a command of type X and a command of type Y.  This would be useful for the [SimpleListReversalApp](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application).
