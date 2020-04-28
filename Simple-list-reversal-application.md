@@ -12,6 +12,8 @@ Upon receiving the Stop command, the Generator UM will finish any generation tha
 When the Reverser UM receives the Stop command, it should finish processing any lists that are on the PrimaryData queue and then stop looking for new lists.  It should also take less than 1 second to complete the Stop operation.
 The Validator UM should also finish any pending lists and stop in times less than 1 second.
 
+I'll try to create a diagram that shows the different entities in this example.
+
 Possible enhancements
 * make the 1-second generation interval configurable
 * make the size of the data lists that are generated, reversed, and validated configurable
