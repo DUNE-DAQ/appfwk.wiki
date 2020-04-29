@@ -2,7 +2,7 @@
 
 During the prototyping stage for the Application Framework, it is recommended to clone the repository and make your changes in a branch. The branch name should be of the form `user/ShortDescription` for clarity in the code browser. This option allows other users to base their changes off of yours, if needed, in a more transparent way than forking.
 
-Several code linting tools have been developed by John Freeman that help ensure that code is compliant with our style guide. He should update this page with instructions on obtaining and using them.
+Several code linting tools have been developed by John Freeman that help ensure that code is compliant with our style guide. 
 
 Once your changes are stable, a pull request should be initiated.
 Pull requests follow this procedure:
@@ -11,3 +11,18 @@ Pull requests follow this procedure:
    1.  Other comments that may arise should be captured as Github issues
 1. The pull request will be allowed to sit for a few days to make sure that there are no further comments
 1. Once all comments have been resolved, the Application Framework managers will meet and merge the pull request
+
+## Using the C++ code linter, dune-cpp-style-check.sh
+
+Before code is merged into the develop branch, it should be in conformance with the DUNE C++ Style Guide, available [here](https://github.com/DUNE-DAQ/styleguide/blob/dune-daq-cppguide/dune-daq-cppguide.md). Some (not all, and perhaps not even most!) of the guidelines are capable of being automatically checked for using a linter tool, `dune-cpp-style-check.sh`. This script will issue warnings if it sees violations of DUNE's style. Obtaining the linter tool is straightforward, as it resides in the same repository, "styleguide", as the actual text of the style guide:
+```
+git clone https://github.com/DUNE-DAQ/styleguide/
+```
+In the instructions which follow, it's assumed you've installed the styleguide repo in $STYLEGUIDE_DIR, and the location of your build output is $BUILD_DIR. First, please read the instructions on how to use the linter, which are printed to output when you run it without arguments:
+```
+$STYLEGUIDE_DIR/cpplint/dune-cpp-style-check.sh
+```
+Then, keeping in mind that the most likely location of the JSON compile_commands.json file is in the build directory, to run the linter on a file do the following:
+```
+$STYLEGUIDE_DIR/cpplint/dune-cpp-style-check.sh $BUILD_DIR <name of file>
+```
