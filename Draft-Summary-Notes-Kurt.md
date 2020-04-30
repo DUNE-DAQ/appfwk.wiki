@@ -5,6 +5,7 @@ Question of philosophy: I wonder if sample-application-driven-development might 
 30-Apr: To follow up on this, a model that is becoming clearer in my mind from discussions with various people is to follow an iterative approach to the development of the Application Framework.  That is, finish up the work that is currently underway to produce some basic functionality, and then spend a little time (as a group and possibly in collaboration with a few colleagues from working groups) creating sample applications as a way to see how far we get, see what works well, and understand what topics should be addressed next.
 
 <details><summary>few notes on AppFwk prototype 1</summary>
+
 * reach consensus on the 'Buffer' interface and convert that to code
 * provide one simple concrete 'Buffer' implementation
 * provide a bare-bones unit test app for the one 'Buffer' implementation (primarily to demonstrate how unit tests should be structured)
@@ -15,6 +16,7 @@ Question of philosophy: I wonder if sample-application-driven-development might 
 * plugin loader - defer
 * support for ordering the delivery of commands to UserModules - TBD, whether to defer or not
 * sample UserModule that starts doing something when it receives a Start command and stops doing it when it gets a Stop command
+
 </details>
 
 ***
