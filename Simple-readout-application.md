@@ -10,8 +10,11 @@ It is supposed to have a single bugger which is a QueueSink. It is supposed to u
 * **Sender** to storage is a generic module that takes data in a standard format and sent it to the storage to be digested by the rest of the DAQ or offline, depending on configuration. It is expected that the sender has a socket that connects to other nodes in the network. This Module is expected to use 1 thread or 2 at most if particular protocols are expected via the socket communication. 
 
 ### Buffers
-This configuration requires only one type of buffer, a *SPSC*. 
+This configuration requires only one type of buffer, a *SPSC*, both of them expected to be thread safe. Yet the two will be different. The first (from hardware specific to packager) is a queue of small chunks of memory. The second is a queue of bigger memory that are following a standard format. 
 
 
 ## Advanced construction
+The readout application can be enhanced a bit to make it generate human readable information in something similar to this graph:
+
 ![advanced_readout](https://user-images.githubusercontent.com/31312964/81170765-214ed380-8f93-11ea-88b1-d40efe58cf8c.png)
+
