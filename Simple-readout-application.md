@@ -7,7 +7,7 @@ The simplest draft of a readout application can be
 * **Hardware specific Module** is the module that talk to the hardware and retrieves the data. Potentially is also the module that controls the hardware, but for this specific application is not necessary. 
 It is supposed to have a single bugger which is a QueueSink. It is supposed to use at least one thread to do the push operation on the Queue plus all the threads necessary to perform the required operations.
 * **Packager** is an intermediate module that is supposed to group the data coming from the hardware specific module in a way which is consumable from the downstream part of the DAQ. Depending on the output of the Hardware specific module this module can be general or also hardware specific. Ideally it only uses one thread, but depending on the type of packaging we need a more elaborate internal structure might be necessary, but it is hard to imagine anything too complex until we have a decision on the data format we want. 
-* **Sender** to storage is a generic module that takes data in a standard format and sent it to the storage to be digested by the rest of the DAQ or offline, depending on configuration. It is expected that the sender has a socket that connects to other nodes in the network. 
+* **Sender** to storage is a generic module that takes data in a standard format and sent it to the storage to be digested by the rest of the DAQ or offline, depending on configuration. It is expected that the sender has a socket that connects to other nodes in the network. This Module is expected to use 1 thread or 2 at most if particular protocols are expected via the socket communication. 
 
 ### Buffers
 This configuration requires only one type of buffer, a *SPSC*. 
