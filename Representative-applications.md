@@ -6,3 +6,9 @@ Here is the list of the applications.
 * [Simple list-reversal app](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application)
 * [Small HLF Dispatcher demo](https://github.com/DUNE-DAQ/app-framework-base/wiki/Small-HLF-dispatcher-demo)
 * [[Trigger Candidate Generator in ProtoDUNE I]]
+
+## Notes on the required information
+Each application page should provide the following information
+* a set of diagrams to describe the overall structure and decomposition of the application in User Modules and buffers
+* a description of all the UserModules that are necessary. An important key information is whether the modules functions can be reused in other part of the code: identifying common behaviour is the key to design re-usable code. In order to understand the CPU consumption the description should contain an estimation of the number of threads used by each module. 
+* A description of all the possible Buffers that can be necessary to build the structure of the applications. Particular behaviours should be discussed. It will be assumed that each Buffer will be thread safe. 
