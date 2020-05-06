@@ -5,3 +5,4 @@ Here is the list of the applications.
 * Event Builder 
 * [Simple list-reversal app](https://github.com/DUNE-DAQ/app-framework-base/wiki/Simple-list-reversal-application)
 * [Small HLF Dispatcher demo](https://github.com/DUNE-DAQ/app-framework-base/wiki/Small-HLF-dispatcher-demo)
+* [[Trigger Candidate Generator in ProtoDUNE I]]
