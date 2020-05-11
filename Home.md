@@ -13,3 +13,4 @@ This wiki lives in the **app-framework-base** but it supposed to serve as a guid
 * [Compiling and running](https://github.com/DUNE-DAQ/app-framework-base/wiki/Compiling-and-running)
 * [Representative applications](https://github.com/DUNE-DAQ/app-framework-base/wiki/Representative-applications)
 * [Draft Summary Notes (KAB)](https://github.com/DUNE-DAQ/app-framework-base/wiki/Draft-Summary-Notes-Kurt)
+* [Testing](https://github.com/DUNE-DAQ/app-framework-base/wiki/Testing)
