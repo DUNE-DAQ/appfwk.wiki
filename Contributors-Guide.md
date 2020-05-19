@@ -2,7 +2,7 @@
 
 During the prototyping stage for the Application Framework, it is recommended to clone the repository and make your changes in a branch. The branch name should be of the form `user/ShortDescription` for clarity in the code browser. This option allows other users to base their changes off of yours, if needed, in a more transparent way than forking.
 
-Several code linting tools have been developed by John Freeman that help ensure that code is compliant with our style guide. 
+A code linting tool has been developed by John Freeman that helps *partially* ensure that code is compliant with our style guide, though many potential guideline violations are impossible for a script (as opposed to a human) to catch.  
 
 Once your changes are stable, a pull request should be initiated.
 Pull requests follow this procedure:
@@ -14,7 +14,7 @@ Pull requests follow this procedure:
 
 ## Using the C++ code linter, dune-cpp-style-check.sh
 
-Before code is merged into the develop branch, it should be in conformance with the DUNE C++ Style Guide, available [here](https://github.com/DUNE-DAQ/styleguide/blob/dune-daq-cppguide/dune-daq-cppguide.md). Some (not all, and perhaps not even most!) of the guidelines are capable of being automatically checked for using a linter tool, `dune-cpp-style-check.sh`. This script will issue warnings if it sees violations of DUNE's style. Obtaining the linter tool is straightforward, as it resides in the same repository, "styleguide", as the actual text of the style guide:
+Before code is merged into the develop branch, it should be in conformance with the DUNE C++ Style Guide, available [here](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md). Some (not all, and perhaps not even most!) of the guidelines are capable of being automatically checked for using a linter tool, `dune-cpp-style-check.sh`. This script will issue warnings if it sees violations of DUNE's style. Obtaining the linter tool is straightforward, as it resides in the same repository, "styleguide", as the actual text of the style guide:
 ```
 git clone https://github.com/DUNE-DAQ/styleguide/
 ```
@@ -26,3 +26,4 @@ Then, keeping in mind that the most likely location of the JSON compile_commands
 ```
 $STYLEGUIDE_DIR/cpplint/dune-cpp-style-check.sh $BUILD_DIR <name of file>
 ```
+Be aware that the linter simply doesn't have the capability to catch some violations of the guidelines (e.g., figuring out that you've declared data `protected` instead of `private` in a class, or that you've written a function that's meant to do a bunch of unrelated things), and is no substitute for having read and understood the guide. 
