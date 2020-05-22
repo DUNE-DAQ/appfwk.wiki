@@ -6,6 +6,7 @@ The application framework relies on third party software. The *complete* list of
 $ git clone http://cdcvs.fnal.gov/projects/trace-git
 $ make OUT=$PWD XTRA_CFLAGS=-std=c11 XTRA_CXXFLAGS=-std=c++11  src_utility src_example_user modules
 $ cp -a include/* /path/to/install/include/
+#(still not enough: cmake can't find it.  what makes TRACEConfig.cmake???)
 ```
 
 These are the only strict requirements on the depencies. 
