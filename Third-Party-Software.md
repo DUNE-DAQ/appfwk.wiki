@@ -1,6 +1,7 @@
 The application framework relies on third party software. The *complete* list of the required packages is:
 * *Compiler* - There are no specif requirements for the compiler right now, yet the selected C++ standard is C++17. This puts some constraints on the minimum version of the compiler you might want to use. In case of gcc, that is 7.0. Please note that on the target system where the DAQ applications are supposed to run (CentOS) the default gcc version is usually around 4.8. 
 * *Boost libraries* - minimum required version is ???
+* *ERS* - Error Reporting Service. This is a packaged developed by ATLAS. The code can be found in the DUNE-DAQ organisation at this [link](https://github.com/DUNE-DAQ/ers). The package has a dedicated branch to be used fort the application framework installation: ```dune/devel```, make sure to check it out before attempting any compilation. 
 * *Trace* - Minimum required version is ???  Source at
 ```
 $ git clone http://cdcvs.fnal.gov/projects/trace-git
