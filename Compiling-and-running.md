@@ -1,5 +1,17 @@
 Keeping in mind that these is a fast developing system, here some minimal instructions to compile and run the code.
 
+## If you have access to cvmfs ups product areas
+
+If you have access to the ups product areas `/cvmfs/dune.opensciencegrid.org/products/dune` and `/cvmfs/dune.opensciencegrid.org/dunedaq/products`, you can get set up simply by doing the following:
+```
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
+chmod +x quick-start.sh
+quick-start.sh
+```
+which will install the needed repos and provide you with a file you can then source to perform the build, `source_me_to_build`.
+
+If you don't have access to the cvmfs product areas, then you can follow the instructions below. 
+
 ## Get the software
 From the GitHub page, download all the different repositories that are necessary. Put them in the same directory (let's call it `MyTopDir`) together with a `CMakeLists.txt`. An example of the file is:
 
