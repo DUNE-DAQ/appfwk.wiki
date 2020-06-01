@@ -24,7 +24,7 @@ As of April 10, 2020, the `develop` branches in the `app-framework-base` and `ap
 
 ### Note 2:
 
-If using Boost from UPS, it may be necessary to have the following in your top-level CMakeLists.txt so that ERS builds correctly:
+If using Boost from UPS, it may be necessary to have the following in your top-level `CMakeLists.txt` so that ERS builds correctly:
 ```
 set(Boost_USE_STATIC_LIBS OFF)
 set(Boost_NO_BOOST_CMAKE ON)
