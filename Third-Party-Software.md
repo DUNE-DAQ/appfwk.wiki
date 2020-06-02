@@ -3,6 +3,8 @@ The application framework relies on third party software. The *complete* list of
 * *Boost libraries* - minimum required version is ???
 * *ERS* - Error Reporting Service. This is a package developed by ATLAS. The code can be found in the DUNE-DAQ organisation at this [link](https://github.com/DUNE-DAQ/ers). The package has a dedicated branch to be used fort the application framework installation: ```dune/devel```, make sure to check it out before attempting any compilation. At the moment the compilation of ERS has to be done together with the application framework as shared object libraries are not available. 
 * *Trace* - Minimum required version is ???  Source at
+* *cetlib* - Tested version is v3_10_00
+* *nlohmann_json* - If not available to find_package, the CMake scripts will download the single-header version
 ```
 $ git clone http://cdcvs.fnal.gov/projects/trace-git
 $ make OUT=$PWD XTRA_CFLAGS=-std=c11 XTRA_CXXFLAGS=-std=c++11  src_utility src_example_user modules
@@ -22,6 +24,7 @@ As usual when using UPS, retrieve the necessary products (including UPS itself) 
 setup gcc v8_2_0
 setup TRACE v3_15_08
 setup boost v1_70_0 -qe19:prof
+setup cetlib v3_10_00 -qe19:prof
 ```
 
 Once setup, `cmake;make` will build the software using the setup products.
@@ -47,6 +50,8 @@ spack buildcache keys --trust
 # Install spack_art repository for FNAL-developed products (TRACE & cetlib)
 cd var/spack/repos
 git clone https://cdcvs.fnal.gov/projects/spack-planning-spack_art spack_art
+cd spack_art
+git checkout feature/for_dune
 cd ../../../etc/spack
 cp defaults/repos.yaml .
 echo '  - $spack/var/spack/repos/spack_art' >>repos.yaml
@@ -58,6 +63,7 @@ spack load gcc@8.2.0
 spack compiler find
 spack install boost@1.70.0 %gcc@8.2.0
 spack install --no-checksum trace@3.15.08 %gcc@8.2.0
+spack install cetlib@MVP1a %gcc@8.2.0
 ```
 
 <details><summary>Some details</summary>
