@@ -100,5 +100,5 @@ Before compiling the software you have to make sure that Spack has loaded the co
 [MyTopDir]$ spack load boost
 [MyTopDir]$ spack load trace
 [MyTopDir]$ spack load cetlib
-[MyTopDir]$ spack load nlohmann_json
+[MyTopDir]$ spack load nlohmann-json
 ```
