@@ -63,7 +63,7 @@ spack load gcc@8.2.0
 spack compiler find
 spack install boost@1.70.0 %gcc@8.2.0
 spack install --no-checksum trace@3.15.08 %gcc@8.2.0
-spack install cetlib@MVP1a %gcc@8.2.0
+spack install cetlib@MVP1a %gcc@8.2.0 # Make sure to check out feature/for_dune in spack_art (see above)
 spack install nlohmann-json %gcc@8.2.0
 ```
 
