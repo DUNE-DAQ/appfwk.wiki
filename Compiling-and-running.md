@@ -52,7 +52,7 @@ endif()
 
 Please note that the DUNE version of ERS does not provide shared object libraries so the package has to be compiled together with the application framework. This means that the repository has to be in the same directory as the application framework repositories and your ``CMakeLists.txt`` file has to be instructed to compile also ERS.
 
-Before going on with the compilation, make sure your environment has all the necessary requirements, please see the [complete list here](https://github.com/DUNE-DAQ/app-framework-base/wiki/Third-Party-Software).
+Before going on with the compilation, make sure your environment has all the necessary requirements, please see the [complete list here](https://github.com/DUNE-DAQ/app-framework/wiki/Third-Party-Software).
 
 
 ## Compiling
