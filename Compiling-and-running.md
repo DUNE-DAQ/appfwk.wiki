@@ -29,10 +29,6 @@ add_subdirectory(app-framework)
 
 <details><summary>Some details</summary>
 
-### Note 1:
-
-As of April 10, 2020, the `develop` branches in the `app-framework-base` and `app-framework` repos have the latest approved code. (Prior to the merge of the Pull Request on the 10th, we needed to check out special branches to build the code associated with the initial pull request.)
-
 ### Note 2:
 
 If using Boost from UPS, it may be necessary to have the following in your top-level `CMakeLists.txt` so that ERS builds correctly:
