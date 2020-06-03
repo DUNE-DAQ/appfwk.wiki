@@ -54,7 +54,7 @@ Before going on with the compilation, make sure your environment has all the nec
 Once the structure is set up, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
 
 ## Running
-The commands listed above will build all the apps from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `app-framework/apps/simple_test_app`.
+The commands listed above will build all the apps from the app directories in each repository. Just run the one you need.  For example, from MyTopDir, you can run `CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/app-framework/src app-framework/apps/echo_test_app -c QueryResponseCommandFacility`.
 
 <details><summary>Some additional information</summary>
 
