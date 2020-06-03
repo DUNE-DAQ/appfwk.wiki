@@ -6,7 +6,7 @@ If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dune
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
-quick-start.sh
+./quick-start.sh
 ```
 which will install the needed repos and provide you with a file you can then source to perform the build, `source_me_to_build`.
 
