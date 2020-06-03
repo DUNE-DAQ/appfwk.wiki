@@ -41,6 +41,8 @@ find_package(Boost 1.70.0 COMPONENTS regex REQUIRED)
 if(EXISTS $ENV{BOOST_INC})
 include_directories($ENV{BOOST_INC})
 endif()
+
+## Note: Add the above lines before "add_subdirectory(ers)"
 ```
 
 </details>
