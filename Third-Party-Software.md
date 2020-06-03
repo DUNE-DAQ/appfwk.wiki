@@ -22,7 +22,7 @@ As usual when using UPS, retrieve the necessary products (including UPS itself) 
 
 ```bash
 setup gcc v8_2_0
-setup TRACE v3_15_08
+setup TRACE v3_15_09
 setup boost v1_70_0 -qe19:prof
 setup cetlib v3_10_00 -qe19:prof
 ```
@@ -62,7 +62,7 @@ spack install gcc@8.2.0
 spack load gcc@8.2.0
 spack compiler find
 spack install boost@1.70.0 %gcc@8.2.0
-spack install --no-checksum trace@3.15.08 %gcc@8.2.0
+spack install --no-checksum trace@3.15.09 %gcc@8.2.0
 spack install cetlib@MVP1a %gcc@8.2.0 # Make sure to check out feature/for_dune in spack_art (see above)
 spack install nlohmann-json %gcc@8.2.0
 ```
