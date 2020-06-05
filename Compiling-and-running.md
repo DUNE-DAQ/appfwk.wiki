@@ -2,7 +2,7 @@ Keeping in mind that these is a fast developing system, here some minimal instru
 
 ## If you have access to cvmfs ups product areas
 
-If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/products`, you can get set up simply by doing the following once you're in an empty directory:
+If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, you can get set up simply by doing the following once you're in an empty directory:
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
