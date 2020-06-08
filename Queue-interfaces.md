@@ -17,7 +17,7 @@ Queue interfaces are quite simple:
 While the memory type transported by a queue is decided by the DAQModules, queue's types are strongly controlled by the framework. 
 Users are not suppose to extend the queue and the available queues are defined in the framework with a dedicated `enum`. 
 
-## `QueueService`
+## `QueueRegistry`
 
 This is the queue factory responsible to deliver to each DAQModule the queue based on the appropriate name. 
 The service instantiates the queues based on their type and on the memory type to be exchanged between modules.
