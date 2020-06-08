@@ -8,7 +8,10 @@ curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/qu
 chmod +x quick-start.sh
 ./quick-start.sh
 ```
-which will install the needed repos and provide you with a file you can then source to perform the build, `source_me_to_build`.
+which will install the needed repos and provide you with a file you can then source to perform the build, `source_me_to_build`. You can also pass the script the ` --clean` option to perform a clean build, i.e.
+```
+source source_me_to_build --clean
+```
 
 If you don't have access to the cvmfs product area, then you can follow the instructions below. 
 
