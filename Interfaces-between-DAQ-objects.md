@@ -5,4 +5,4 @@ There are no restriction on the number of Modules a queue is connected to so the
 
 Documentations on the specific objects can be find at these links:
 * [DAQModules](https://github.com/DUNE-DAQ/app-framework/wiki/User-Modules)
-* [Queues](https://github.com/DUNE-DAQ/app-framework/wiki/Buffer-interfaces)
+* [Queues](https://github.com/DUNE-DAQ/app-framework/wiki/Queue-interfaces)
