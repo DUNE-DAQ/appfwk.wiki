@@ -6,19 +6,23 @@ The overall diagram of the object used to move data between the DAQModules is
 
 ![Queue UML](https://user-images.githubusercontent.com/31312964/84046595-38258300-a9a2-11ea-8743-56862a5d1020.png)
 
-## `Queue` overview. 
+## `Queue` overview
 
 This is the basic interface for all transport methods. 
-Queues objects are not directly accessible from the DAQModule side: DAQModules can simply construct DAQSink 
-Buffers are stored by `DAQProcess` as pointers to this interface in the `buffer_map`. This interface contains only the most basic methods needed by `DAQProcess`.
+Queue interfaces are quite simple: 
+* they have a name used as a unique-ID inside a process to make all the connections
+* they can `pop` and `push` objects
+* they can check whether the previous methods can be performed based on the internal memory conditions of the queue. 
 
-## `Buffer<T>`
+While the memory type transported by a queue is decided by the DAQModules, queue's types are strongly controlled by the framework. 
+Users are not suppose to extend the queue and the available queues are defined in the framework with a dedicated `enum`. 
 
-This interface introduces template semantics for buffers. Any buffer implementations which can move multiple types of data should inherit from this interface or one of its descendants.
+## `QueueService`
 
-## `QueueSink<T>`, `QueueSource<T>`
-
-These are "behavior" interfaces, which define methods which are of interest to UserModules. UserModules should prefer behavior interfaces over specific implementations, as the `ModuleList` is responsible for instantiating implementations that satisfy the requirements of the UserModules on each end of the Buffer.
+This is the queue factory responsible to deliver to each DAQModule the queue based on the appropriate name. 
+The service instantiates the queues based on their type and on the memory type to be exchanged between modules.
+The queue's type is a configurable parameter and has to be one of those provided by the framework, the memory is specified by the module with a template request. 
+In case two modules are connected by a queue with the same name but different type/memory  an ERS Issues is thrown. 
 
 # Buffer Interface usage notes
 
