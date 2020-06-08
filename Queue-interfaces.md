@@ -1,8 +1,10 @@
-This page should contain the documentation for Buffer interface. 
+This page should contain the documentation for Queue interface. 
 
-# Current Interfaces
+# Queue Interfaces and related objects
 
-## `BufferI`
+The overall diagram of the object used to move data between the DAQModules is ![Queue UML](https://user-images.githubusercontent.com/31312964/84046595-38258300-a9a2-11ea-8743-56862a5d1020.png)
+
+## `Queue`
 
 This is the basic interface for all Buffer classes. Buffers are stored by `DAQProcess` as pointers to this interface in the `buffer_map`. This interface contains only the most basic methods needed by `DAQProcess`.
 
