@@ -27,7 +27,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(ers)
-add_subdirectory(app-framework)
+add_subdirectory(appfwk)
 ```
 
 <details><summary>Some details</summary>
@@ -52,7 +52,7 @@ endif()
 
 Please note that the DUNE version of ERS does not provide shared object libraries so the package has to be compiled together with the application framework. This means that the repository has to be in the same directory as the application framework repositories and your ``CMakeLists.txt`` file has to be instructed to compile also ERS.
 
-Before going on with the compilation, make sure your environment has all the necessary requirements, please see the [complete list here](https://github.com/DUNE-DAQ/app-framework/wiki/Third-Party-Software).
+Before going on with the compilation, make sure your environment has all the necessary requirements, please see the [complete list here](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software).
 
 
 ## Compiling
@@ -65,15 +65,15 @@ In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain
 An example can be
 ```bash
 cd MyTopDir
-export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/app-framework/src
-export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/app-framework/test
+export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/appfwk/src
+export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/appfwk/test
 ```
 The same has to be done for `LD_LIBRARY_PATH`.
 
 Once the environment is set, just run the one you need.  
 For example, from MyTopDir, you can run 
 ```bash
-app-framework/apps/echo_test_app -c QueryResponseCommandFacility
+appfwk/apps/echo_test_app -c QueryResponseCommandFacility
 ```
 
 <details><summary>Some additional information</summary>
@@ -82,7 +82,7 @@ app-framework/apps/echo_test_app -c QueryResponseCommandFacility
 
 ### TRACE Messages
 
-To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables _before_ running `app-framework/apps/simple_test_app`.  One example is to use a command like `export TRACE_NAME=TRACE`.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki). For example, the [Circular Memory Buffer](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Circular_Memory_Buffer) section in the TRACE Quick Start talks about the env vars that you can use to enable tracing.)
+To enable the sending of TRACE messages to a memory buffer, you can set one of several TRACE environmental variables _before_ running `appfwk/apps/simple_test_app`.  One example is to use a command like `export TRACE_NAME=TRACE`.  (For more details, please see the [TRACE package documentation](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Wiki). For example, the [Circular Memory Buffer](https://cdcvs.fnal.gov/redmine/projects/trace/wiki/Circular_Memory_Buffer) section in the TRACE Quick Start talks about the env vars that you can use to enable tracing.)
 
 To view the TRACE messages in the memory buffer, you can use the following additional steps:
 
