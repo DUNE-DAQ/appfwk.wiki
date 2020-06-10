@@ -1,8 +1,8 @@
 Welcome to the Dune DAQ wiki!
 
-This area can be used as a collaborative working area for documentation that has not yet been finalized. Once the task force has agreed to adopt a document, it should be placed in the repository, and the links here should be updated accordingly.
+This area can be used as a collaborative working area for documentation that has not yet been finalised. Once the task force has agreed to adopt a document, it should be placed in the repository, and the links here should be updated accordingly.
 
-This wiki lives in the **app-framework** but it supposed to serve as a guideline for all the project.
+This wiki lives in the **appfwk** but it supposed to serve as a guideline for all the project.
 
 ## Content overview
 * [Glossary](https://github.com/DUNE-DAQ/app-framework/wiki/Glossary-of-Terms)
