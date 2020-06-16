@@ -1,3 +1,5 @@
+[v1 pre-release checklist](https://github.com/DUNE-DAQ/appfwk/wiki/App-Fwk-v1-pre-release-checklist)
+
 ### Archived notes from before version 1
 
 * [Decisions to be taken](https://github.com/DUNE-DAQ/app-framework/wiki/Decisions-to-make)
