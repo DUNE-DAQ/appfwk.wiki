@@ -10,7 +10,6 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 * [Coding style](https://github.com/DUNE-DAQ/app-framework/wiki/Code-style)
 * [Interfaces](https://github.com/DUNE-DAQ/app-framework/wiki/Interfaces-between-DAQ-objects)
 * [Compiling and running](https://github.com/DUNE-DAQ/app-framework/wiki/Compiling-and-running)
-* [Representative applications](https://github.com/DUNE-DAQ/app-framework/wiki/Representative-applications)
 * [Testing](https://github.com/DUNE-DAQ/app-framework/wiki/Testing)
 
 ## User Documentation
