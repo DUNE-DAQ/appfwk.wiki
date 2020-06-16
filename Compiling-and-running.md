@@ -73,7 +73,7 @@ The same has to be done for `LD_LIBRARY_PATH`.
 Once the environment is set, just run the one you need.  
 For example, from MyTopDir, you can run 
 ```bash
-appfwk/apps/echo_test_app -c QueryResponseCommandFacility
+build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
 ```
 
 <details><summary>Some additional information</summary>
