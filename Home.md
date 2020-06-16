@@ -14,7 +14,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## User Documentation
 
-This is just a placeholder area.  Maybe we move pages like 'Compiling and running' here...
+This is just a placeholder area at the moment.  Maybe we move pages like 'Compiling and running' here...
 
 ## Reference Documentation
 
