@@ -4,3 +4,5 @@ The list of action items to complete before releasing v1:
 * Review wiki pages - delete obsolete pages and check that others are up-to-date
 * Finish Folly Queue implementation integration
 * Consistently replace trace and std::exception with ers
+
+* list of items that still remain to be done (post v1)
