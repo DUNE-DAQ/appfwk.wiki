@@ -23,3 +23,9 @@
   * Merge the latest single-CMakeLists.txt changes into the "develop" branch
   * [DONE] remove test/producer_consumer_test_app.cxx from the appfwk repo
   * add the setting of the cet_plugin_path env var to the source_me_to_build script
+
+* documentation requests:
+  * [from Kurt] In trying to create the top-level CMakeLists.txt file for the example user package, it would be helpful to have a medium-level guide to what is in the standard CMakeLists.txt file.  This could take the form of comments in the file, or a Wiki page that describes the different sections of the file.  Some information that I would find useful:
+    * what are the functions of the point_build_to() and MakeDataTypeLibraries() macros
+    * what are the scope(s) of the various set, add_xyz, and target_link_libraries calls (I'm guessing that their scope is the most-recent call to point_build_to(), but it would be nice to have that verified.
+    * in writing this, I realize that there are a number of ways to organize or view the the documentation that I'm thinking about.  One is an explanation of the parts of the CMakeLists.txt file that is used in the appfwk repo.  That might be useful as part of a tutorial on the appfwk and/or software coordination.  A second type of documentation would be reference information on each of the CMake macros that are part of the DUNE DAQ environment, what they do, how to use them, etc.  A third type of documentation would describe the elements of the CMakeLists.txt file that users should create in their user-DAQModule packages.  Once I understand the parts of the CMakeLists.txt file that is used in the appfwk repo, I'm sure that I can create this third type of documentation, but it would be great to have the first type of documentation to help me do that.
