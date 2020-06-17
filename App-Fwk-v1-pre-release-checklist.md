@@ -6,4 +6,6 @@
 * Consistently replace trace and std::exception with ers
 * [Alessandro] Change execute_command to a register command with callback interface ?
 
-#  list of items that still remain to be done (post v1)
+*  list of items that still remain to be done (post v1)
+
+* handling of externals
