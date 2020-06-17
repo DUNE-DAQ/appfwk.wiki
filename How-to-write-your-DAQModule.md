@@ -12,10 +12,11 @@ No restrictions on the number of threads is in place at the moment.
 Every piece of code that is related to the application framework will be part of a large suite of software that will required long term maintenance and support given the long lifetime of the DUNE experiment.
 It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide) is respected.
 
-## Thread Helper
+<!--
+ ## Thread Helper
 Writing thread safe code can be disorienting. 
 The application framework provides a utility called [ThreadHelper](https://github.com/DUNE-DAQ/appfwk/blob/develop/include/appfwk/DAQModuleThreadHelper.hpp) that can be used in order to facilitate the Module development.
-
+-->
 
 # Compilation
 DAQMOdules need to be allocated dynamically simply via their name. 
