@@ -5,6 +5,7 @@
 * Finish Folly Queue implementation integration
 * Consistently replace trace and std::exception with ers
 * [Alessandro] Change execute_command to a register command with callback interface ?
+* [Phil/Pengfei] Include UPS-ified folly dependencies in cvmfs. Move/copy Phil's repo to generate the dependencies under DUNE DAQ.
 
 *  list of items that still remain to be done (post v1)
 
