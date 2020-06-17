@@ -7,6 +7,9 @@
 * [Alessandro] Change execute_command to a register command with callback interface ?
 * [Phil/Pengfei] Include UPS-ified folly dependencies in cvmfs. Move/copy Phil's repo to generate the dependencies under DUNE DAQ.
 
-*  list of items that still remain to be done (post v1)
+* document the list of items that we knowingly deferred in v1.  This list is a candidate for a Wiki page and a README file in the appfwk repo.
+  * Candidate topics:
+    * the Queue pop() interface
 
-* handling of externals
+* depending on the outcome of Alessandro's investigation into registering commands from DAQModules, possibly remove echo_test_app and DebugLoggingDAQModule from the appfwk repo.
+
