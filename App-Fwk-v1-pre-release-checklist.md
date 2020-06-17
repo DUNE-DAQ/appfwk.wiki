@@ -35,4 +35,4 @@
 
 * Questions:
   * [From Kurt] There are a number of warnings when we run source_me_to_build (mainly unused parameters).  Should we do something to remove those warnings (e.g. change the code that is being warned about) or just document what users should overlook?
-
+  * [From Kurt] Why does "build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json" crash with a Segmentation fault after being given a "start" command?
