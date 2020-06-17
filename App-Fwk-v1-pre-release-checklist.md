@@ -4,6 +4,6 @@
 * Review wiki pages - delete obsolete pages and check that others are up-to-date
 * Finish Folly Queue implementation integration
 * Consistently replace trace and std::exception with ers
-* Change execute_command to a register command with callback interface ?
+* [Alessandro] Change execute_command to a register command with callback interface ?
 
 #  list of items that still remain to be done (post v1)
