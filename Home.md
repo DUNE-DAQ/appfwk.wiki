@@ -7,7 +7,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 ## Content overview
 * [Glossary](https://github.com/DUNE-DAQ/appfwk/wiki/Glossary-of-Terms)
 * [Contributor's Guide](https://github.com/DUNE-DAQ/appfwk/wiki/Contributors-Guide) (Maybe move this to the Developer Notes section?)
-* [Coding style](https://github.com/DUNE-DAQ/appfwk/wiki/Code-style)
+* [Coding style](https://github.com/DUNE-DAQ/appfwk/wiki/Coding-style)
 * [Interfaces](https://github.com/DUNE-DAQ/appfwk/wiki/Interfaces-between-DAQ-objects)
 * [Compiling and running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running)
 * [Testing](https://github.com/DUNE-DAQ/appfwk/wiki/Testing)
