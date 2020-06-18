@@ -11,6 +11,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 * [Interfaces](https://github.com/DUNE-DAQ/appfwk/wiki/Interfaces-between-DAQ-objects)
 * [Compiling and running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running)
 * [Testing](https://github.com/DUNE-DAQ/appfwk/wiki/Testing)
+* [Creating a new package](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package)
 
 ## User Documentation
 
