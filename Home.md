@@ -19,4 +19,4 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 * [Coding style](https://github.com/DUNE-DAQ/appfwk/wiki/Coding-style)
 * [Interfaces](https://github.com/DUNE-DAQ/appfwk/wiki/Interfaces-between-DAQ-objects)
 * [Testing](https://github.com/DUNE-DAQ/appfwk/wiki/Testing)
-* [Developer Notes](https://github.com/DUNE-DAQ/appfwk/wiki/Developer-Notes)
+* [Framework Developer Notes](https://github.com/DUNE-DAQ/appfwk/wiki/Developer-Notes)
