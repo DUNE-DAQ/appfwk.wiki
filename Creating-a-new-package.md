@@ -2,7 +2,7 @@
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running).
 
-After installation, you'll see that there are already two CMake projects installed, appfwk and ers (daq-buildtools, which provides CMake modules for DUNE DAQ developers, is not itself a CMake project). You'll also notice that `ers` and `appfwk` are git repos; you'll want your project to reside in a git repo as well. 
+After installation of the development environment, you'll see that there are already two CMake projects installed, appfwk and ers (daq-buildtools, which provides CMake modules for DUNE DAQ developers, is not itself a CMake project). You'll also notice that `ers` and `appfwk` are git repos; you'll want your project to reside in a git repo as well. 
 
 ## The superproject CMakeLists.txt
 
@@ -17,23 +17,47 @@ Every project which is installed in your development area is actually a subproje
 
 You'll also notice that the ers and appfwk projects are added in `CMakeLists.txt` via the passing of their subdirectories to CMake's `add_subdirectory` command; once you have your project subdirectory, you'll want to add it to the superproject `CMakeLists.txt` file as well so it knows your work should be part of the overall build. 
 
+## Your project's CMakeLists.txt file
+
+If you're in the directory in which you ran `quick-start.sh`, you can look at `ers/CMakeLists.txt` and `appfwk/CMakeLists.txt` for examples of project CMakeLists.txt files. If you're familiar with CMake (and if you're not, you should get familiar) you'll already know many of the commands- declaring a project, e.g., or adding a library. 
+
+However, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow; looking at `appfwk/CMakeLists.txt` is a good way to learn about both of these. Guidelines to follow are:
+
+* There there should be only one CMakeLists.txt file in your project, and it should be in the base directory of your project. 
+
+* It's recommended that you link the libraries defined by DAQ_LIBRARIES_UNIVERSAL into the libraries you create, and DAQ_LIBRARIES_UNIVERSAL_EXE into the executables you create
+
+* You may also want to define a DAQ_LIBRARIES_PACKAGE, which define additional libraries your package's executables and libraries should generally depend on
+
+* CMake commands which are specific to the code in a subdirectory tree should be clustered in the same location, and they should be prefaced with the name of the subdirectory wrapped in the `point_build_to` CMake function. E.g., for the code in `appfwk/apps` we have:
+```
+point_build_to( apps )
+
+add_executable(daq_application apps/daq_application.cxx)
+target_link_libraries(daq_application ${DAQ_LIBRARIES_UNIVERSAL_EXE} ${DAQ_LIBRARIES_PACKAGE})
+```
+Here, `point_build_to(apps)` will ensure that the ensuing targets will be placed in a subdirectory of the CMAKE_BINARY_DIR directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable `build/appfwk/apps/daq_application`, where the path is given relative to the base super project directory. 
+
+You'll also notice that we link in the DAQ_LIBRARIES_UNIVERSAL libraries defined in the superproject CMakeLists.txt, as well as libraries specific to the appfwk package, defined in DAQ_LIBRARIES_PACKAGE
+
+The other function currently provided by the DAQ CMake module is `add_unit_test`. Examples of this function's use can be found at the bottom of the `appfwk/CMakeLists.txt` file. If you pass this function a name, e.g., `mytest`, it will create a unit test executable off of a source file called `unittest/mytest.cxx`, and handle linking in common libraries and the needed Boost unit test dependencies. 
+
+
 ## source_me_to_build
 
-As you've discovered from the Compiling-and-Running section you were pointed to earlier, `quick-start.sh`, along with constructing the superproject `CMakeLists.txt` file, also constructs a file called `source_me_to_build` which does what it says it's going to do. The first time it's sourced in an environment (but not subsequent times), prior to building it also performs ups setups of dependencies (Boost, etc.) which `ers` and `appfwk` rely on. If you have any new dependencies, you'll want to add them by looking for the `setup_returns` variable in `source_me_to_build` and extending it, e.g.
+As you've discovered from the Compiling-and-Running section you were pointed to earlier, `quick-start.sh`, along with constructing the superproject `CMakeLists.txt` file, also constructs a file called `source_me_to_build` which does what it says it's going to do. The first time it's sourced in an environment (but not subsequent times), prior to building it also performs ups setups of dependencies (Boost, etc.) which `ers` and `appfwk` rely on. If you have any new dependencies, you'll want to add them by looking for the `setup_returns` variable in `source_me_to_build`. You'll see there are several packages where for each package, there's a ups setup followed by an appending of the return value of the setup to `setup_returns`. You should do the same for each dependency you want to add, e.g.
 
 ```
-setup dependency_I_am_introducing version_of_the_dependency # And perhaps qualifiers, e.g., -q e19:debug
+setup <dependency_I_am_introducing> <version_of_the_dependency> # And perhaps qualifiers, e.g., -q e19:debug
 setup_returns=$setup_returns"$? "
 ```
 
 The `source_me_to_build` script uses `setup_returns` to check that all the packages were setup without a nonzero return value. 
 
-If you're in the directory in which you ran `quick-start.sh`, you can look at `ers/CMakeLists.txt` and `appfwk/CMakeLists.txt` for examples of project CMakeLists.txt files. 
-
 You may also want to set up additional environment variables for your new project in `source_me_to_build`. An example of this can be found near the end of the file, with this line:
 ```
 . $builddir/appfwk/scripts/setupForRunning.sh
 ```
-...which sets path and lib variables needed by appfwk executables. 
+...which sets path and lib variables needed by appfwk executables. If you have multiple environment variables you want to set up, it's not a bad idea to put them into a single file which `source_me_to_build` can then itself source. This is, of course, what's done for appfwk. 
 
 
