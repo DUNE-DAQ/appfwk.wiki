@@ -1,18 +1,18 @@
 # The list of action items to complete before releasing v1:
 
-* [Kurt] create an example 'user' package that has a small number of example DAQModules and the JSON configuration file that should be used to create a DAQ application that uses them.  
+* [Kurt] create an example 'user' package that has a small number of example DAQModules and the JSON configuration file that should be used to create a DAQ application that uses them. [Issue #52](https://github.com/DUNE-DAQ/appfwk/issues/52)
 
-* [Marco/Eric] Review wiki pages - delete obsolete pages and check that others are up-to-date
+* [Marco/Eric] Review wiki pages - delete obsolete pages and check that others are up-to-date [Issue #53](https://github.com/DUNE-DAQ/appfwk/issues/53)
 
-* Finish Folly Queue implementation integration
+* Finish Folly Queue implementation integration [Pull Request #40](https://github.com/DUNE-DAQ/appfwk/pull/40)
 
-* Consistently replace trace and std::exception with ers
+* Consistently replace trace and std::exception with ers [Issue #54](https://github.com/DUNE-DAQ/appfwk/issues/54)
 
-* [Alessandro] Change execute_command to a register command with callback interface ?
+* [Alessandro] Change execute_command to a register command with callback interface ? [Issue #55](https://github.com/DUNE-DAQ/appfwk/issues/55)
 
 * [Phil/Pengfei] Include UPS-ified folly dependencies in cvmfs. Move/copy Phil's repo to generate the dependencies under DUNE DAQ.
 
-* document the list of items that we knowingly deferred in v1.  This list is a candidate for a Wiki page and a README file in the appfwk repo.
+* document the list of items that we knowingly deferred in v1.  This list is a candidate for a Wiki page and a README file in the appfwk repo. [Issue #57](https://github.com/DUNE-DAQ/appfwk/issues/57)
   * Candidate topics:
     * the Queue pop() interface
 
