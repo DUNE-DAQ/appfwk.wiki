@@ -65,8 +65,12 @@ In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain
 An example can be
 ```bash
 cd MyTopDir
-export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/build/appfwk/src
-export CET_PLUGIN_PATH=$CET_PLUGIN_PATH:$PWD/build/appfwk/test
+export CET_PLUGIN_PATH=$PWD/build/appfwk/src:$CET_PLUGIN_PATH
+export CET_PLUGIN_PATH=$PWD/build/appfwk/test:$CET_PLUGIN_PATH
+
+export LD_LIBRARY_PATH=$PWD/build/appfwk/src:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$PWD/build/appfwk/test:$LD_LIBRARY_PATH
+
 ```
 The same has to be done for `LD_LIBRARY_PATH`.
 
