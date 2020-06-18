@@ -10,7 +10,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## Development Documentation
 
-* [Contributor's Guide](https://github.com/DUNE-DAQ/appfwk/wiki/Contributors-Guide) (Maybe move this to the Developer Notes section?)
+* [Contributor's Guide](https://github.com/DUNE-DAQ/appfwk/wiki/Contributors-Guide) 
 * [Creating a new package](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package)
 
 ## Reference Documentation
