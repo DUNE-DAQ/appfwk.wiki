@@ -72,7 +72,6 @@ export LD_LIBRARY_PATH=$PWD/build/appfwk/src:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$PWD/build/appfwk/test:$LD_LIBRARY_PATH
 
 ```
-The same has to be done for `LD_LIBRARY_PATH`.
 
 Once the environment is set, just run the one you need.  
 For example, from MyTopDir, you can run 
