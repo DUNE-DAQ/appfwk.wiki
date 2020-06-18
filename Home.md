@@ -5,12 +5,12 @@ This area can be used as a collaborative working area for documentation that has
 This wiki lives in the **appfwk** but it supposed to serve as a guideline for all the project.
 
 ## Content overview
-* [Glossary](https://github.com/DUNE-DAQ/app-framework/wiki/Glossary-of-Terms)
-* [Contributor's Guide](https://github.com/DUNE-DAQ/app-framework/wiki/Contributors-Guide) (Maybe move this to the Developer Notes section?)
-* [Coding style](https://github.com/DUNE-DAQ/app-framework/wiki/Code-style)
-* [Interfaces](https://github.com/DUNE-DAQ/app-framework/wiki/Interfaces-between-DAQ-objects)
-* [Compiling and running](https://github.com/DUNE-DAQ/app-framework/wiki/Compiling-and-running)
-* [Testing](https://github.com/DUNE-DAQ/app-framework/wiki/Testing)
+* [Glossary](https://github.com/DUNE-DAQ/appfwk/wiki/Glossary-of-Terms)
+* [Contributor's Guide](https://github.com/DUNE-DAQ/appfwk/wiki/Contributors-Guide) (Maybe move this to the Developer Notes section?)
+* [Coding style](https://github.com/DUNE-DAQ/appfwk/wiki/Code-style)
+* [Interfaces](https://github.com/DUNE-DAQ/appfwk/wiki/Interfaces-between-DAQ-objects)
+* [Compiling and running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running)
+* [Testing](https://github.com/DUNE-DAQ/appfwk/wiki/Testing)
 
 ## User Documentation
 
@@ -18,4 +18,4 @@ This is just a placeholder area at the moment.  Maybe we move pages like 'Compil
 
 ## Reference Documentation
 
-* [Developer Notes](https://github.com/DUNE-DAQ/app-framework/wiki/Developer-Notes)
+* [Developer Notes](https://github.com/DUNE-DAQ/appfwk/wiki/Developer-Notes)
