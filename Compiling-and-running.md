@@ -96,3 +96,7 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 * `trace_cntl show` or `trace_cntl show | trace_delta -ct 1` (The latter displays the timestamps in human-readable format.  Note that the messages are listed in reverse chronological order in both cases.)
 
 </details>
+
+## Next Steps
+
+* [Writing DAQModules](https://github.com/DUNE-DAQ/appfwk/wiki/How-to-write-your-DAQModule)
