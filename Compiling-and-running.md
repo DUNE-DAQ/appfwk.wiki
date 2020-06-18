@@ -99,4 +99,5 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 ## Next Steps
 
+* [Creating your package](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package)
 * [Writing DAQModules](https://github.com/DUNE-DAQ/appfwk/wiki/How-to-write-your-DAQModule)
