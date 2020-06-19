@@ -5,12 +5,15 @@ This page should contain the documentation for `DAQModule` interface.
 The `DAQModule` is the main insertion point for user-written code. 
 Each `DAQModule` should be self-contained and focused on a single task. 
 "Self-contained" means that it should not rely on the presence of any other DAQModules in the same application.
-The "Single task" can be as complex as necessary to achieve desired functionality. 
+The "Single task" can be as complex as necessary to achieve the desired functionality. 
 
-The `DAQModule` interfaces has the role of associating each command to an operation. 
-The association is dynamic and configurable but eventually to each command has to be associated a single function in that
+The `DAQModule` interface has the role of associating each command to an operation. 
+The association is configurable but eventually each command has to be associated a single function  that
 * returns a void
-* accept as an input a `const vector<string> &` from which to extract specific of the command.
+* accepts as an input a `const vector<string> &` from which to extract command specifics.
+This is done via the method `register_command`.
+
+Whenever a DAQModule is created by the DAQProcess, the DAQProcess sets a configuration via `configure()` and calls the init() method before any execute_command can be invoked. 
 
 ## `GraphConstructor`
 The `GraphConstructor` is the object that essentially decouples the configuration interfaces with the construction of the `DAQProcess`. 
