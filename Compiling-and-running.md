@@ -65,7 +65,7 @@ For example:
 mkdir build
 cd build
 cmake ..
-make -j8
+make -j8 # This parameter should be adjusted to reflect the number of CPU cores on your build machine
 ```
 CMake only needs to be run manually once for a new build area, or if a file is added to a directory that is being parsed using a CMake file(GLOB ...) statement. Because of this, the CMakeLists.txt distributed with appfwk does not use file(GLOB...) and its use is discouraged for other DUNE-DAQ packages.
 
