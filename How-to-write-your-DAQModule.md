@@ -1,10 +1,19 @@
 This page contains a starting point to write a new DAQ Module compatible withe operation of the application framework. 
+Before reading this page, it is suggested to read the documentation the [https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules](DAQModule interface). 
 
 # Code
 From the C++ point of view, DAQ modules are implementation of a [DAQ Module interface](https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules). 
-That means that apart from the constructor (that receives a name) only one module has to be implemented: `execute_command()`.  
+That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
+The function has to handle all those configuration items that are not supposed to reconfigurable during the run. Optionally it can configure all those variables that can be overridden during run time.
 
-The overload function has to be a non blocking set of operations that changes the internal status of the module according to the command received. 
+The most important thing that `init` has to do is to call `register_command` in order to associate functions to each command that the module is expected to support. 
+Each function has to be a non blocking set of operations that changes the internal status of the module according to the command that it is implementing. 
+The prototype of each function is in the form 
+```C++
+void do_something( const vector<string> & args ) ;
+```
+The function can be virtual and the system is able to pick the most downstream specification. 
+
 It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
 No restrictions on the number of threads is in place at the moment.
 
