@@ -11,7 +11,8 @@ The `DAQModule` interface has the role of associating each command to an operati
 The association is configurable but eventually each command has to be associated a single function  that
 * returns a void
 * accepts as an input a `const vector<string> &` from which to extract command specifics.
-This is done via the method `register_command`.
+
+The assocation is done via the method `register_command`.
 
 Whenever a DAQModule is created by the DAQProcess, the DAQProcess sets a configuration via `configure()` and calls the init() method before any execute_command can be invoked. 
 
