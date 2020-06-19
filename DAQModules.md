@@ -1,6 +1,6 @@
 This page should contain the documentation for `DAQModule` interface. 
 
-![DAQModule UML](https://user-images.githubusercontent.com/31312964/85146924-07690780-b246-11ea-9f6d-5605ccfbc652.png)
+![DAQModule UML](https://user-images.githubusercontent.com/31312964/85157270-2a4de880-b253-11ea-8829-d226921a890f.png)
 
 The `DAQModule` is the main insertion point for user-written code. 
 Each `DAQModule` should be self-contained and focused on a single task. 
