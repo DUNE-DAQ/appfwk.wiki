@@ -1,5 +1,4 @@
 This page contains a starting point to write a new DAQ Module compatible withe operation of the application framework. 
-Before reading this page, it is suggested to read the documentation the [https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules](DAQModule interface). 
 
 # Code
 From the C++ point of view, DAQ modules are implementation of a [DAQ Module interface](https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules). 
@@ -13,6 +12,12 @@ The prototype of each function is in the form
 void do_something( const vector<string> & args ) ;
 ```
 The function can be virtual and the system is able to pick the most downstream specification. 
+
+Assuming that the name of the module your are developing is `MyNewDAQModule` a call do associate the command `"start"` to a function called `do_start` will be 
+```C++
+register_command("start",  & MyNewDAQModule::do_start);
+```
+
 
 It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
 No restrictions on the number of threads is in place at the moment.
