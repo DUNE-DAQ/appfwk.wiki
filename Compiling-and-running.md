@@ -79,7 +79,7 @@ For example, from MyTopDir, you can run
 build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
 ```
 
-This example accepts commands _start_ and _stop_.
+This example accepts commands _configure_, _start_, _stop_, _unconfigure_, _quit_.
 
 <details><summary>Some additional information</summary>
 
