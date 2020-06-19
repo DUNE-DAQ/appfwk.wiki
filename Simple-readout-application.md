@@ -26,3 +26,9 @@ At any point, the chain of the simple graph can interrupted by a fan-out module 
 
 ### Queues 
 The whole graph can be build using only *SPSC queues* as per the simply construction. Anyway the version that dumps information on screen can have a circular buffer instead of a queue. This can be used to limit the amount of output on screen if it becomes not manageable. 
+
+## Producer/Consumer Test Application
+
+
+
+The Application Framework v1 supplies `producer_consumer_dynamic_test.json`, which is a mock-up of the above application. FakeDataProducer creates vectors of integers, which are given to a FanOutDAQModule, which distributes them to two FakeDataConsumers.
