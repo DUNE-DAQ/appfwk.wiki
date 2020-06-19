@@ -14,7 +14,7 @@ The association is configurable but eventually each command has to be associated
 
 The assocation is done via the method `register_command`.
 
-Whenever a DAQModule is created by the DAQProcess, the DAQProcess sets a configuration via `configure()` and calls the init() method before any execute_command can be invoked. 
+Whenever a DAQModule is created by the DAQProcess, the DAQProcess sets a configuration via `configure()` and calls the `init()` method before any execute_command can be invoked. 
 
 ## `GraphConstructor`
 The `GraphConstructor` is the object that essentially decouples the configuration interfaces with the construction of the `DAQProcess`. 
