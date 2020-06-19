@@ -58,6 +58,15 @@ Before going on with the compilation, make sure your environment has all the nec
 ## Compiling
 Once the structure is set up, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
 
+For example:
+```
+mkdir build
+cd build
+cmake ..
+make -j8
+```
+CMake only needs to be run manually once for a new build area, or if a file is added to a directory that is being parsed using a CMake file(GLOB ...) statement. Because of this, the CMakeLists.txt distributed with appfwk does not use file(GLOB...) and its use is discouraged for other DUNE-DAQ packages.
+
 ## Running
 The commands listed above will build all the apps from the app directories in each repository. 
 In order to run, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
