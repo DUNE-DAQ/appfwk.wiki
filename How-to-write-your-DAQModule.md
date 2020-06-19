@@ -25,7 +25,7 @@ No restrictions on the number of threads is in place at the moment.
 
 ## Good practices
 Every piece of code that is related to the application framework will be part of a large suite of software that will require long term maintenance and support given the long lifetime of the DUNE experiment.
-It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide) is respected.
+It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md) is respected.
 
 <!--
  ## Thread Helper
