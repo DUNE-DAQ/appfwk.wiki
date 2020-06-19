@@ -29,6 +29,6 @@ The whole graph can be build using only *SPSC queues* as per the simply construc
 
 ## Producer/Consumer Test Application
 
-
+![image](https://user-images.githubusercontent.com/61473357/85172069-ed272d80-b235-11ea-8d3e-d99834b16102.png)
 
 The Application Framework v1 supplies `producer_consumer_dynamic_test.json`, which is a mock-up of the above application. FakeDataProducer creates vectors of integers, which are given to a FanOutDAQModule, which distributes them to two FakeDataConsumers.
