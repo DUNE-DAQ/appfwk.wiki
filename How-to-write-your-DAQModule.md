@@ -3,7 +3,8 @@ This page contains a starting point to write a new DAQ Module compatible withe o
 # Code
 From the C++ point of view, DAQ modules are implementation of a [DAQ Module interface](https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules). 
 That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
-The function has to handle all those configuration items that are not supposed to reconfigurable during the run. Optionally it can configure all those variables that can be overridden during run time.
+The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
+Optionally it can configure all those variables that can be overridden during run time.
 
 The most important thing that `init` has to do is to call `register_command` in order to associate functions to each command that the module is expected to support. 
 Each function has to be a non blocking set of operations that changes the internal status of the module according to the command that it is implementing. 
@@ -13,7 +14,7 @@ void do_something( const vector<string> & args ) ;
 ```
 The function can be virtual and the system is able to pick the most downstream specification. 
 
-Assuming that the name of the module your are developing is `MyNewDAQModule` a call do associate the command `"start"` to a function called `do_start` will be 
+Assuming that the name of the module you are developing is `MyNewDAQModule` a call to associate the command `"start"` to a function called `do_start` will be 
 ```C++
 register_command("start",  & MyNewDAQModule::do_start);
 ```
