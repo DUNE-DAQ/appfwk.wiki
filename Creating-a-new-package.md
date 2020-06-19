@@ -25,9 +25,9 @@ However, on top of the CMake language itself, there are CMake functions which ha
 
 * There there should be only one CMakeLists.txt file in your project, and it should be in the base directory of your project. 
 
-* It's recommended that you link the libraries defined by DAQ_LIBRARIES_UNIVERSAL into the libraries you create, and DAQ_LIBRARIES_UNIVERSAL_EXE into the executables you create
+* It's recommended that you link the libraries defined by DAQ_LIBRARIES_UNIVERSAL into the libraries you create, and DAQ_LIBRARIES_UNIVERSAL_EXE into the executables you create.  An example of the latter is shown in the 'target_link_libraries' line below.
 
-* You may also want to define a DAQ_LIBRARIES_PACKAGE CMake variable, which define additional libraries your package's executables and libraries should generally depend on
+* You may also want to define a DAQ_LIBRARIES_PACKAGE CMake variable, which define additional libraries your package's executables and libraries should generally depend on (also shown below)
 
 * CMake commands which are specific to the code in a subdirectory tree should be clustered in the same location, and they should be prefaced with the name of the subdirectory wrapped in the `point_build_to` CMake function. E.g., for the code in `appfwk/apps` we have:
 ```
