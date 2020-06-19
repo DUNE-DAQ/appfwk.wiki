@@ -13,7 +13,7 @@ which will install the needed repos and provide you with a file you can then sou
 source source_me_to_build --clean
 ```
 
-Note that the steps from the [Compiling](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#compiling) section below can be mixed with `source_me_to_build` as needed.
+Note that the steps from the [Compiling](#compiling) section below can be mixed with `source_me_to_build` as needed.
 
 If you don't have access to the cvmfs product area, then you can follow the instructions below. 
 
