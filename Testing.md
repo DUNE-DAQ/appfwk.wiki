@@ -10,8 +10,8 @@ While you can run a unit test program without arguments, some arguments are very
 
 Integration tests look at how various units of code interact; unlike unit tests, there's no common approach to running them. As such, a list of integration tests and how to run them can be found in the list below:
 
-* [Queue testing](https://github.com/DUNE-DAQ/app-framework/wiki/Queue-testing)
+* [[Queue testing|Queue-testing]]
 * dummy_test_app: A simple application that statically instantiates a DummyModule DAQModule, which simply takes the command "stuff" to echo a string
-* producer_consumer_dynamic_test.json: A sample configuration file for `daq_application` which runs a version of the [Simple readout application](https://github.com/DUNE-DAQ/appfwk/wiki/Simple-readout-application) 
+* producer_consumer_dynamic_test.json: A sample configuration file for `daq_application` which runs a version of the [[Simple readout application|Simple-readout-application]]
 
 
