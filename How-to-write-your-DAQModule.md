@@ -1,7 +1,7 @@
 This page contains a starting point to write a new DAQ Module compatible withe operation of the application framework. 
 
 # Code
-From the C++ point of view, DAQ modules are implementation of a [DAQ Module interface](https://github.com/DUNE-DAQ/appfwk/wiki/DAQModules). 
+From the C++ point of view, DAQ modules are implementation of a [[DAQ Module interface|DAQModules]]. 
 That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
 The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
 Optionally it can configure all those variables that can be overridden during run time.
@@ -30,7 +30,7 @@ It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/bl
 <!--
  ## Thread Helper
 Writing thread safe code can be disorienting. 
-The application framework provides a utility called [ThreadHelper](https://github.com/DUNE-DAQ/appfwk/blob/develop/include/appfwk/DAQModuleThreadHelper.hpp) that can be used in order to facilitate the Module development.
+The application framework provides a utility called [ThreadHelper](https://github.com/DUNE-DAQ/appfwk/blob/develop/include/appfwk/ThreadHelper.hpp) that can be used in order to facilitate the Module development.
 -->
 
 # Compilation
