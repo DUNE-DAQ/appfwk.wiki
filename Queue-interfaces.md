@@ -28,6 +28,6 @@ In case two modules are connected by a queue with the same name but different ty
 The queue pointers shall never be directly visible from a `DAQModule` and in principle the `QueueRegistry` should not be called by the `DAQModulues` either, otherwise a DAQModule could have access to either `push` and `pop` of the same queue at the same time.  
 In order to avoid this, queues have dedicated wrappers that retrieve the proper queue based on the name, and perform the transport operation exposing only selected interfaces. 
 The wrappers are 
-* `QueueSink` the one that exposes `push`
-* `QueueSource` the one that exposes `pop`
+* `DAQSink` the one that exposes `push`
+* `DAQSource` the one that exposes `pop`
 Both are constructed simply using their name and will query the `QueueRegistry` to get the right `Queue` pointer. 
