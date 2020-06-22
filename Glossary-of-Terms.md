@@ -1,4 +1,4 @@
-This page defines the current language being used to describe elements of the DAQ Application Framework. [[discuss|discuss_Glossary_of_Terms]]
+This page defines the current language being used to describe elements of the DAQ Application Framework.
 
 ## Core Terms or General Concepts 
 * **DAQ System**: A set of DAQ Applications working in concert to perform the functions needed to effect data acquisition.
