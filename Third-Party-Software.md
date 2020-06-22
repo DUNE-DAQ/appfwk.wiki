@@ -40,6 +40,7 @@ Dependencies for the app-framework packages are managed via Spack. The instructi
 [Another caveat: when these instructions were tried on an AFS disk on the lxplus cluster, the `spack bootstrap` failed because of a failed `chmod 02755` call.  We could look into this problem, or maybe we just avoid AFS.]
 
 <details><summary>Spack Install Instructions</summary>
+
 ```bash
 # Install Spack
 git clone https://github.com/spack/spack.git
@@ -72,6 +73,7 @@ spack install --no-checksum trace@3.15.09 %gcc@8.2.0
 spack install cetlib@MVP1a %gcc@8.2.0 # Make sure to check out feature/for_dune in spack_art (see above)
 spack install nlohmann-json %gcc@8.2.0
 ```
+
 </details>
 
 <details><summary>Some details</summary>
