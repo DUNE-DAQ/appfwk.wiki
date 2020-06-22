@@ -39,6 +39,7 @@ Once setup, `cmake;make` will build the software using the setup products.
 Dependencies for the app-framework packages are managed via Spack. The instructions below describe how to install Spack and relevant software packages. It is probably best to do the spack installation outside of MyTopDir.  That way, if you create multiple MyTopDir(s), the same spack installation can be used for all of them.  Also, there seems to be some modification to `$HOME/.spack/linux/compilers.yaml` when we run `spack compiler find`.  With a single spack installation, the modifications to this file don't keep multiplying.
 [Another caveat: when these instructions were tried on an AFS disk on the lxplus cluster, the `spack bootstrap` failed because of a failed `chmod 02755` call.  We could look into this problem, or maybe we just avoid AFS.]
 
+<details><summary>Spack Install Instructions</summary>
 ```bash
 # Install Spack
 git clone https://github.com/spack/spack.git
@@ -71,6 +72,7 @@ spack install --no-checksum trace@3.15.09 %gcc@8.2.0
 spack install cetlib@MVP1a %gcc@8.2.0 # Make sure to check out feature/for_dune in spack_art (see above)
 spack install nlohmann-json %gcc@8.2.0
 ```
+</details>
 
 <details><summary>Some details</summary>
 
