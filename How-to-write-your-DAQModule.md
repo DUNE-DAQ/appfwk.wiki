@@ -21,7 +21,6 @@ register_command("start",  & MyNewDAQModule::do_start);
 
 
 It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
-No restrictions on the number of threads is in place at the moment.
 
 ## Good practices
 Every piece of code that is related to the application framework will be part of a large suite of software that will require long term maintenance and support given the long lifetime of the DUNE experiment.
