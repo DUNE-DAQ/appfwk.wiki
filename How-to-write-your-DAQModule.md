@@ -34,14 +34,14 @@ The application framework provides a utility called [ThreadHelper](https://githu
 -->
 
 # Compilation
-DAQMOdules need to be allocated dynamically simply via their name. 
+DAQModules need to be allocated dynamically simply via their name. 
 In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
 ```C++
-DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DebugLoggingDAQModule)
+DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DummyModule)
 ```
 In order to generate a shared object library that is linkable in runtime from the application framework, the name of the library has to be the in the form `<package>_<module_name_no_namespace>_duneDAQModule`.
 This can be achieved simply adding a line in the `CMakeLists.txt` file of your project in the form `add_library(<package>_<module_name_no_namespace>_duneDAQModule  path/to/my/file.cpp)`. 
 For example:
 ```CMake
-add_library(appfwk_DebugLoggingDAQModule_duneDAQModule test/DebugLoggingDAQModule.cpp)
+add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 ```
