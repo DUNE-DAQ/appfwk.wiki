@@ -10,9 +10,9 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## Development Documentation
 
-* [[Contributor's Guide|Contributors-Guide]]
 * [[Creating a new package|Creating-a-new-package]]
 * [[How to write your DAQModule|How-to-write-your-DAQModule]]
+* [[Application Framework Contributor's Guide|Contributors-Guide]]
 
 ## Reference Documentation
 
