@@ -10,7 +10,7 @@
 
 * [Alessandro] Change execute_command to a register command with callback interface ? [Issue #55](https://github.com/DUNE-DAQ/appfwk/issues/55)
 
-* [Phil/Pengfei] Include UPS-ified folly dependencies in cvmfs. Move/copy Phil's repo to generate the dependencies under DUNE DAQ.
+* [Phil/Pengfei] Include UPS-ified folly dependencies in cvmfs. Move/copy Phil's repo to generate the dependencies under DUNE DAQ. [Issue #61](https://github.com/DUNE-DAQ/appfwk/issues/61)
 
 * document the list of items that we knowingly deferred in v1.  This list is a candidate for a Wiki page and a README file in the appfwk repo. [Issue #57](https://github.com/DUNE-DAQ/appfwk/issues/57)
   * Candidate topics:
