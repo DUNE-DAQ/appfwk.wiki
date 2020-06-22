@@ -16,7 +16,7 @@
   * Candidate topics:
     * the Queue pop() interface
 
-* depending on the outcome of Alessandro's investigation into registering commands from DAQModules, possibly remove echo_test_app and DebugLoggingDAQModule from the appfwk repo.
+* [DONE] depending on the outcome of Alessandro's investigation into registering commands from DAQModules, possibly remove echo_test_app and DebugLoggingDAQModule from the appfwk repo.
 
 * items from our 17-June discussion that are not covered elsewhere in this list:
   * benchmark the performance of the queues that we have in v1 (and document that performance in the release notes?)
