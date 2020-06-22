@@ -4,5 +4,5 @@ A DAQ Process is a collection of DAQModules that are connected by object called 
 There are no restriction on the number of Modules a queue is connected to so the overall graph can scale to a high degree of complexity. 
 
 Documentations on the specific objects can be find at these links:
-* [DAQModules](https://github.com/DUNE-DAQ/app-framework/wiki/DAQModules)
-* [Queues](https://github.com/DUNE-DAQ/app-framework/wiki/Queue-interfaces)
+* [[DAQModules|DAQModules]]
+* [[Queues|Queue-interfaces]]
