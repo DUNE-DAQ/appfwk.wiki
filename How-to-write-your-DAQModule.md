@@ -33,7 +33,8 @@ The application framework provides a utility called [ThreadHelper](https://githu
 -->
 
 # Compilation
-DAQModules need to be allocated dynamically simply via their name. 
+DAQModules need to be created with a factory pattern simply via their name.
+In the application framework this is dune using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
 In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
 ```C++
 DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DummyModule)
