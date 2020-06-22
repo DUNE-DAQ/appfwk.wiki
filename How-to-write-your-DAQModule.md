@@ -7,7 +7,7 @@ The function has to handle all those configuration items that are not supposed t
 Optionally it can configure all those variables that can be overridden during run time.
 
 The most important thing that `init` has to do is to call `register_command` in order to associate functions to each command that the module is expected to support. 
-Each function has to be a non blocking set of operations that changes the internal status of the module according to the command that it is implementing. 
+Each function has to be a set of operations that changes the internal status of the module according to the command that it is implementing. 
 The prototype of each function is in the form 
 ```C++
 void do_something( const vector<string> & args ) ;
