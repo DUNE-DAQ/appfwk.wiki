@@ -1,6 +1,6 @@
 ## Setting up a development area
 
-To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running).
+To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
 
 After installation of the development environment, you'll see that there are already two CMake projects installed, appfwk and ers (daq-buildtools, which provides CMake modules for DUNE DAQ developers, is not itself a CMake project). You'll also notice that `ers` and `appfwk` are git repos; you'll want your project to reside in a git repo as well. 
 
