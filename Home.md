@@ -6,18 +6,18 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## User Documentation
 
-* [Compiling and running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running) -- Includes Quick-Start instructions
+* [[Compiling and running|Compiling-and-running]] -- Includes Quick-Start instructions
 
 ## Development Documentation
 
-* [Contributor's Guide](https://github.com/DUNE-DAQ/appfwk/wiki/Contributors-Guide) 
-* [Creating a new package](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package)
-* [How to write your DAQModule](https://github.com/DUNE-DAQ/appfwk/wiki/How-to-write-your-DAQModule)
+* [[Contributor's Guide]|Contributors-Guide]]
+* [[Creating a new package|Creating-a-new-package]]
+* [[How to write your DAQModule|How-to-write-your-DAQModule]]
 
 ## Reference Documentation
 
-* [Glossary](https://github.com/DUNE-DAQ/appfwk/wiki/Glossary-of-Terms)
-* [Coding style](https://github.com/DUNE-DAQ/appfwk/wiki/Coding-style)
-* [Interfaces](https://github.com/DUNE-DAQ/appfwk/wiki/Interfaces-between-DAQ-objects)
-* [Testing](https://github.com/DUNE-DAQ/appfwk/wiki/Testing)
-* [Framework Developer Notes](https://github.com/DUNE-DAQ/appfwk/wiki/Framework-Developer-Notes)
+* [[Glossary|Glossary-of-Terms]]
+* [[Coding style|Coding-style]]
+* [[Interfaces|Interfaces-between-DAQ-objects]]
+* [[Testing|Testing]]
+* [[Framework Developer Notes|Framework-Developer-Notes]]
