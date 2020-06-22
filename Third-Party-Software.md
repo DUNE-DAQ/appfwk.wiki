@@ -7,7 +7,7 @@ The application framework relies on third party software. The *complete* list of
 * *Boost libraries* - minimum required version is ???
 * *ERS* - Error Reporting Service. This is a package developed by ATLAS. The code can be found in the DUNE-DAQ organisation at this [link](https://github.com/DUNE-DAQ/ers). The package has a dedicated branch to be used fort the application framework installation: ```dune/devel```, make sure to check it out before attempting any compilation. At the moment the compilation of ERS has to be done together with the application framework as shared object libraries are not available. 
 * *Trace* - Minimum required version is v3_15_09  Source [here](https://cdcvs.fnal.gov/projects/trace)
-* *cetlib* - Tested version is v3_10_00
+* [https://cdcvs.fnal.gov/redmine/projects/cetlib/wiki](*cetlib*) - Tested version is v3_10_00
 * *nlohmann_json* - If not available to find_package, the CMake scripts will download the single-header version
 * *folly* - Folly has been packaged as a UPS product and is automatically set up by quick-start.sh
 ```
