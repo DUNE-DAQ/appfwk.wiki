@@ -105,6 +105,21 @@ build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test
 
 This example accepts commands _configure_, _start_, _stop_, _unconfigure_, _quit_.
 
+<details><summary>daq_application Command Line Arguments</summary>
+
+Use `daq_application --help` to see all of the possible options:
+```
+$ ./build/appfwk/apps/daq_application --help
+./build/appfwk/apps/daq_application known arguments (additional arguments will be stored and passed on):
+  -c [ --commandFacility ] arg CommandFacility plugin name
+  -m [ --configManager ] arg   ConfigurationManager plugin name
+  -s [ --service ] arg         Service plugin(s) to load
+  -j [ --configJson ] arg      JSON Application configuration file name
+  -h [ --help ]                produce help message
+```
+
+</details>
+
 <details><summary>Some additional information</summary>
 
 
