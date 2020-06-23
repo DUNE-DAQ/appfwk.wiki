@@ -4,7 +4,7 @@ This page should contain the documentation for Queue interface.
 
 The overall diagram of the object used to move data between the DAQModules is 
 
-![Queue UML](https://user-images.githubusercontent.com/31312964/84046595-38258300-a9a2-11ea-8743-56862a5d1020.png)
+![Queue UML](https://user-images.githubusercontent.com/31312964/85423669-e1f23b80-b56e-11ea-974f-f94d359333b9.png)
 
 ## `Queue` overview
 
@@ -13,6 +13,10 @@ Queue interfaces are quite simple:
 * they have a name used as a unique-ID inside a process to make all the connections
 * they can `pop` and `push` objects
 * they can check whether the previous methods can be performed based on the internal memory conditions of the queue. 
+
+Note that `push` and `pop` are void. 
+In order to check whether the operations succeeded they are supposed to be wrapped inside a `try - catch`. 
+The thrown exception is defined in the `Queue.hpp` interface and it is a ers issue called `QueueTimeoutExpired`.
 
 While the memory type transported by a queue is decided by the DAQModules, queue's types (`queue_kind`) are strongly controlled by the framework. 
 Users are not suppose to extend the queue and the available queues are defined in the framework with a dedicated `enum`. 
