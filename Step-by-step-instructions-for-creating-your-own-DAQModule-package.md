@@ -37,7 +37,7 @@ Here are the suggested steps for setting up a work area, in which you can create
   * `./build_daq_software.sh`
   * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
   * there may also be a warning message about an unused variable in `ers/src/Issue.cxx`. Again, this is nothing to worry about.
-* If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [link](https://github.com/DUNE-DAQ/appfwk/wiki#running-the-fanout-example-in-the-appfwk-repo)
+* If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [later on this page](https://github.com/DUNE-DAQ/appfwk/wiki#running-the-fanout-example-in-the-appfwk-repo) for doing that. 
 
 At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both, but of course you can skip to the latter by scrolling down half a page.
 
