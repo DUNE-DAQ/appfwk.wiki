@@ -79,7 +79,7 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 Here are the commands to create your own software package:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
 * copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
-  * edit this CMakeLists.txt file to change the name of the package to your package name
+  * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
   * (we'll do a couple more edits in a bit, but you can save and close this file now
 * create a `src` directory underneath `YOUR_PKG_DIR`
   * copy one of the *DAQModules* from the example package into the `src` directory
