@@ -158,11 +158,11 @@ Users who are interested in seeing the TRACE messages from the *listrev* example
 * enable the TRACE levels that you would like to see appear in the TRACE memory buffer with commands like the following:
   * `tonM -n RandomDataListGenerator 10`
   * `tonM -n RandomDataListGenerator 15`
-* view the messages in the TRACE memory buffer with `tshow`.  I appreciate seeing the timestamps in human-readable form, so I typically pipe the output of `tshow` to `tdelta` (both are provided by the TRACE package)
+* view the messages in the TRACE memory buffer.  I appreciate seeing the timestamps in human-readable form, so I typically pipe the output of `tshow` to `tdelta` as shown here (both are provided by the TRACE package)
   * `tshow | tdelta -ct 1 | more`
   * Note that the messages from the TRACE buffer are displayed in reverse time order (most recent message first)
 
-
+This short introduction to TRACE only describes a small fraction of its capabilities, and interested users are encouraged to read the Quick Start guide, the User's Guide, and other documentation provided [here](https://cdcvs.fnal.gov/redmine/projects/trace/wiki).
 
 To be added:
 * Custom Exceptions/ERS Issues
