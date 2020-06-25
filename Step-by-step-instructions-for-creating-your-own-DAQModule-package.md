@@ -1,5 +1,3 @@
-23-Jun-2020, KAB:  Draft of App Fwk v1 user example introduction
-
 ### Introduction
 
 This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn a little bit of background information.
