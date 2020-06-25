@@ -31,7 +31,7 @@ Here are the suggested steps for setting up a work area, in which you can create
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
-* Set up the build environment for this software environment by running the following command:
+* Set up the build environment for this `WORK_DIR` by running the following command:
   * `source ./setup_build_environment`
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
   * `./build_daq_software.sh`
