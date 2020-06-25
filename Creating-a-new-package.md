@@ -19,7 +19,7 @@ You'll also notice that the ers and appfwk projects are added in the superprojec
 
 ## Your project's CMakeLists.txt file
 
-If you're in the directory in which you ran `quick-start.sh`, you can look at `ers/CMakeLists.txt` and `appfwk/CMakeLists.txt` for examples of project CMakeLists.txt files. While a lot can be learned from looking at these examples and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `source_me_to_build` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
+If you're in the directory in which you ran `quick-start.sh`, you can look at `ers/CMakeLists.txt` and `appfwk/CMakeLists.txt` for examples of project CMakeLists.txt files. While a lot can be learned from looking at these examples and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
 
 However, on top of the CMake language itself, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow; looking at `appfwk/CMakeLists.txt` is a good way to learn about both of these. Guidelines to follow are:
 
@@ -46,21 +46,17 @@ When you write code in CMake good software development principles generally appl
 
 Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. 
 
-## source_me_to_build
+## setup_build_environment
 
-As you've discovered from the Compiling-and-Running section you were pointed to at the start of this Wiki, `quick-start.sh`, along with constructing the superproject `CMakeLists.txt` file, also constructs a file called `source_me_to_build` which does what it says it's going to do. The first time it's sourced in an environment (but not subsequent times), prior to building it also performs ups setups of dependencies (Boost, etc.) which `ers` and `appfwk` rely on. If you have any new dependencies, you'll want to add them by looking for the `setup_returns` variable in `source_me_to_build`. You'll see there are several packages where for each package, there's a ups setup followed by an appending of the return value of the setup to `setup_returns`. You should do the same for each dependency you want to add, e.g.
+As you've discovered from the Compiling-and-Running section you were pointed to at the start of this Wiki, `quick-start.sh`, along with constructing the superproject `CMakeLists.txt` file, also constructs a file called `setup_build_environment` which does what it says it's going to do. It performs ups setups of dependencies (Boost, etc.) which `ers` and `appfwk` rely on. If you have any new dependencies, you'll want to add them by looking for the `setup_returns` variable in `setup_build_environment`. You'll see there are several packages where for each package, there's a ups setup followed by an appending of the return value of the setup to `setup_returns`. You should do the same for each dependency you want to add, e.g.
 
 ```
 setup <dependency_I_am_introducing> <version_of_the_dependency> # And perhaps qualifiers, e.g., -q e19:debug
 setup_returns=$setup_returns"$? "
 ```
 
-The `source_me_to_build` script uses `setup_returns` to check that all the packages were setup without a nonzero return value. 
+The `setup_build_environment` script uses `setup_returns` to check that all the packages were setup without a nonzero return value. 
 
-You may also want to set up additional environment variables for your new project in `source_me_to_build`. An example of this can be found near the end of the file, with this line:
-```
-. $builddir/appfwk/scripts/setupForRunning.sh
-```
-...which sets path and lib variables needed by appfwk executables. If you have multiple environment variables you want to set up, it's not a bad idea to put them into a single file which `source_me_to_build` can then itself source. This is, of course, what's done for appfwk. 
+You may also want to set up additional environment variables for your new project in `setup_build_environment`. Or, you can set them up in a script associated with your package, as is the case with appfwk's `setupForRunning.sh` script which it constructs when built, and which sets path and lib variables needed by appfwk executables. Be aware that the best practices associated with achieving this goal are currently (Jun-25-2020) under discussion. 
 
 
