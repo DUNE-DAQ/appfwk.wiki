@@ -2,7 +2,7 @@ Keeping in mind that these is a fast developing system, here some minimal instru
 
 ## If you have access to cvmfs ups product areas
 
-If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, you can get set up simply by doing the following once you're in an empty directory:
+If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, you can get set up simply by doing the following once you're in an empty directory (we'll refer to it as MyTopDir on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
@@ -99,19 +99,12 @@ ninja -j8 # Number of CPU cores
 ## Running
 The commands listed above will build all the apps from the app directories in each repository. 
 In order to run, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
-In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. 
-An example can be
-```bash
-cd MyTopDir
-export CET_PLUGIN_PATH=$PWD/build/appfwk/src:$CET_PLUGIN_PATH
-export CET_PLUGIN_PATH=$PWD/build/appfwk/test:$CET_PLUGIN_PATH
-
-export LD_LIBRARY_PATH=$PWD/build/appfwk/src:$LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=$PWD/build/appfwk/test:$LD_LIBRARY_PATH
-
+In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./build/appfwk/scripts/setupForRunning.sh` script which is constructed when you build appfwk; all you need to do is source it:
+```
+. ./build/appfwk/scripts/setupForRunning.sh
 ```
 
-Once the environment is set, just run the one you need.  
+Once the environment is set, just run the application you need.  
 For example, from MyTopDir, you can run 
 ```bash
 build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
