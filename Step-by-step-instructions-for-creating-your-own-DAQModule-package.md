@@ -52,7 +52,7 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
 * create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents:
-  * source ./setup_build_environment
+  * source ./setup_build_environment >& /dev/null
   * source build/appfwk/scripts/setupForRunning.sh
   * export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
   * export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
@@ -76,7 +76,7 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `quit`
     * This command exits the program.
 
-Here are the commands to create your own software packageL
+Here are the commands to create your own software package:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
 * copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
   * edit this CMakeLists.txt file to change the name of the package to your package name
@@ -162,4 +162,4 @@ In a fresh shell, here are the steps that you would use to run the Fanout exampl
   * `configure`
   * `start`
   * `stop`
-  * 'quit`
+  * `quit`
