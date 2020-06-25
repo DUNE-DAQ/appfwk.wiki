@@ -145,11 +145,24 @@ Here is a copy of the JSON *process configuration* file (the official copy of th
 }
 ```
 
-As mentioned earlier on this page, when you run the *listrev* example, you will see ERS messages printed out in the console.  ERS is the Error Reporting System from the ATLAS experiment. Within the DUNE DAQ, we have our own fork of this code, and you will see a clone of the DUNE DAQ ERS repo when you look at the directories underneath `WORK_DIR`.  [Add some ERS reference links.]
+As mentioned earlier on this page, when you run the *listrev* example, you will see ERS messages printed out in the console.  ERS is the Error Reporting Service from the ATLAS experiment. Within the DUNE DAQ, we have our own fork of that package, and you will see a clone of the DUNE DAQ ERS repo when you look at the directories underneath `WORK_DIR`. For further information on ERS, you can see [this journal article (PDF)](https://iopscience.iop.org/article/10.1088/1742-6596/608/1/012004/pdf).
 
-When you look at the *listrev* *DAQModule* code, you will also see TRACE messages.  The current model for using ERS and TRACE is described in [a section of the Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md#69--printing-messages-dune-version-no-google-equivalent).
+In addition to ERS messages, there are TRACE messages in the *listrev* example code.  The current model for using ERS and TRACE is described in [a section of the Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md#69--printing-messages-dune-version-no-google-equivalent), and the example code follows those guidelines.  For example, the example *DAQModule*s usee ERS Issues for warnings, errors, and fatal errors, and TRACE messages for messages that developers would use for debugging or verifying the behavior of the code.  The periodic progress reports are implemented as ERS DEBUG messages, although admittedly, they could just as easily been implemented as TRACE messages.  The choice there was simply a practical one - that ERS messages are displayed on the console by default, whereas TRACE messages typically go to a memory area by default so that they use very little system resources. (TRACE messages can trivially be directed to the console, but that would have been just one more step in the instructions above.)
 
-The *listrev* example code follows these guidelines, using ERS Issues for warnings, errors, and fatal errors, and TRACE messages for messages that developers would use for debugging or verifying the behavior of the code.  
+Users who are interested in seeing the TRACE messages from the *listrev* example code, or their own *DAQModules* when the time comes, can use the following steps:
+* before running the program, set the TRACE_FILE environmental variable to point to a file underneath your `WORK_DIR`
+  * `export TRACE_FILE=<WORK_DIR>/log/${USER}_dunedaq.trace`
+* run the program
+* look at the TRACE levels that are enabled for each TRACE_NAME (TRACE_NAMEs are used to help identify which source file the messages were sent from)
+  * `tlvls`
+* enable the TRACE levels that you would like to see appear in the TRACE memory buffer with commands like the following:
+  * `tonM -n RandomDataListGenerator 10`
+  * `tonM -n RandomDataListGenerator 15`
+* view the messages in the TRACE memory buffer with `tshow`.  I appreciate seeing the timestamps in human-readable form, so I typically pipe the output of `tshow` to `tdelta` (both are provided by the TRACE package)
+  * `tshow | tdelta -ct 1 | more`
+  * Note that the messages from the TRACE buffer are displayed in reverse time order (most recent message first)
+
+
 
 To be added:
 * Custom Exceptions/ERS Issues
