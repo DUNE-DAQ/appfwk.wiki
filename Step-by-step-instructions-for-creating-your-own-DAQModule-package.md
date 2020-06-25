@@ -164,13 +164,6 @@ Users who are interested in seeing the TRACE messages from the *listrev* example
 
 This short introduction to TRACE only describes a small fraction of its capabilities, and interested users are encouraged to read the Quick Start guide, the User's Guide, and other documentation provided [here](https://cdcvs.fnal.gov/redmine/projects/trace/wiki).
 
-To be added:
-* Custom Exceptions/ERS Issues
-* Logging and Tracing
-  * describe how to view the two types of messages; include references for additional information on ERS and TRACE
-  * describe how I used the method entry/exit TRACE messages to understand the program flow
-  * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
-
 ### Running the Fanout example in the appfwk repo
 
 In a fresh shell, here are the steps that you would use to run the Fanout example in the appfwk repo **after** you have run `quick-start.sh` and built the software using `build_daq_software.sh`:
