@@ -102,8 +102,8 @@ The idea behind the *listrev* example is to have one *DAQModule* that generates 
 
 This is shown in the following diagrams.  The first one provides a little description of what each of the *DAQModules* is doing, and the second one shows the class names of the *DAQModules* and the configured names of the *DAQModules* and the *Queues*, as they are identified in the JSON *process configuration* file.
 
-<img src="https://github.com/bieryAtFnal/afv1_example/blob/master/ListRevWithDescriptions.jpg" width="500" />
-<img src="https://github.com/bieryAtFnal/afv1_example/blob/master/ListRevWithConfiguredNames.jpg" width="500" />
+<img src="https://user-images.githubusercontent.com/36311946/85792278-d763ad80-b6f8-11ea-9668-8ab540da977b.jpg" width="500" />
+<img src="https://user-images.githubusercontent.com/36311946/85792290-daf73480-b6f8-11ea-82a8-cdf712276249.jpg" width="500" />
 
 Here is a copy of the JSON *process configuration* file (the official copy of this file in the repo is [here](https://github.com/DUNE-DAQ/listrev/blob/master/test/list_reversal_app.json)).  As you can see, the *Queues* are specified first, then the *DAQModules*, and the *DAQModules* include the configuration of which *Queues* they make use of.
 ```
