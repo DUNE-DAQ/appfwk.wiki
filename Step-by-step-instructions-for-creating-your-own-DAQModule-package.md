@@ -25,7 +25,7 @@ Here are the suggested steps for setting up a work area, in which you can create
 
 * Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (more details on compiling and running code with the App Fwk are provided on the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
   * this CVMFS area is where several necessary dependent software packages are stored (for now)
-  * lxplus.cern.ch has been used successfully for this purpose
+  * `lxplus.cern.ch` has been used successfully for this purpose
 * Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
 * Run the following three commands (these were copied from the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
