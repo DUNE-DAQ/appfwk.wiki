@@ -82,9 +82,11 @@ Here are the commands to create your own software package:
   * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
   * (we'll do a couple more edits in a bit, but you can save and close this file now
 * create a `src` directory underneath `YOUR_PKG_DIR`
-  * copy one of the *DAQModules* from the example package into the `src` directory
+* copy one of the *DAQModules* from the example package into the `src` directory
   * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package.  You can fetch the header and source files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp) and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp).
+  * change all instances of "listrev" and "LISTREV" in these files to your package name
 * edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
+  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
 * add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
   * `add_subdirectory(YOUR_PKG_DIR)`
 * `cd` to `WORK_DIR`
