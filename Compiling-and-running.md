@@ -8,12 +8,26 @@ curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/qu
 chmod +x quick-start.sh
 ./quick-start.sh
 ```
-which will install the needed repos and provide you with a file you can then source to perform the build, `source_me_to_build`. You can also pass the script the ` --clean` option to perform a clean build, i.e.
+which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build right away, all you need to do is the following:
 ```
-source source_me_to_build --clean
+. ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh
 ```
+`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
+```
+./build_daq_software.sh --clean
+```
+And if, after the build, you want to run the unit tests, just add the `--unittest` option. Note that it can be used with or without `--clean`, so, e.g.:
+```
+./build_daq_software.sh --clean --unittest  # Blow away the contents of ./build, run config+generate+build, and then run the unit tests
+```
+You can also see these options if you run the script with the `--help` command, i.e.
+```
+./build_daq_software.sh --help
+```
+Finally, note that both the output of your builds and your unit tests are logged to files in the `./log` subdirectory. These files may have ASCII color codes which make them difficult to read with some tools; `more` or `cat`, however, will display the colors and not the codes themselves. 
 
-Note that the steps from the [Compiling](#compiling) section below can be mixed with `source_me_to_build` as needed.
+You can, of course, also use CMake's native interface to run the config+generate, as well as the build stages. Keep in mind that if you do this (A) your output won't be logged for later troubleshooting, and (B) it's up to you to inform CMake how many of your system's processors you want to use (`build_daq_software.sh` will tell it to use all available processors).
 
 If you don't have access to the cvmfs product area, then you can follow the instructions below. 
 
