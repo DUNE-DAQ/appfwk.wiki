@@ -10,9 +10,9 @@ This page draws from, and references, several other Wiki pages in the *appfwk* r
 and last, but certainly not least
 * [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
 
-This page assumes a basic understanding of how modules are combined to form processes within App Fwk v1.  A reference for this is the [sneak peak talk](https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf) given by Eric on 15-Jun-2020.  As a refresher,
+This page assumes a basic understanding of how modules are combined to form processes within App Fwk v1.  A reference for this is the [sneak peak talk](https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf) given by Eric Flumerfelt on 15-Jun-2020.  As a refresher,
 * a *DAQProcess* contains one or more *DAQModules*
-* when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues*
+* when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues* (the diagrams that are included [later on this page](https://github.com/DUNE-DAQ/appfwk/wiki/Step-by-step-instructions-for-creating-your-own-DAQModule-package#information-about-the-daqmodules-in-the-listrev-example) might help explain this)
 * there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). An individual *DAQModule* will only access one side of each *Queue*.  If the module pushes data onto the queue, it will use an instance of the *DAQSink* class (which wraps the desired *Queue*), and if the module pops data from the queue, it will use an instance of the *DAQSource* class.
 * the *DAQModules* that run within a given process (and the *Queues* between them) are specified in a JSON *process configuration* file.  An example of one such file is given below.  The creation of the *DAQModules* and *Queues* is handled by the App Fwk.
 * at this point in time, we expect that most users will be developing *DAQModules* and simply using existing *Queues* from the App Fwk.  
