@@ -6,6 +6,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## User Documentation
 
+* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
 * [[Compiling and running|Compiling-and-running]] -- Includes Quick-Start instructions
 
 ## Development Documentation
