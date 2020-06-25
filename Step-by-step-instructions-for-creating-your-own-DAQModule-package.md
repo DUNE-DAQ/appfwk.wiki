@@ -145,6 +145,12 @@ Here is a copy of the JSON *process configuration* file (the official copy of th
 }
 ```
 
+As mentioned earlier on this page, when you run the *listrev* example, you will see ERS messages printed out in the console.  ERS is the Error Reporting System from the ATLAS experiment. Within the DUNE DAQ, we have our own fork of this code, and you will see a clone of the DUNE DAQ ERS repo when you look at the directories underneath `WORK_DIR`.  [Add some ERS reference links.]
+
+When you look at the *listrev* *DAQModule* code, you will also see TRACE messages.  The current model for using ERS and TRACE is described in [a section of the Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md#69--printing-messages-dune-version-no-google-equivalent).
+
+The *listrev* example code follows these guidelines, using ERS Issues for warnings, errors, and fatal errors, and TRACE messages for messages that developers would use for debugging or verifying the behavior of the code.  
+
 To be added:
 * Custom Exceptions/ERS Issues
 * Logging and Tracing
