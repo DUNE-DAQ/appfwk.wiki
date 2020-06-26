@@ -37,7 +37,7 @@ From the GitHub page, download all the different repositories that are necessary
 ```cmake
 cmake_minimum_required(VERSION 3.12)
 
-project(dune-app-framework)
+project(dune-daq)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
