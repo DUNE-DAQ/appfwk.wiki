@@ -1,6 +1,7 @@
 # Introduction
 
-This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step-instructions]] now.  New users should probably continue reading this introduction, though, to learn a little bit of background information.
+This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step Installation instructions]] now.  
+New users should probably continue reading this introduction, though, to learn a little bit of background information.
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some of these references collected for you in one place on this page:
 * [[Compiling and running the App Fwk|Compiling-and-running]]
@@ -26,7 +27,7 @@ As a refresher:
 
 </details>
 
-# Step-by-step Instructions
+# Step-by-step Installation instructions
 
 Here are the suggested steps for setting up a work area, in which you can create your new package:
 
@@ -62,10 +63,12 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
 * create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents:
-  * source ./setup_build_environment >& /dev/null
-  * source build/appfwk/scripts/setupForRunning.sh
-  * export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-  * export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+```bash
+source ./setup_build_environment >& /dev/null
+source build/appfwk/scripts/setupForRunning.sh
+export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+```
 
 In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]]
 
