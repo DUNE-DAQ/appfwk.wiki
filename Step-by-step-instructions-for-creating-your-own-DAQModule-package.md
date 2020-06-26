@@ -62,7 +62,7 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `source ./setup_build_environment`
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
-* create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents:
+* create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents: 
 ```bash
 source ./setup_build_environment >& /dev/null
 source build/appfwk/scripts/setupForRunning.sh
@@ -70,7 +70,7 @@ export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN
 export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
 ```
 
-In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]]
+In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]].
 
 ## Create your own software package 
 
@@ -139,7 +139,8 @@ add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 # Running examples
 
 ## Running the example package
-set up the runtime environment setup script by running this command:
+Assuming you installed your software as described in the previous sections, these are the instructions to run the code:
+* set up the runtime environment setup script by running this command:
   * `source ./setup_runtime_environment`
   * please note that this needs to be done from `WORK_DIR` (yes, I know that this isn't ideal; I'm just trying to create something that works, for now)
 * run the example application using the following command:
