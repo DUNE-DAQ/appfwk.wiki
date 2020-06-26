@@ -66,7 +66,75 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * source build/appfwk/scripts/setupForRunning.sh
   * export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
   * export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
-* set up the runtime environment setup script by running this command:
+* 
+## Create your own software package 
+
+Here are the commands to create your own software package that depends on appfwk:
+* create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
+  * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
+  * (we'll do a couple more edits in a bit, but you can save and close this file now
+* create a `src` directory underneath `YOUR_PKG_DIR`
+* copy one of the *DAQModules* from the example package into the `src` directory
+  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
+  * change all instances of "listrev" and "LISTREV" in these files to your package name
+* edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
+  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
+* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
+  * `add_subdirectory(YOUR_PKG_DIR)`
+* `cd` to `WORK_DIR`
+* [if not already done in the current shell] set up the build environment for your work area
+  * `source ./setup_build_environment`
+* rebuild the software in your work area by running
+  * `./build_daq_software.sh`
+* at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
+
+### How to write a DAQModule
+From the C++ point of view, DAQ modules are implementation of a [[DAQ Module interface|DAQModules]]. 
+That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
+The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
+Optionally it can configure all those variables that can be overridden during run time.
+
+The most important thing that `init` has to do is to call `register_command` in order to associate functions to each command that the module is expected to support. 
+Each function has to be a set of operations that changes the internal status of the module according to the command that it is implementing. 
+The prototype of each function is in the form 
+```C++
+void do_something( const vector<string> & args ) ;
+```
+The function can be virtual and the system is able to pick the most downstream specification. 
+
+Assuming that the name of the module you are developing is `MyNewDAQModule` a call to associate the command `"start"` to a function called `do_start` will be 
+```C++
+register_command("start",  & MyNewDAQModule::do_start);
+```
+
+It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
+
+<!--
+## Good practices
+Every piece of code that is related to the application framework will be part of a large suite of software that will require long term maintenance and support given the long lifetime of the DUNE experiment.
+It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md) is respected.
+-->
+
+### How to make your DAQModule a plugin of the appfmw
+
+DAQModules need to be created with a factory pattern simply via their name.
+In the application framework this is done using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
+In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
+```C++
+DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DummyModule)
+```
+In order to generate a shared object library that is linkable in runtime from the application framework, the name of the library has to be the in the form `<package>_<module_name_no_namespace>_duneDAQModule`.
+This can be achieved simply adding a line in the `CMakeLists.txt` file of your project in the form `add_library(<package>_<module_name_no_namespace>_duneDAQModule  path/to/my/file.cpp)`. 
+For example:
+```CMake
+add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
+```
+
+# Running examples
+
+## Running the example package
+set up the runtime environment setup script by running this command:
   * `source ./setup_runtime_environment`
   * please note that this needs to be done from `WORK_DIR` (yes, I know that this isn't ideal; I'm just trying to create something that works, for now)
 * run the example application using the following command:
@@ -155,71 +223,6 @@ Users who are interested in seeing the TRACE messages from the *listrev* example
 This short introduction to TRACE only describes a small fraction of its capabilities, and interested users are encouraged to read the Quick Start guide, the User's Guide, and other documentation provided [here](https://cdcvs.fnal.gov/redmine/projects/trace/wiki).
 
 
-## Create your own software package 
-
-Here are the commands to create your own software package that depends on appfwk:
-* create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
-* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
-  * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
-  * (we'll do a couple more edits in a bit, but you can save and close this file now
-* create a `src` directory underneath `YOUR_PKG_DIR`
-* copy one of the *DAQModules* from the example package into the `src` directory
-  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
-  * change all instances of "listrev" and "LISTREV" in these files to your package name
-* edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
-  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
-* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
-  * `add_subdirectory(YOUR_PKG_DIR)`
-* `cd` to `WORK_DIR`
-* [if not already done in the current shell] set up the build environment for your work area
-  * `source ./setup_build_environment`
-* rebuild the software in your work area by running
-  * `./build_daq_software.sh`
-* at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
-
-### How to write a DAQModule
-From the C++ point of view, DAQ modules are implementation of a [[DAQ Module interface|DAQModules]]. 
-That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
-The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
-Optionally it can configure all those variables that can be overridden during run time.
-
-The most important thing that `init` has to do is to call `register_command` in order to associate functions to each command that the module is expected to support. 
-Each function has to be a set of operations that changes the internal status of the module according to the command that it is implementing. 
-The prototype of each function is in the form 
-```C++
-void do_something( const vector<string> & args ) ;
-```
-The function can be virtual and the system is able to pick the most downstream specification. 
-
-Assuming that the name of the module you are developing is `MyNewDAQModule` a call to associate the command `"start"` to a function called `do_start` will be 
-```C++
-register_command("start",  & MyNewDAQModule::do_start);
-```
-
-It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
-
-<!--
-## Good practices
-Every piece of code that is related to the application framework will be part of a large suite of software that will require long term maintenance and support given the long lifetime of the DUNE experiment.
-It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md) is respected.
--->
-
-### How to make your DAQModule a plugin of the appfmw
-
-DAQModules need to be created with a factory pattern simply via their name.
-In the application framework this is done using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
-In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
-```C++
-DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DummyModule)
-```
-In order to generate a shared object library that is linkable in runtime from the application framework, the name of the library has to be the in the form `<package>_<module_name_no_namespace>_duneDAQModule`.
-This can be achieved simply adding a line in the `CMakeLists.txt` file of your project in the form `add_library(<package>_<module_name_no_namespace>_duneDAQModule  path/to/my/file.cpp)`. 
-For example:
-```CMake
-add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
-```
-
-# Running examples
 
 ## Running the Fanout example in the appfwk repo
 
