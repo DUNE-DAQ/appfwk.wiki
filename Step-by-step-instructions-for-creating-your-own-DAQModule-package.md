@@ -207,7 +207,7 @@ It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/bl
 ### How to make your DAQModule a plugin of the appfmw
 
 DAQModules need to be created with a factory pattern simply via their name.
-In the application framework this is dune using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
+In the application framework this is done using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
 In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
 ```C++
 DEFINE_DUNE_DAQ_MODULE(dunedaq::appfwk::DummyModule)
@@ -219,7 +219,9 @@ For example:
 add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 ```
 
-### Running the Fanout example in the appfwk repo
+# Running examples
+
+## Running the Fanout example in the appfwk repo
 
 In a fresh shell, here are the steps that you would use to run the Fanout example in the appfwk repo **after** you have run `quick-start.sh` and built the software using `build_daq_software.sh`:
 * `cd` to your `WORK_DIR`
