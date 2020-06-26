@@ -145,5 +145,4 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 ## Next Steps
 
-* [[Creating your package|Creating-a-new-package]]
-* [[Writing DAQModules|How-to-write-your-DAQModule]]
+* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
