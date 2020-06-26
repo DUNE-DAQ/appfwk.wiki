@@ -1,4 +1,4 @@
-### Introduction
+# Introduction
 
 This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step-instructions]] now.  New users should probably continue reading this introduction, though, to learn a little bit of background information.
 
@@ -10,7 +10,10 @@ This page draws from, and references, several other Wiki pages in the *appfwk* r
 and last, but certainly not least
 * [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
 
-This page assumes a basic understanding of how modules are combined to form processes within App Fwk v1.  A reference for this is the [sneak peak talk](https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf) given by Eric Flumerfelt on 15-Jun-2020.  As a refresher,
+This page assumes a basic understanding of how modules are combined to form processes within App Fwk v1.  
+A brief recap can be found in the following snippet. 
+<details> 
+A reference for this is the [sneak peak talk](https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf) given by Eric Flumerfelt on 15-Jun-2020.  As a refresher,
 * a *DAQProcess* contains one or more *DAQModules*
 * when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues* (the diagrams that are included [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#information-about-the-daqmodules-in-the-listrev-example]] might help explain this)
 * there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). An individual *DAQModule* will only access one side of each *Queue*.  If the module pushes data onto the queue, it will use an instance of the *DAQSink* class (which wraps the desired *Queue*), and if the module pops data from the queue, it will use an instance of the *DAQSource* class.
@@ -19,7 +22,9 @@ This page assumes a basic understanding of how modules are combined to form proc
 * at the moment, there aren't any centrally-provided libraries, tools, or recommendations for inter-process communication.  We expect to address this topic soon, but for now, developers can either focus on single-process examples, or use other software for inter-process communication.  The instructions on this page focus on single-process examples.
 * please remember that there have been a number of compromises or simplifications in the functionality that is provided by App Fwk v1.  We have made a good faith attempt to provide a good start on the internal interfaces and layout of *DAQProcesses*, but things will definitely change over time, and we will be gathering feedback from everyone on ways that things might be improved.  (Of course, we already have a fairly good list based on the experience of creating v1.)
 
-### Step-by-step Instructions
+</details>
+
+# Step-by-step Instructions
 
 Here are the suggested steps for setting up a work area, in which you can create your new package:
 
@@ -39,7 +44,10 @@ Here are the suggested steps for setting up a work area, in which you can create
   * there may also be a warning message about an unused variable in `ers/src/Issue.cxx`. Again, this is nothing to worry about.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
 
-At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both, but of course you can skip to the latter by scrolling down half a page.
+At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Create-your-own-software-package]].  
+These instructions will walk you through doing both, but of course you can skip to the latter by scrolling to the dedicated section.
+
+## Install the example package
 
 Here are the steps for adding the App Fwk Example package to your work area, building it, and running the example application... (For information on the *DAQModules* that are contained in the example application and how they interact, please see [[this section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Information-about-the-DAQModules-in-the-listrev-example]] later on this page.)
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
@@ -76,7 +84,10 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `quit`
     * This command exits the program.
 
-Here are the commands to create your own software package:
+
+## Create your own software package 
+
+Here are the commands to create your own software package that depends on appfwk:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
 * copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
   * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
