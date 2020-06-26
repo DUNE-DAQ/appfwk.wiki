@@ -66,7 +66,9 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * source build/appfwk/scripts/setupForRunning.sh
   * export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
   * export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
-* 
+
+In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]]
+
 ## Create your own software package 
 
 Here are the commands to create your own software package that depends on appfwk:
