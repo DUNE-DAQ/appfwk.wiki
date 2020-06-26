@@ -61,13 +61,6 @@ Here are the steps for adding the *appfwk* Example package to your work area, bu
   * `source ./setup_build_environment`
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
-* create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents: 
-```bash
-source ./setup_build_environment >& /dev/null
-source build/appfwk/scripts/setupForRunning.sh
-export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
-```
 
 In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]].
 
@@ -235,7 +228,7 @@ In a fresh shell, here are the steps that you would use to run the Fanout exampl
 * `cd` to your `WORK_DIR`
 * run the following commands to set up the build and runtime environments:
   * `source ./setup_build_environment`
-  * `source build/appfwk/scripts/setupForRunning.sh`
+  * `source ./setup_runtime_environment`
 * run the following command to start the example:
   * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json`
 * enter commands like the following:
