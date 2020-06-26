@@ -134,7 +134,7 @@ add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 Assuming you installed your software as described in the previous sections, these are the instructions to run the code:
 * set up the runtime environment setup script by running this command:
   * `source ./setup_runtime_environment`
-  * please note that this needs to be done from `WORK_DIR` (yes, I know that this isn't ideal; I'm just trying to create something that works, for now)
+  * please note that this needs to be done from `WORK_DIR`
 * run the example application using the following command:
   * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/listrev/test/list_reversal_app.json`
 * once the program is running, and you see the "Enter a command" prompt, you can type in commands like the following:
