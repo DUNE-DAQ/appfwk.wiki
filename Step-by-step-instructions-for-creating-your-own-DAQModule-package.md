@@ -15,7 +15,7 @@ A brief recap can be found in the following snippet.
 <details> 
 A reference for this is the <a href="https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf"> sneak peak talk </a> given by Eric Flumerfelt on 15-Jun-2020.  
 
-As a refresher,
+As a refresher:
 * a *DAQProcess* contains one or more *DAQModules*
 * when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues* (the diagrams that are included [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#information-about-the-daqmodules-in-the-listrev-example]] might help explain this)
 * there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). An individual *DAQModule* will only access one side of each *Queue*.  If the module pushes data onto the queue, it will use an instance of the *DAQSink* class (which wraps the desired *Queue*), and if the module pops data from the queue, it will use an instance of the *DAQSource* class.
@@ -86,29 +86,6 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `quit`
     * This command exits the program.
 
-
-## Create your own software package 
-
-Here are the commands to create your own software package that depends on appfwk:
-* create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
-* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
-  * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
-  * (we'll do a couple more edits in a bit, but you can save and close this file now
-* create a `src` directory underneath `YOUR_PKG_DIR`
-* copy one of the *DAQModules* from the example package into the `src` directory
-  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
-  * change all instances of "listrev" and "LISTREV" in these files to your package name
-* edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
-  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
-* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
-  * `add_subdirectory(YOUR_PKG_DIR)`
-* `cd` to `WORK_DIR`
-* [if not already done in the current shell] set up the build environment for your work area
-  * `source ./setup_build_environment`
-* rebuild the software in your work area by running
-  * `./build_daq_software.sh`
-* at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
-
 ### Information about the *DAQModules* in the *listrev* example
 
 The idea behind the *listrev* example is to have one *DAQModule* that generates a list of random integers, another *DAQModule* that reverses a copy of the list, and a third *DAQModule* that compares copies of the original and reversed lists to validate that they are equivalent, modulo the reversal.
@@ -176,6 +153,30 @@ Users who are interested in seeing the TRACE messages from the *listrev* example
   * Note that the messages from the TRACE buffer are displayed in reverse time order (most recent message first)
 
 This short introduction to TRACE only describes a small fraction of its capabilities, and interested users are encouraged to read the Quick Start guide, the User's Guide, and other documentation provided [here](https://cdcvs.fnal.gov/redmine/projects/trace/wiki).
+
+
+## Create your own software package 
+
+Here are the commands to create your own software package that depends on appfwk:
+* create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
+  * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
+  * (we'll do a couple more edits in a bit, but you can save and close this file now
+* create a `src` directory underneath `YOUR_PKG_DIR`
+* copy one of the *DAQModules* from the example package into the `src` directory
+  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
+  * change all instances of "listrev" and "LISTREV" in these files to your package name
+* edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
+  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
+* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
+  * `add_subdirectory(YOUR_PKG_DIR)`
+* `cd` to `WORK_DIR`
+* [if not already done in the current shell] set up the build environment for your work area
+  * `source ./setup_build_environment`
+* rebuild the software in your work area by running
+  * `./build_daq_software.sh`
+* at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
+
 
 ### Running the Fanout example in the appfwk repo
 
