@@ -6,7 +6,7 @@ After installation of the development environment, you'll see that there are alr
 
 ## The superproject CMakeLists.txt
 
-Every project which is installed in your development area is actually a subproject of the `dune-app-framework` CMake superproject. The superproject's `CMakeLists.txt` file is constructed when you run `quick-start.sh`, and resides in the directory out of which you ran it. The CMake code in that file globally influences the CMake code of each project which is a subdirectory; this influence includes:
+Every project which is installed in your development area is actually a subproject of the `dune-day` CMake superproject. The superproject's `CMakeLists.txt` file is constructed when you run `quick-start.sh`, and resides in the directory out of which you ran it. The CMake code in that file globally influences the CMake code of each project which is a subdirectory; this influence includes:
 
 * Ensuring that all code is compiled under extension-free, standard C++17
 * Ensuring that a full set of standard compiler warnings are used
