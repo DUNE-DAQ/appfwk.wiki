@@ -1,4 +1,3 @@
-Keeping in mind that these is a fast developing system, here some minimal instructions to compile and run the code.
 
 ## If you have access to cvmfs ups product areas
 
