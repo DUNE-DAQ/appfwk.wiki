@@ -99,12 +99,14 @@ ninja -j8 # Number of CPU cores
 ## Running
 The commands listed above will build all the apps from the app directories in each repository. 
 In order to run, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
-In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./build/appfwk/scripts/setupForRunning.sh` script which is constructed when you build appfwk; all you need to do is source it:
+In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
 ```
-. ./build/appfwk/scripts/setupForRunning.sh
+. ./setup_runtime_environment
 ```
 
-Once the environment is set, just run the application you need.  
+Note that if you add a new repo to your development area you'll need to source the script again. 
+
+Once the runtime environment is set, just run the application you need.  
 For example, from MyTopDir, you can run 
 ```bash
 build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
