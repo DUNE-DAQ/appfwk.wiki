@@ -161,9 +161,9 @@ This is shown in the following diagrams.  The first one provides a little descri
 <img src="https://user-images.githubusercontent.com/36311946/85792278-d763ad80-b6f8-11ea-9668-8ab540da977b.jpg" width="500" />
 <img src="https://user-images.githubusercontent.com/36311946/85792290-daf73480-b6f8-11ea-82a8-cdf712276249.jpg" width="500" />
 
-Here is a copy of the JSON *process configuration* file (the official copy of this file in the repo is [here](https://github.com/DUNE-DAQ/listrev/blob/master/test/list_reversal_app.json)).  As you can see, the *Queues* are specified first, then the *DAQModules*, and the *DAQModules* include the configuration of which *Queues* they make use of.
-* The `capacity` and `kind` parameters within the queue declarations are required.  The names of the queues (e.g. `primaryDataQueue` are your choice.
-* The `user_module_type` parameter in the module declarations is required.  The names of the parameters that specify the queues to the modules are up to you.  As you can see in this example, different parameter names are used to specify the queues to the three different modules.  (Of course, what the *DAQModule* code does with the queue names is standardized.  An example of that is shown [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/ReversedListValidator.cpp#L48).)
+A copy of the *listrev* JSON *process configuration* file is shown below (the official copy of this file in the repo is [here](https://github.com/DUNE-DAQ/listrev/blob/master/test/list_reversal_app.json)).  As you can see, the *Queues* are specified first, then the *DAQModules*, and the *DAQModules* include the configuration of which *Queues* they make use of.
+* The `capacity` and `kind` parameters within the queue declarations are required.  The names of the queues (e.g. `primaryDataQueue`) are your choice.
+* The `user_module_type` parameter in the module declarations is required.  The names of the parameters that specify the queues to the modules are up to you.  As you can see in this example, different parameter names are used to specify the queues to the three different modules.  (Of course, what the *DAQModule* code does with the queue names is standardized.  An example of that is shown in [this snippet of listrev code](https://github.com/DUNE-DAQ/listrev/blob/master/src/ReversedListValidator.cpp#L48).)
 ```
 {
   "queues": {
