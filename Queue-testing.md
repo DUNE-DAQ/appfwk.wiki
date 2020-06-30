@@ -1,4 +1,4 @@
-In the *appfwk* package, an executable called `queue_IO_check` exists which writes and reads integers to instances of classes which implement the *appfwk*'s `Queue` interface class for testing purposes. It has several adjustable parameters, including the number of threads doing the writing, the number of threads doing the reading, the number of integers you want to write/read, and the type of queue you want to test. 
+In the *appfwk* package, an executable for queue testing called `queue_IO_check` exists which writes and reads integers to instances of classes which implement the *appfwk*'s `Queue` interface class. It has several adjustable parameters, including the number of threads doing the writing, the number of threads doing the reading, the number of integers you want to write/read, and the type of queue you want to test. 
 
 To use it, you'll want to set up the *appfwk* environment as described [[here|Compiling-and-running]]. `queue_IO_check` has several adjustable parameters which take on defaults, but for starters you can run it without arguments. If you're in the base of your development area you can just do the following:
 ```
@@ -13,7 +13,7 @@ What this will do is take an empty instance of the `StdDeQueue` class, and have 
 06-30 15:47:16.248373   TRACE nfo 1000000 push attempts made: 1000000 successful, 0 timeouts, 0 exception throws
 06-30 15:47:16.248378   TRACE nfo 1000000 pop attempts made: 1000000 successful, 0 timeouts, 0 exception throws
 ```
-In this particular instance, we see that the pushing/popping took just under four seconds, and that none of the calls timed out. Note that while the timeout is hardwired to 100 ms, this can be made an adjustable parameter in the future. 
+In this particular instance, we see that the pushing/popping took just under four seconds, and that none of the push or pop calls timed out. Note that while the timeout is hardwired to 100 ms, this can be made an adjustable parameter in the future. 
 
 Optional arguments you'll find useful are the following:
 ```
@@ -32,5 +32,16 @@ Optional arguments you'll find useful are the following:
 --nelements <# of elements>
 ```
 This will specify the number of elements which get pushed/popped onto/off of the queue. Must be >=1. 
+
+Note that when testing it can be convenient to use loops. E.g., you could do the following:
+```
+for queue in FollyMPMCQueue StdDeQueue ; do
+  echo
+  echo "Testing $queue:" 
+  ./build/appfwk/test/queue_IO_check --push_threads 4 --pop_threads 1 --queue $queue 
+
+done
+```
+if you wanted to see how the queues behaved with four threads trying to write data to them at once while just one thread read from them. You could also put such code in a bash script, to run it later. 
 
 (*) Although functionality will soon be added in which users can both specify that they want the queue to start off nonempty and that they want 0 pushing threads, in which case the program becomes a test solely of the popping functionality of the queue. 
