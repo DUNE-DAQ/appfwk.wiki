@@ -31,7 +31,11 @@ Optional arguments you'll find useful are the following:
 ```
 --nelements <# of elements>
 ```
-This will specify the number of elements which get pushed/popped onto/off of the queue. Must be >=1. 
+This will specify the number of elements which get pushed/popped onto/off of the queue. Must be >=1. Note that if you choose a number of elements greater than 2 million, you'll want to supply the same (or greater) value to an argument called "capacity":
+```
+--nelements <# of elements> --capacity <# of elements>
+```
+This "capacity" requirement will be fixed in the near future (Jul-1-2020). 
 
 Note that when testing it can be convenient to use loops. E.g., you could do the following:
 ```
