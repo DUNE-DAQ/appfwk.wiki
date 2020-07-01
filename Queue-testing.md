@@ -27,7 +27,7 @@ Optional arguments you'll find useful are the following:
 ```
 --pop_threads <# of threads>
 ```
-...which is the number of threads popping. This must be >=-0; setting this to 0 means simply that you just want to see how long it takes to push the elements onto the queue without additional threads removing the elements. In the case of `FollySPSCQueue` it can only be 0 or 1. 
+...which is the number of threads popping. This must be >=0; setting this to 0 means simply that you just want to see how long it takes to push the elements onto the queue without additional threads removing the elements. In the case of `FollySPSCQueue` it can only be 0 or 1. 
 ```
 --nelements <# of elements>
 ```
