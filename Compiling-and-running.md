@@ -1,7 +1,7 @@
 
-## If you have access to cvmfs ups product areas
+_*n.b.* These instructions assume you want to work with the latest code. If you wish to work with the v1 release, follow [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]_
 
-If you have access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, you can get set up simply by doing the following once you're in an empty directory (we'll refer to it as MyTopDir on this wiki):
+To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on lxplus. If you're on a system which has access to this product area, simply do the following once you're in an empty directory (we'll refer to it as MyTopDir on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
@@ -28,50 +28,12 @@ Finally, note that both the output of your builds and your unit tests are logged
 
 You can, of course, also use CMake's native interface to run the config+generate, as well as the build stages. Keep in mind that if you do this (A) your output won't be logged for later troubleshooting, and (B) it's up to you to inform CMake how many of your system's processors you want to use (`build_daq_software.sh` will tell it to use all available processors).
 
-If you don't have access to the cvmfs product area, then you can follow the instructions below. 
-
-## Get the software
-From the GitHub page, download all the different repositories that are necessary. Put them in the same directory (let's call it `MyTopDir`) together with a `CMakeLists.txt`. An example of the file is:
-
-```cmake
-cmake_minimum_required(VERSION 3.12)
-
-project(dune-daq)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-add_subdirectory(ers)
-add_subdirectory(appfwk)
-```
-
-<details><summary>Some details</summary>
-
-### Note 2:
-
-If using Boost from UPS, it may be necessary to have the following in your top-level `CMakeLists.txt` so that ERS builds correctly:
-```
-set(Boost_USE_STATIC_LIBS OFF)
-set(Boost_NO_BOOST_CMAKE ON)
-set(BUILD_SHARED_LIBS ON)
-find_package(Boost 1.70.0 COMPONENTS regex REQUIRED)
-
-if(EXISTS $ENV{BOOST_INC})
-include_directories($ENV{BOOST_INC})
-endif()
-
-## Note: Add the above lines before "add_subdirectory(ers)"
-```
-
-</details>
-
-Please note that the DUNE version of ERS does not provide shared object libraries so the package has to be compiled together with the application framework. This means that the repository has to be in the same directory as the application framework repositories and your ``CMakeLists.txt`` file has to be instructed to compile also ERS.
-
-Before going on with the compilation, make sure your environment has all the necessary requirements, please see the [[complete list here|Third-Party-Software]].
+For the necessary requirements for the DUNE DAQ system, please see the [[complete list here|Third-Party-Software]] (not necessarily kept up-to-date).
 
 
-## Compiling
-Once the structure is set up, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
+## Low-level compiling
+
+If you prefer using the low-level command line approach to compile, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
 
 For example:
 ```
@@ -146,4 +108,4 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 ## Next Steps
 
-* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
+* [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
