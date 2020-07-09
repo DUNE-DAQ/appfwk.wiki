@@ -39,12 +39,8 @@ Here are the suggested steps for setting up a work area, in which you can create
   * `chmod +x quick-start.sh`
   * `sed -r -i 's/edits_check=true/edits_check=false/' quick-start.sh`
   * `./quick-start.sh`
-Don't be concerned about the "User assumes the risk that the script may make out-of-date assumptions" warning you see. It's because you're not using the newest version of quick-start.sh, you're using the v1.0.0 version. After you've run `quick-start.sh` we'll account for this by making sure the *appfwk* and *ers* repos are point to the v1.0.0 codebase:
-  * `cd appfwk`
-  * `git checkout v1.0.0`
-  * `cd ../ers`
-  * `git checkout v1.0.0`
-  * `cd ..`
+Don't be concerned about the "User assumes the risk that the script may make out-of-date assumptions" warning you see. It's because you're not using the newest version of quick-start.sh, you're using the v1.0.0 version. After you've run `quick-start.sh` we'll account for this by making sure the downloaded repos are pointing to the v1.0.0 codebase:
+  * `for pkg in appfwk ers daq-buildtools; do cd $pkg; git checkout v1.0.0; cd .. ; done`
 * Set up the build environment for this `WORK_DIR` by running the following command:
   * `source ./setup_build_environment`
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
