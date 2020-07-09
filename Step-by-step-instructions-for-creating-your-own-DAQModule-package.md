@@ -34,10 +34,17 @@ Here are the suggested steps for setting up a work area, in which you can create
   * this CVMFS area is where several necessary dependent software packages are stored (for now)
   * `lxplus.cern.ch` has been used successfully for this purpose
 * Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
-* Run the following three commands (these were copied from the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
-  * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
+* Run the following four commands (these are based on commands from the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
+  * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.0.0/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
+  * `sed -r -i 's/edits_check=true/edits_check=false/' quick-start.sh`
   * `./quick-start.sh`
+Don't be concerned about the "User assumes the risk that the script may make out-of-date assumptions" warning you see. It's because you're not using the newest version of quick-start.sh, you're using the v1.0.0 version. After you've run `quick-start.sh` we'll account for this by making sure the *appfwk* and *ers* repos are point to the v1.0.0 codebase:
+  * `cd appfwk`
+  * `git checkout v1.0.0`
+  * `cd ../ers`
+  * `git checkout v1.0.0`
+  * `cd ..`
 * Set up the build environment for this `WORK_DIR` by running the following command:
   * `source ./setup_build_environment`
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
@@ -55,6 +62,10 @@ Here are the steps for adding the *appfwk* Example package to your work area, bu
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run the following command to clone the example package:
   * `git clone https://github.com/DUNE-DAQ/listrev.git`
+* ...and make sure you've got the v1.0.0 version of it
+  * `cd listrev`
+  * `git checkout v1.0.0`
+  * `cd ..`
 * add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
   * `add_subdirectory(listrev)`
 * [if not already done in the current shell] set up the build environment for your work area
