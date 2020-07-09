@@ -57,6 +57,6 @@ setup_returns=$setup_returns"$? "
 
 The `setup_build_environment` script uses `setup_returns` to check that all the packages were setup without a nonzero return value. 
 
-You may also want to set up additional environment variables for your new project in `setup_build_environment`. Or, you can set them up in a script associated with your package, as is the case with appfwk's `setupForRunning.sh` script which it constructs when built, and which sets path and lib variables needed by appfwk executables. Be aware that the best practices associated with achieving this goal are currently (Jun-25-2020) under discussion. 
+You may also want to set up additional environment variables for your new project in `setup_build_environment`. 
 
 
