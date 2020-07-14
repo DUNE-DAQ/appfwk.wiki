@@ -70,7 +70,7 @@ Note that if you add a new repo to your development area you'll need to source t
 Once the runtime environment is set, just run the application you need.  
 For example, from MyTopDir, you can run 
 ```bash
-build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
+daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
 ```
 
 This example accepts commands _configure_, _start_, _stop_, _unconfigure_, _quit_.
