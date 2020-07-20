@@ -7,7 +7,7 @@ Here is a list of documents about different aspects the code style we would like
 * [C++ formatting](https://hackmd.io/Hku_Vc8HI)
 
 ## Other useful links
-* [Google C++ style guide](https://google.github.io/styleguide/cppguide.html)
+* [Google C++ style guide](https://google.github.io/styleguide/cppguide.html) (style guide off of which DUNE's style guide was forked)
 * [C++ core guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
 
