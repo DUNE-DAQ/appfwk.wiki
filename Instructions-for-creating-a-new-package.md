@@ -2,26 +2,30 @@
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
 
-After installation of the development environment, you'll see that there are already two CMake projects installed, appfwk and ers (daq-buildtools, which provides CMake modules for DUNE DAQ developers, is not itself a CMake project). You'll also notice that `ers` and `appfwk` are git repos; you'll want your project to reside in a git repo as well. 
-
-## The superproject CMakeLists.txt
-
-Every project which is installed in your development area is actually a subproject of the `dune-day` CMake superproject. The superproject's `CMakeLists.txt` file is constructed when you run `quick-start.sh`, and resides in the directory out of which you ran it. The CMake code in that file globally influences the CMake code of each project which is a subdirectory; this influence includes:
-
-* Ensuring that all code is compiled under extension-free, standard C++17
-* Ensuring that a full set of standard compiler warnings are used
-* Ensuring that the DUNE C++ code linters can work with your C++ code
-* Ensuring that the CMake functions defined in `daq-buildtools/CMake/DAQ.cmake` are available to your CMake code
-* Ensuring that you won't need to write any CMake code in order for your C++ code to find headers associated with Boost, or the appfwk or ers projects
-* Providing two CMake variables, `DAQ_LIBRARIES_UNIVERSAL` and `DAQ_LIBRARIES_UNIVERSAL_EXE`, which define dependencies that any typical DUNE DAQ library (`DAQ_LIBRARIES_UNIVERSAL`) or executable (`DAQ_LIBRARIES_UNIVERSAL_EXE`) should link in
-
-You'll also notice that the ers and appfwk projects are added in the superproject `CMakeLists.txt` via the passing of their namesake subdirectories to CMake's `add_subdirectory` command; once you have your project subdirectory, you'll want to add it to the superproject `CMakeLists.txt` file as well so it knows your work should be part of the overall build. 
+By the time you've set up the development environment as described in the linked instructions, you'll have already downloaded, built, and locally installed the CMake project for appfwk. You'll likely also have noticed that `./appfwk` is a git repo; you'll want your project to reside in a git repo as well. 
 
 ## Your project's CMakeLists.txt file
 
-If you're in the directory in which you ran `quick-start.sh`, you can look at `ers/CMakeLists.txt` and `appfwk/CMakeLists.txt` for examples of project CMakeLists.txt files. While a lot can be learned from looking at these examples and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
+Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package. In a moment, we'll go over the `./appfwk/CMakeLists.txt` as an example of project CMakeLists.txt files. However, while a lot can be learned from looking at the CMakeLists.txt file and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
 
-However, on top of the CMake language itself, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow; looking at `appfwk/CMakeLists.txt` is a good way to learn about both of these. Guidelines to follow are:
+However, on top of the CMake language itself, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow. Let's look at the `appfwk/CMakeLists.txt` file. Because of CMake's documentation elsewhere we'll focus only on the DUNE-specific functionality. Near the top of the file, you'll see the following:
+```
+set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../daq-buildtools/cmake ${CMAKE_MODULE_PATH})
+include(DAQ)
+```
+This is currently (Jul-20-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMakeLists.txt functions. It imports the DAQ module which is located in the daq-buildtools repo which is downloaded upon installation. It's followed by a call to a macro from that module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
+```
+daq_setup_environment()
+```
+To get specific, daq_setup_environment() will do the following:
+* Enforce the use of standard, extension-free C++17
+* Ensure libraries are built as shared, rather than static
+* Allow our linter scripts to work with the code 
+* Tell the CMake `find_package` function to look in the local `./install` subdirectory of the development area for packages (e.g., appfwk)
+* Have gcc use standard warnings
+* Support the use of CTest for the unit tests
+
+_Warranty doesn't apply to the code below_
 
 * There there should be only one CMakeLists.txt file in your project, and it should be in the base directory of your project. 
 
@@ -45,6 +49,23 @@ The other function currently provided by the DAQ CMake module is `add_unit_test`
 When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro, which helps avoid boilerplate while instantiating the FanOutDAQModule template class for various types and giving these instantiations well-motivated names. Note that this macro makes use of the `configure_file` command which lets you modify source files with CMake environment variables. 
 
 Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. 
+
+
+## The superproject CMakeLists.txt
+
+Every project which is installed in your development area is actually a subproject of the `dune-day` CMake superproject. The superproject's `CMakeLists.txt` file is constructed when you run `quick-start.sh`, and resides in the directory out of which you ran it. The CMake code in that file globally influences the CMake code of each project which is a subdirectory; this influence includes:
+
+* Ensuring that all code is compiled under extension-free, standard C++17
+* Ensuring that a full set of standard compiler warnings are used
+* Ensuring that the DUNE C++ code linters can work with your C++ code
+* Ensuring that the CMake functions defined in `daq-buildtools/CMake/DAQ.cmake` are available to your CMake code
+* Ensuring that you won't need to write any CMake code in order for your C++ code to find headers associated with Boost, or the appfwk or ers projects
+* Providing two CMake variables, `DAQ_LIBRARIES_UNIVERSAL` and `DAQ_LIBRARIES_UNIVERSAL_EXE`, which define dependencies that any typical DUNE DAQ library (`DAQ_LIBRARIES_UNIVERSAL`) or executable (`DAQ_LIBRARIES_UNIVERSAL_EXE`) should link in
+
+You'll also notice that the ers and appfwk projects are added in the superproject `CMakeLists.txt` via the passing of their namesake subdirectories to CMake's `add_subdirectory` command; once you have your project subdirectory, you'll want to add it to the superproject `CMakeLists.txt` file as well so it knows your work should be part of the overall build. 
+
+## Your project's CMakeLists.txt file
+
 
 ## setup_build_environment
 
