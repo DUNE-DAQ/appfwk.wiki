@@ -1,3 +1,5 @@
+_JCF, Jul-20-2020: the following manual is under construction and will be completed in a day or so_
+
 ## Setting up a development area
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
@@ -57,3 +59,12 @@ The `setup_build_environment` script uses `setup_returns` to check that all the 
 
 You may also want to set up additional environment variables for your new project in `setup_build_environment`. 
 
+## Making your project installable
+
+If you anticipate that your package will be something other packages depend on, as opposed to being, say, just a set of executables, you'll need adhere to the following procedure. When followed, it means other packages can access the libraries, public headers, etc., provided by your package via CMake's `find_package` command. Let's say the name of your package is "MyPackage", i.e.:
+```
+# This code is written by a developer that isn't you
+find_package( package_you_wrote )
+```
+What you should be aware of is that when you call CMake's `find_package` function, it will look for a file 
+_to be completed_
