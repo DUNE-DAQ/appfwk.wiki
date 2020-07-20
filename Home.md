@@ -11,6 +11,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 ## Development Documentation
 
+* [[Creating a new package|Creating-a-new-package-develop]]
 * [[Creating a new package under v1|Creating-a-new-package]]
 * [[How to write your DAQModule|How-to-write-your-DAQModule]]
 * [[Application Framework Contributor's Guide|Contributors-Guide]]
