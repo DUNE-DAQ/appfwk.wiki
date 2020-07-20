@@ -7,45 +7,39 @@ curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/qu
 chmod +x quick-start.sh
 ./quick-start.sh
 ```
-which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build right away, all you need to do is the following:
+which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
-./build_daq_software.sh
+./build_daq_software.sh --install
 ```
-`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
+`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
-./build_daq_software.sh --clean
+./build_daq_software.sh --clean --install
 ```
 And if, after the build, you want to run the unit tests, just add the `--unittest` option. Note that it can be used with or without `--clean`, so, e.g.:
 ```
-./build_daq_software.sh --clean --unittest  # Blow away the contents of ./build, run config+generate+build, and then run the unit tests
+./build_daq_software.sh --clean --install --unittest  # Blow away the contents of ./build/appfwk, run config+generate+build, i and then run the unit tests
 ```
-You can also see these options if you run the script with the `--help` command, i.e.
+..where in the above case, you blow away the contents of ./build/appfwk,  run config+generate+build, install the result in `./install` and then run the unit tests.
+
+If you want to develop a package other than appfwk, you'll want to add the `--pkgname <package name>` option. E.g., if we want to build listrev, from MyTopDir we can do the following:
+```
+git clone https://github.com/DUNE-DAQ/listrev.git
+./build_daq_software.sh --install --pkgname listrev
+```
+...where here, the installation isn't going to be put to practical use, but rather it's more a demonstration that listrev is something that _can_ be installed. We also don't call `--unittest` since there are no unit tests for listrev. 
+
+You can see all the options listed if you run the script with the `--help` command, i.e.
 ```
 ./build_daq_software.sh --help
 ```
 Finally, note that both the output of your builds and your unit tests are logged to files in the `./log` subdirectory. These files may have ASCII color codes which make them difficult to read with some tools; `more` or `cat`, however, will display the colors and not the codes themselves. 
 
-You can, of course, also use CMake's native interface to run the config+generate, as well as the build stages. Keep in mind that if you do this (A) your output won't be logged for later troubleshooting, and (B) it's up to you to inform CMake how many of your system's processors you want to use (`build_daq_software.sh` will tell it to use all available processors).
-
 For the necessary requirements for the DUNE DAQ system, please see the [[complete list here|Third-Party-Software]] (not necessarily kept up-to-date).
-
-
-## Low-level compiling
-
-If you prefer using the low-level command line approach to compile, you can prepare your `Makefiles` using `cmake` and then compile with `make`.
-
-For example:
-```
-mkdir build
-cd build
-cmake ..
-make -j8 # This parameter should be adjusted to reflect the number of CPU cores on your build machine
-```
-CMake only needs to be run manually once for a new build area, or if a file is added to a directory that is being parsed using a CMake file(GLOB ...) statement. Because of this, the CMakeLists.txt distributed with appfwk does not use file(GLOB...) and its use is discouraged for other DUNE-DAQ packages.
 
 <details><summary>Using Ninja</summary>
 
+_Jul-20-2019: the Ninja instructions have been broken for now due to changes to daq-buildtools. Stay tuned..._
 The Ninja generator and build tool can be much faster than CMake with the Unix Makefiles generator (the default). Install Ninja or get the Ninja UPS product from SciSoft, then:
 
 ```
