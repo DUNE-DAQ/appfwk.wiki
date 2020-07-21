@@ -1,5 +1,6 @@
 _JCF, Jul-20-2020: the following manual is under construction and will be completed in a day or so_
 
+
 ## Setting up a development area
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
@@ -8,14 +9,14 @@ By the time you've set up the development environment as described in the linked
 
 ## Your project's CMakeLists.txt file
 
-Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package. In a moment, we'll go over the `./appfwk/CMakeLists.txt` as an example of project CMakeLists.txt files. However, while a lot can be learned from looking at the CMakeLists.txt file and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
+Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package. In a moment, we'll go over the `./appfwk/CMakeLists.txt` as an example of a project's CMakeLists.txt file. However, while a lot can be learned from looking at the CMakeLists.txt file and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
 
-However, on top of the CMake language itself, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow. Let's look at the `appfwk/CMakeLists.txt` file. Because of CMake's documentation elsewhere we'll focus only on the DUNE-specific functionality. Near the top of the file, you'll see the following:
+However, on top of the CMake language itself, there are CMake functions which have been written specifically for DUNE DAQ development, and there's a structure your CMake code should follow. Let's look at the `appfwk/CMakeLists.txt` file. Because of CMake's documentation elsewhere we'll focus on the DUNE-specific functionality. Near the top of the file, you'll see the following:
 ```
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../daq-buildtools/cmake ${CMAKE_MODULE_PATH})
 include(DAQ)
 ```
-This is currently (Jul-20-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMakeLists.txt functions. It imports the DAQ module which is located in the daq-buildtools repo which is downloaded upon installation. It's followed by a call to a macro from that module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
+This is currently (Jul-20-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMakeLists.txt functions. It imports the DAQ module which is located in the daq-buildtools repo which is downloaded when you ran quick-start.sh. It's followed by a call to a macro from that module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
 ```
 daq_setup_environment()
 ```
@@ -40,11 +41,11 @@ Another function currently provided by the DAQ CMake module is `add_unit_test`. 
 ```
 add_unit_test(DAQModule_test          appfwk )
 ```
-If you pass this function a name, e.g., `mytest`, it will create a unit test executable off of a source file called `<your packagename>/unittest/mytest.cxx`, and handle linking in common libraries and the needed Boost unit test dependencies. You can also optionally have in link in other libraries by providing them as arguments; in the above line of code, the `appfwk` library produced by the package itself needs to be linked in since it contains the implementation of DAQModule, which the generic add_unit_test function knows nothing about. 
+If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have in link in other libraries by providing them as arguments; in the above line of code, the `appfwk` library produced by the package itself needs to be linked in since it contains the implementation of DAQModule, which the generic add_unit_test function knows nothing about. 
 
 When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro, which helps avoid boilerplate while instantiating the FanOutDAQModule template class for various types and giving these instantiations well-motivated names. Note that this macro makes use of the `configure_file` command which lets you modify source files with CMake environment variables. 
 
-Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. 
+Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. In modern CMake it's considered a best practice to avoid functions which globally link in libraries or include directories, and to make things target-specific instead. 
 
 ## setup_build_environment
 
@@ -59,12 +60,38 @@ The `setup_build_environment` script uses `setup_returns` to check that all the 
 
 You may also want to set up additional environment variables for your new project in `setup_build_environment`. 
 
-## Making your project installable
+## Installing your project as a local package
 
-If you anticipate that your package will be something other packages depend on, as opposed to being, say, just a set of executables, you'll need adhere to the following procedure. When followed, it means other packages can access the libraries, public headers, etc., provided by your package via CMake's `find_package` command. Let's say the name of your package is "MyPackage", i.e.:
+If you anticipate that your package (we'll call it MyPackage) will be something other packages depend on (as opposed to, e.g., just a set of executables), you'll need to adhere to the following procedure in order to have it installed. Once your package is installed, it means other packages can access the libraries, public headers, etc., provided by your package via CMake's `find_package` command, i.e.:
 ```
-# This code is written by a developer that isn't you
-find_package( package_you_wrote )
+# If other users call this, they can use your code
+find_package(MyPackage)
 ```
-What you should be aware of is that when you call CMake's `find_package` function, it will look for a file 
-_to be completed_
+What you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `MyPackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/MyPackage` directory. What a standard `MyPackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./MyPackage` repo in your development area, you can do the following:
+```
+cd ./MyPackage
+cp ../daq-buildtools/configs/Config.cmake.in .
+```
+and then let's look the contents of `Config.cmake.in`:
+```
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Insert find_dependency() calls for your package's dependencies in                                                        
+# the place of this comment. Make sure they match up with the                                                              
+# find_package calls in your package's CMakeLists.txt file                                                                 
+
+set_and_check(targets_file ${CMAKE_CURRENT_LIST_DIR}/@PROJECT_NAME@Targets.cmake)
+include(${targets_file})
+
+check_required_components(@PROJECT_NAME@)
+```
+The only part of this file you need to worry about is the comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that MyPackage depends on; this ensures that developers who call `find_package(MyPackage)` don't need to have explicit `find_package` calls on these dependencies.
+
+Once you've edited this file as described, from the base of your development area you can then run 
+```
+./build_daq_software.sh --install --pkgname MyPackage
+```
+without receiving an error message informing you that installation isn't an option. 
