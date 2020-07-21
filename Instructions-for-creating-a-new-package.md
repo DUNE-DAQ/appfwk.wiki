@@ -43,7 +43,17 @@ add_unit_test(DAQModule_test          appfwk )
 ```
 If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have in link in other libraries by providing them as arguments; in the above line of code, the `appfwk` library produced by the package itself needs to be linked in since it contains the implementation of DAQModule, which the generic add_unit_test function knows nothing about. 
 
-When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro, which helps avoid boilerplate while instantiating the FanOutDAQModule template class for various types and giving these instantiations well-motivated names. Note that this macro makes use of the `configure_file` command which lets you modify source files with CMake environment variables. 
+At the bottom of CMakeLists.txt, you'll see the following function:
+```
+daq_install( VERSION 1.0.0
+             TARGETS daq_application
+                     appfwk
+                     VectorIntFanOutDAQModule_duneDAQModule StringFanOutDAQModule_duneDAQModule NonCopyableTypeFanOutDAQModule_duneDAQModule
+           )
+```
+The signature of this function is hopefully self-explanatory; basically when you call it it will install your code in the local `./install` directory, stamped with the version you provide it (format `X.Y.Z`, all integers) and the targets (executables, shared object libraries) you wish to make available to others who want to use your package. You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
+
+Now, some more general comments. When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro, which helps avoid boilerplate while instantiating the FanOutDAQModule template class for various types and giving these instantiations well-motivated names. Note that this macro makes use of the `configure_file` command which lets you modify source files with CMake environment variables. 
 
 Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. In modern CMake it's considered a best practice to avoid functions which globally link in libraries or include directories, and to make things target-specific instead. 
 
@@ -67,7 +77,16 @@ If you anticipate that your package (we'll call it MyPackage) will be something 
 # If other users call this, they can use your code
 find_package(MyPackage)
 ```
-What you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `MyPackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/MyPackage` directory. What a standard `MyPackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./MyPackage` repo in your development area, you can do the following:
+
+For starters, you'll want to call the DAQ module's `daq_install` function at the bottom of your CMakeLists.txt file. How to do so has already been described earlier in this document. 
+
+You'll also want to make sure that projects which link in your code know where to find your headers. If you look in the appfwk's CMakeLists.txt file, you'll see the following:
+```
+target_include_directories(appfwk PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}> )
+```
+...and what this will do is tell targets in other projects where to find headers when they link in the appfwk library. The code uses [CMake generator expressions](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html) so that the target will know either to look in a subdirectory of your `./install` area or a local build directory depending on whether or not it's using an installed version of appfwk. ${CMAKE_INSTALL_INCLUDEDIR} is set in the GNUInstallDirs module, which is imported as a consequence of importing our DAQ module. The value of the variable defaults to "include" and it's unlikely you'd want to change it.  
+
+A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `MyPackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/MyPackage` directory. What a standard `MyPackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./MyPackage` repo in your development area, you can do the following:
 ```
 cd ./MyPackage
 cp ../daq-buildtools/configs/Config.cmake.in .
