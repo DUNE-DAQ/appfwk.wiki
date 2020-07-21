@@ -1,5 +1,3 @@
-_JCF, Jul-20-2020: the following manual is under construction and will be completed in a day or so_
-
 
 ## Setting up a development area
 
@@ -89,7 +87,7 @@ target_include_directories(appfwk PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURC
 A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `MyPackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/MyPackage` directory. What a standard `MyPackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./MyPackage` repo in your development area, you can do the following:
 ```
 cd ./MyPackage
-cp ../daq-buildtools/configs/Config.cmake.in .
+cp ../daq-buildtools/configs/Config.cmake.in MyPackageConfig.cmake.in
 ```
 and then let's look the contents of `Config.cmake.in`:
 ```
