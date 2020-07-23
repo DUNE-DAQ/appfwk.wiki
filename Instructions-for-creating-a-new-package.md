@@ -33,7 +33,7 @@ point_build_to( apps )
 add_executable(daq_application apps/daq_application.cxx)
 target_link_libraries(daq_application ${Boost_PROGRAM_OPTIONS_LIBRARY} appfwk)
 ```
-Here, `point_build_to(apps)` will ensure that the ensuing targets will be placed in a subdirectory of the `${CMAKE_BINARY_DIR}` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/appfwk/appfwk/apps/daq_application`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/appfwk/appfwk/daq_application`. Notice that the `./build/appfwk` is the root of the build area here; hence the double `appfwk`. 
+Here, `point_build_to(apps)` will ensure that the ensuing targets will be placed in a subdirectory of the `${CMAKE_BINARY_DIR}` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/appfwk/apps/daq_application`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/appfwk/daq_application`. 
 
 Another function currently provided by the DAQ CMake module is `add_unit_test`. Examples of this function's use can be found at the bottom of the `appfwk/CMakeLists.txt` file, e.g.:
 ```
@@ -43,13 +43,12 @@ If you pass this function a name, e.g., `MyComponent_test`, it will create a uni
 
 At the bottom of CMakeLists.txt, you'll see the following function:
 ```
-daq_install( VERSION 1.0.0
-             TARGETS daq_application
+daq_install( TARGETS daq_application
                      appfwk
                      VectorIntFanOutDAQModule_duneDAQModule StringFanOutDAQModule_duneDAQModule NonCopyableTypeFanOutDAQModule_duneDAQModule
            )
 ```
-The signature of this function is hopefully self-explanatory; basically when you call it it will install your code in the local `./install` directory, stamped with the version you provide it (format `X.Y.Z`, all integers) and the targets (executables, shared object libraries) you wish to make available to others who want to use your package. You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
+The signature of this function is hopefully self-explanatory; basically when you call it it will install the targets (executables, shared object libraries) you wish to make available to others who want to use your package in a directory called `./install/<pkgname>` (here, of course, that would be `./install/appfwk`. You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
 
 Now, some more general comments. When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro in `./appfwk/CMakeLists.txt`, which helps avoid boilerplate while instantiating the FanOutDAQModule template class for various types and giving these instantiations well-motivated names. Note that this macro makes use of CMake's `configure_file` command which lets you modify source files with CMake environment variables. 
 
