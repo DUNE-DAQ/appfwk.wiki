@@ -26,20 +26,20 @@ To get specific, daq_setup_environment() will do the following:
 * Have gcc use standard warnings
 * Support the use of CTest for the unit tests
 
-Further along in the CMakeLists.txt file, you'll see calls to a function called `point_build_to`. CMake commands which are specific to the code in a particular subdirectory tree of your project should be clustered in the same location of the the CMakeLists.txt file, and they should be prefaced with the name of the subdirectory wrapped in the `point_build_to` CMake function. E.g., for the code in `appfwk/apps` we have:
+Further along in the CMakeLists.txt file, you'll see calls to a function called `daq_point_build_to`. CMake commands which are specific to the code in a particular subdirectory tree of your project should be clustered in the same location of the the CMakeLists.txt file, and they should be prefaced with the name of the subdirectory wrapped in the `daq_point_build_to` CMake function. E.g., for the code in `appfwk/apps` we have:
 ```
-point_build_to( apps )
+daq_point_build_to( apps )
 
 add_executable(daq_application apps/daq_application.cxx)
 target_link_libraries(daq_application ${Boost_PROGRAM_OPTIONS_LIBRARY} appfwk)
 ```
-Here, `point_build_to(apps)` will ensure that the ensuing targets will be placed in a subdirectory of the `${CMAKE_BINARY_DIR}` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/appfwk/apps/daq_application`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/appfwk/daq_application`. 
+Here, `daq_point_build_to(apps)` will ensure that the ensuing targets will be placed in a subdirectory of the `${CMAKE_BINARY_DIR}` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/appfwk/apps/daq_application`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/appfwk/daq_application`. 
 
-Another function currently provided by the DAQ CMake module is `add_unit_test`. Examples of this function's use can be found at the bottom of the `appfwk/CMakeLists.txt` file, e.g.:
+Another function currently provided by the DAQ CMake module is `daq_add_unit_test`. Examples of this function's use can be found at the bottom of the `appfwk/CMakeLists.txt` file, e.g.:
 ```
-add_unit_test(DAQModule_test          appfwk )
+daq_add_unit_test(DAQModule_test          appfwk )
 ```
-If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them as arguments; in the above line of code, the `appfwk` library produced by the package itself needs to be linked in since it contains the implementation of DAQModule, which the generic add_unit_test function knows nothing about. 
+If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them as arguments; in the above line of code, the `appfwk` library produced by the package itself needs to be linked in since it contains the implementation of DAQModule, which the generic daq_add_unit_test function knows nothing about. 
 
 At the bottom of CMakeLists.txt, you'll see the following function:
 ```
