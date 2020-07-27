@@ -1,6 +1,6 @@
 # Introduction
 
-This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (*appfwk* v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step Installation instructions]] now.  
+This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (*appfwk* v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1#step-by-step Installation instructions]] now.  
 New users should probably continue reading this introduction, though, to learn a little bit of background information.
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some of these references collected for you in one place on this page:
@@ -69,18 +69,18 @@ Here are the steps for adding the *appfwk* Example package to your work area, bu
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
 
-In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]].
+In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1#Running the example package]].
 
 ## Create your own software package 
 
 Here are the commands to create your own software package that depends on appfwk:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
-* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/v1.0.0/CMakeLists.txt))
   * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
   * (we'll do a couple more edits in a bit, but you can save and close this file now
 * create a `src` directory underneath `YOUR_PKG_DIR`
 * copy one of the *DAQModules* from the example package into the `src` directory
-  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
+  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/v1.0.0/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/v1.0.0/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/v1.0.0/src/CommonIssues.hpp).
   * change all instances of "listrev" and "LISTREV" in these files to your package name
 * edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
   * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
