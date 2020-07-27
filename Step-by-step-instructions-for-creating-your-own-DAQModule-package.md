@@ -28,12 +28,13 @@ As a refresher:
 
 # Step-by-step Installation instructions
 
-Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running]]. For our purposes the first build command we'll want to run will install appfwk in a local `./install` subdirectory, which you can then link your code against:
+Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running]]. After you've gone through those instructions, for our purposes the first build command we'll want to run will one which installs appfwk in a local `./install` subdirectory. 
   * `./build_daq_software.sh --install`
-  * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
+You can then link your own code against your local installation of appfwk. 
+  * please note that when building is occurring you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
 
-At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Create-your-own-software-package]].  
+At this point, you could either check out the example DAQModule package, build it, and run the example application (recommended), or you could jump to [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Create-your-own-software-package]].  
 These instructions will walk you through doing both, but of course you can skip to the latter by scrolling to the dedicated section.
 
 ## Install the example package
