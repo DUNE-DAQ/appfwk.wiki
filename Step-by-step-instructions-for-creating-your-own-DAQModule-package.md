@@ -5,7 +5,7 @@ New users should probably continue reading this introduction, though, to learn a
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some of these references collected for you in one place on this page:
 * [[Compiling and running the App Fwk|Compiling-and-running]]
-* [[Creating a new package|Creating-a-new-package]]
+* [[Creating a new package|Instructions-for-creating-a-new-package]]
 
 and last, but certainly not least
 * [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
@@ -28,10 +28,9 @@ As a refresher:
 
 # Step-by-step Installation instructions
 
-Instructions on setting up a work area in which you can create your new package can be found [[here||Compiling-and-running]]. For our purposes the first build command we'll want to run will install appfwk in a local `./install` subdirectory, which you can then link your code against:
+Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running]]. For our purposes the first build command we'll want to run will install appfwk in a local `./install` subdirectory, which you can then link your code against:
   * `./build_daq_software.sh --install`
   * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
-  * there may also be a warning message about an unused variable in `ers/src/Issue.cxx`. Again, this is nothing to worry about.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
 
 At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Create-your-own-software-package]].  
@@ -62,7 +61,7 @@ Here are the commands to create your own software package that depends on appfwk
   * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/CommonIssues.hpp).
   * change all instances of "listrev" and "LISTREV" in these files to your package name
 * edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
-  * you should also comment out the `daq_point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
+  * you should also comment out the `daq_point_build_to( test )`, `file(COPY test/list_reversal_app.json DESTINATION test)` and `daq_install(...` lines
 * `cd` to `WORK_DIR`
 * [if not already done in the current shell] set up the build environment for your work area
   * `source ./setup_build_environment`
