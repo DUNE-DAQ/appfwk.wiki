@@ -1,5 +1,5 @@
 
-_*n.b.* These instructions assume you want to work with the latest code. If you wish to work with the v1 release, follow [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]_
+_*n.b.* These instructions assume you want to work with the latest code. If you wish to work with the v1 release (not just appfwk v1, but also the build system as it was when v1 was frozen), follow [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]_
 
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on lxplus. If you're on a system which has access to this product area, simply do the following once you're in an empty directory (we'll refer to it as MyTopDir on this wiki):
 ```
