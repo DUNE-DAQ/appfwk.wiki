@@ -4,6 +4,8 @@ This area can be used as a collaborative working area for documentation that has
 
 This wiki lives in the **appfwk** but it supposed to serve as a guideline for all the project.
 
+Links below which contain "under v1" deal strictly with packages as they were versioned "v1.0.0" late in June. Without the "under v1", it can be assumed that the instructions cover the behavior of the latest commits to software packages. As of Jul-26-2020, the only thing that's changed since the v1.0.0 release has been the build system; the actual C++ code of appfwk, listrev, etc. remains the same. 
+
 ## User Documentation
 
 * [[Compiling and running|Compiling-and-running]] -- includes `quick-start.sh` instructions
