@@ -102,4 +102,4 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 ## Next Steps
 
-* [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
+* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
