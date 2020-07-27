@@ -28,23 +28,8 @@ As a refresher:
 
 # Step-by-step Installation instructions
 
-Here are the suggested steps for setting up a work area, in which you can create your new package:
-
-* Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (more details on compiling and running code with the *appfwk* are provided on the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
-  * this CVMFS area is where several necessary dependent software packages are stored (for now)
-  * `lxplus.cern.ch` has been used successfully for this purpose
-* Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
-* Run the following four commands (these are based on commands from the [[Compiling and Running|Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas]] page)
-  * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.0.0/bin/quick-start.sh`
-  * `chmod +x quick-start.sh`
-  * `sed -r -i 's/edits_check=true/edits_check=false/' quick-start.sh`
-  * `./quick-start.sh`
-Don't be concerned about the "User assumes the risk that the script may make out-of-date assumptions" warning you see. It's because you're not using the newest version of quick-start.sh, you're using the v1.0.0 version. After you've run `quick-start.sh` we'll account for this by making sure the downloaded repos are pointing to the v1.0.0 codebase:
-  * `for pkg in appfwk ers daq-buildtools; do cd $pkg; git checkout v1.0.0; cd .. ; done`
-* Set up the build environment for this `WORK_DIR` by running the following command:
-  * `source ./setup_build_environment`
-* Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
-  * `./build_daq_software.sh`
+Instructions on setting up a work area in which you can create your new package can be found [[here||Compiling-and-running]]. For our purposes the first build command we'll want to run will install appfwk in a local `./install` subdirectory, which you can then link your code against:
+  * `./build_daq_software.sh --install`
   * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
   * there may also be a warning message about an unused variable in `ers/src/Issue.cxx`. Again, this is nothing to worry about.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
@@ -58,16 +43,10 @@ Here are the steps for adding the *appfwk* Example package to your work area, bu
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run the following command to clone the example package:
   * `git clone https://github.com/DUNE-DAQ/listrev.git`
-* ...and make sure you've got the v1.0.0 version of it
-  * `cd listrev`
-  * `git checkout v1.0.0`
-  * `cd ..`
-* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
-  * `add_subdirectory(listrev)`
 * [if not already done in the current shell] set up the build environment for your work area
   * `source ./setup_build_environment`
-* rebuild the software in your work area by running
-  * `./build_daq_software.sh`
+* Build the listrev in your work area by running
+  * `./build_daq_software.sh --pkgname listrev`
 
 In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Running the example package]].
 
@@ -75,22 +54,20 @@ In order to run the example package follow the instruction in the [[dedicated se
 
 Here are the commands to create your own software package that depends on appfwk:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
-* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/develop/CMakeLists.txt))
   * edit this CMakeLists.txt file to change all of the instances of the string "listrev" to your package name
   * (we'll do a couple more edits in a bit, but you can save and close this file now
 * create a `src` directory underneath `YOUR_PKG_DIR`
 * copy one of the *DAQModules* from the example package into the `src` directory
-  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/CommonIssues.hpp).
+  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package, along with the CommonIssues header file.  You can fetch these files from [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/RandomDataListGenerator.hpp), [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/RandomDataListGenerator.cpp), and [here](https://github.com/DUNE-DAQ/listrev/blob/develop/src/CommonIssues.hpp).
   * change all instances of "listrev" and "LISTREV" in these files to your package name
 * edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
-  * you should also comment out the `point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
-* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
-  * `add_subdirectory(YOUR_PKG_DIR)`
+  * you should also comment out the `daq_point_build_to( test )` and `file(COPY test/list_reversal_app.json DESTINATION test)` lines
 * `cd` to `WORK_DIR`
 * [if not already done in the current shell] set up the build environment for your work area
   * `source ./setup_build_environment`
-* rebuild the software in your work area by running
-  * `./build_daq_software.sh`
+* rebuild your package in your work area by running
+  * `./build_daq_software.sh --pkgname <your package name>`
 * at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
 
 ### How to write a DAQModule
