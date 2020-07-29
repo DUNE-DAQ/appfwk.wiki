@@ -29,6 +29,11 @@ git clone https://github.com/DUNE-DAQ/listrev.git
 ```
 ...where here, the installation isn't going to be put to practical use, but rather it's more a demonstration that listrev is something that _can_ be installed. We also don't call `--unittest` since there are no unit tests for listrev. 
 
+If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
+```
+./build_daq_software.sh --verbose --pkgname <package whose build you're troubleshooting>
+```
+
 You can see all the options listed if you run the script with the `--help` command, i.e.
 ```
 ./build_daq_software.sh --help
