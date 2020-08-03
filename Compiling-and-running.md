@@ -105,6 +105,30 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 </details>
 
+## Testing and running inside a docker container
+
+Requirements on the host machine:
+* installation of cvmfs (instructions can be found [here](https://wiki.dunescience.org/wiki/DUNE_Computing/Access_files_in_CVMFS#Installing_CVMFS_on_your_computer.28s.29));
+* installation of docker (instructions are available on its official website).
+
+Docker image recommended to use is [dingpf/artdaq:latest](https://hub.docker.com/repository/docker/dingpf/artdaq). Its corresponding dockerfile can be found in [this repo](https://github.com/dingp/artdaq-docker).
+
+Use `docker run --rm -it -v /cvmfs:/cvmfs -v $PWD:/scratch dingpf/artdaq` to start the container, where it mounts your local working directory as `/scratch` inside the container.
+
+Inside the container:
+
+```
+cd /scratch/
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
+chmod +x quick-start.sh
+./quick-start.sh
+. ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh --install
+git clone https://github.com/DUNE-DAQ/listrev.git
+./build_daq_software.sh --install --pkgname listrev
+```
+
+
 ## Next Steps
 
 * [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
