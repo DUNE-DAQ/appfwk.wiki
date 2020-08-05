@@ -9,6 +9,7 @@ Links below which contain "under v1" deal strictly with packages as they were ve
 ## User Documentation
 
 * [[Compiling and running|Compiling-and-running]] -- includes `quick-start.sh` instructions as well as using docker;
+* [[Compiling and running under v1.0.0|Compiling-and-running-under-v1.0.0]] 
 * [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]
 
