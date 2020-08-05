@@ -1,6 +1,6 @@
 # Introduction
 
-This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (*appfwk* v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step Installation instructions]] now.  
+This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within the DUNE DAQ software application framework (*appfwk*). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step Installation instructions]] now.  
 New users should probably continue reading this introduction, though, to learn a little bit of background information.
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some of these references collected for you in one place on this page:
@@ -31,7 +31,6 @@ As a refresher:
 Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running]]. After you've gone through those instructions, for our purposes the first build command we'll want to run will one which installs appfwk in a local `./install` subdirectory. 
   * `./build_daq_software.sh --install`
 You can then link your own code against your local installation of appfwk. 
-  * please note that when building is occurring you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
 
 At this point, you could either check out the example DAQModule package, build it, and run the example application (recommended), or you could jump to [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Create-your-own-software-package]].  
@@ -120,7 +119,7 @@ Assuming you installed your software as described in the previous sections, thes
   * `source ./setup_runtime_environment`
   * please note that this needs to be done from `WORK_DIR`
 * run the example application using the following command:
-  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/listrev/test/list_reversal_app.json`
+  * `daq_application -c QueryResponseCommandFacility -j build/listrev/test/list_reversal_app.json`
 * once the program is running, and you see the "Enter a command" prompt, you can type in commands like the following:
   * `configure`
     * This command pretends to set the values of configurable parameters like the number of integers in each randomly generated list
