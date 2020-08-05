@@ -1,7 +1,7 @@
 
 _*n.b.* These instructions assume you want to work with the latest code. If you wish to work with the v1 release (not just appfwk v1, but also the build system as it was when v1 was frozen), follow [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]_
 
-To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on lxplus. If you're on a system which has access to this product area, simply do the following once you're in an empty directory (we'll refer to it as MyTopDir on this wiki):
+To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on lxplus. If you're on a system which has access to this product area, simply do the following once you're in an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
@@ -12,22 +12,22 @@ which will install the needed repos and provide you with a file you can then sou
 . ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
 ```
-`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
+`build_daq_software.sh` will by default skip CMake's build files' config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
 ./build_daq_software.sh --clean --install
 ```
 And if, after the build, you want to run the unit tests, just add the `--unittest` option. Note that it can be used with or without `--clean`, so, e.g.:
 ```
-./build_daq_software.sh --clean --install --unittest  # Blow away the contents of ./build/appfwk, run config+generate+build, i and then run the unit tests
+./build_daq_software.sh --clean --install --unittest  # Blow away the contents of ./build/appfwk, run config+generate+build, and then run the unit tests
 ```
 ..where in the above case, you blow away the contents of ./build/appfwk,  run config+generate+build, install the result in `./install` and then run the unit tests.
 
-If you want to develop a package other than appfwk, you'll want to add the `--pkgname <package name>` option. E.g., if we want to build listrev, from MyTopDir we can do the following:
+If you want to develop a package other than appfwk, you'll want to add the `--pkgname <package name>` option. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
 ```
 git clone https://github.com/DUNE-DAQ/listrev.git
 ./build_daq_software.sh --install --pkgname listrev
 ```
-...where here, the installation isn't going to be put to practical use, but rather it's more a demonstration that listrev is something that _can_ be installed. We also don't call `--unittest` since there are no unit tests for listrev. 
+...where here it's assumed you've already built and locally installed appfwk since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
@@ -39,20 +39,6 @@ You can see all the options listed if you run the script with the `--help` comma
 ./build_daq_software.sh --help
 ```
 Finally, note that both the output of your builds and your unit tests are logged to files in the `./log` subdirectory. These files may have ASCII color codes which make them difficult to read with some tools; `more` or `cat`, however, will display the colors and not the codes themselves. 
-
-For the necessary requirements for the DUNE DAQ system, please see the [[complete list here|Third-Party-Software]] (not necessarily kept up-to-date).
-
-<details><summary>Using Ninja</summary>
-
-_Jul-20-2019: the Ninja instructions have been broken for now due to changes to daq-buildtools. Stay tuned..._
-The Ninja generator and build tool can be much faster than CMake with the Unix Makefiles generator (the default). Install Ninja or get the Ninja UPS product from SciSoft, then:
-
-```
-mkdir build_ninja
-cd build_ninja
-cmake -G Ninja .. # Should only have to be run once
-ninja -j8 # Number of CPU cores
-```
 
 </details>
 
@@ -113,22 +99,9 @@ Requirements on the host machine:
 
 Docker image recommended to use is [dingpf/artdaq:latest](https://hub.docker.com/repository/docker/dingpf/artdaq). Its corresponding dockerfile can be found in [this repo](https://github.com/dingp/artdaq-docker).
 
-Use `docker run --rm -it -v /cvmfs:/cvmfs -v $PWD:/scratch dingpf/artdaq` to start the container, where it mounts your local working directory as `/scratch` inside the container.
-
-Inside the container:
-
-```
-cd /scratch/
-curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
-chmod +x quick-start.sh
-./quick-start.sh
-. ./setup_build_environment  # Only needs to be done once in a given shell
-./build_daq_software.sh --install
-git clone https://github.com/DUNE-DAQ/listrev.git
-./build_daq_software.sh --install --pkgname listrev
-```
-
+Use `docker run --rm -it -v /cvmfs:/cvmfs -v $PWD:/scratch dingpf/artdaq` to start the container, where it mounts your local working directory as `/scratch` inside the container. You can then treat `/scratch` as the empty MyTopDir directory referred to in the instructions at the top of this page. 
 
 ## Next Steps
 
+* [[Creating a new package|Instructions-for-creating-a-new-package ]]
 * [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
