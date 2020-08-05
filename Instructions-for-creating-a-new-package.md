@@ -16,18 +16,18 @@ You can now build it using the normal commands:
 . ./setup_build_environment
 ./build_daq_software.sh --install --pkgname toylibrary
 ```
-In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular a package which provides a library which other packages can use. In fact, if you run `ls appfwk` and `ls toylibrary`, you'll notice many subdirectories in common. These include:
+In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular DUNE DAQ packages which provide a libraries other developers want to link against. In fact, if you run `ls appfwk` and `ls toylibrary`, you'll notice many subdirectories in common. These include:
 
-* *src* contains the source files meant to be built into the package's shared object library/libraries
-* *include* contains the headers users of your package should #include
-* *unittest* contains the [unit tests](https://en.wikipedia.org/wiki/Unit_testing) you write to ensure that your individual classes, functions, etc. behave as expected
-* *test* contains any applications you've written for the purpose of integration testing - ensuring that your software components interact as expected
+* *src*: contains the source files meant to be built into the package's shared object library/libraries
+* *include*: contains the headers users of your package should #include
+* *unittest*: contains the [unit tests](https://en.wikipedia.org/wiki/Unit_testing) you write to ensure that your individual classes, functions, etc. behave as expected
+* *test*: contains any applications you've written for the purpose of integration testing - ensuring that your software components interact as expected
 
-If your package contains applications intended not for testing but for the end user, you'd put the code for it in a subdirectory called *apps*. toylibrary doesn't have this type of application, but the actual appfwk package does. 
+If your package contains applications intended not for testing but for the end user, you'd put the code for it in a subdirectory called *apps*. toylibrary doesn't have this type of application, but the appfwk package does. 
 
 ## Coding rules
 
-Along with having a standard directory structure, the C++ code itself in toylibrary conforms to the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md). Here, "style" doesn't mean whitespace and formatting, but rather, a set of C++ best practices designed to make your code more robust against bugs, easier to extend, easier to reuse, etc. The DUNE C++ Style Guide is derived from the Google C++ Style Guide, but is greatly simplified and has been modified to be more appropriate to the DUNE DAQ project than Google's projects. Code which is merged into a package's git develop branch should be in conformance with the guide; while it's encouraged for code on a package's unmerged feature branches to also be in conformance, this is less important. 
+Along with having a standard directory structure, the C++ code itself in toylibrary conforms to the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md). Here, "style" doesn't mean whitespace and formatting, but rather, a set of Modern C++ best practices designed to make your code more robust against bugs, easier to extend, easier to reuse, etc. The DUNE C++ Style Guide is derived from the Google C++ Style Guide, but is greatly simplified and has been modified to be more appropriate to the DUNE DAQ project than Google's projects. Code which is merged into a package's git develop branch should be in conformance with the guide; while it's encouraged for code on a package's unmerged feature branches to also be in conformance, this is less important. 
 
 ## Your project's CMakeLists.txt file
 
@@ -36,14 +36,16 @@ Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the 
 Before doing anything else, we want to define the minimum version of CMake used (currently 3.12, which supports [modern CMake style](https://cliutils.gitlab.io/modern-cmake/)) as well as the name and version of the project. Concerning the version: it may not literally be the case that the code you're working with is exactly the same as the version-in-question's release code, because you may be on a feature branch, or there may have been commits to the develop branch since the last release. 
 ```
 cmake_minimum_required(VERSION 3.12)
-project(toylibrary VERSION 1.0.0)
+project(toylibrary VERSION 1.1.0)
 ```
 Next, we want to make CMake functions written specifically for DUNE DAQ development available. Near the top of the file, you'll see the following:
 ```
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../daq-buildtools/cmake ${CMAKE_MODULE_PATH})
 include(DAQ)
 ```
-This is currently (Jul-20-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions. It imports the `DAQ` CMake module which is located in the daq-buildtools repo that's downloaded when you ran quick-start.sh. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. It's followed by a call to a macro from that module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
+This is currently (Aug-5-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions. It imports the `DAQ` CMake module which is located in the daq-buildtools repo that's downloaded when you ran quick-start.sh. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
+
+The next step is to call a macro from the `DAQ` module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
 ```
 daq_setup_environment()
 ```
@@ -64,7 +66,7 @@ daq_point_build_to( src )
 
 add_library(               toylibrary       src/IntPrinter.cpp )
 ```
-Here, `daq_point_build_to(src)` will ensure that the ensuing target(s) -- here, the toylibrary shared object file -- will be placed in a subdirectory of `./build/toylibrary` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/toylibrary/src/libtoylibrary.so`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/toylibrary/src/libtoylibrary.so`. With a small project such as toylibrary the benefit may not be obvious, but it becomes more so when many libraries, applications, unit tests, etc. are built within a project.  
+Here, `daq_point_build_to(src)` will ensure that the ensuing target(s) -- here, the toylibrary shared object file -- will be placed in a subdirectory of `./build/toylibrary` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/toylibrary/src/libtoylibrary.so`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/toylibrary/libtoylibrary.so`. With a small project such as toylibrary the benefit may not be obvious, but it becomes more so when many libraries, applications, unit tests, etc. are built within a project.  
 
 Another function currently provided by the DAQ CMake module is `daq_add_unit_test`. Examples of this function's use can be found at the bottom of the `toylibrary/CMakeLists.txt` file, e.g.:
 ```
@@ -76,7 +78,7 @@ At the bottom of CMakeLists.txt, you'll see the following function:
 ```
 daq_install(TARGETS toylibrary)
 ```
-The signature of this function is hopefully self-explanatory; basically when you call it it will install the targets (executables, shared object libraries) you wish to make available to others who want to use your package in a directory called `./install/<pkgname>` (here, of course, that would be `./install/toylibrary`. You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
+The signature of this function is hopefully self-explanatory; basically when you call it it will install the targets (executables, shared object libraries) you wish to make available to others who want to use your package in a directory called `./install/<pkgname>` (here, of course, that would be `./install/toylibrary`). You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
 
 ## Some general comments about CMake
 
@@ -104,7 +106,7 @@ You may also want to set up additional environment variables for your new projec
 Use the procedure described below in order to have your package installed. Once your package is installed, it means other packages can access the libraries, public headers, etc., provided by your package via CMake's `find_package` command, i.e.:
 ```
 # If other users call this, they can use your code
-find_package(MyPackage)
+find_package(mypackage)
 ```
 
 For starters, you'll want to call the DAQ module's `daq_install` function at the bottom of your CMakeLists.txt file. How to do so has already been described earlier in this document. 
@@ -119,12 +121,12 @@ target_include_directories(toylibrary
 ```
 ...and what this will do is tell targets in other projects where to find headers when they link in the appfwk library. The code uses [CMake generator expressions](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html) so that the target will know either to look in a subdirectory of your `./install` area or a local build directory depending on whether or not it's using an installed version of appfwk. ${CMAKE_INSTALL_INCLUDEDIR} is set in the GNUInstallDirs module, which is imported as a consequence of importing our DAQ module. The value of the variable defaults to "include" and it's unlikely you'd want to change it.  
 
-A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `MyPackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/MyPackage` directory. What a standard `MyPackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./MyPackage` repo in your development area, you can do the following:
+A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `mypackageConfig.cmake` in a predetermined set of directories. The `daq_setup_environment` function discussed at the top of this page ensures that one of those directories is your local `./install/mypackage` directory. What a standard `mypackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./mypackage` repo in your development area, you can do the following:
 ```
-cd ./MyPackage
-cp ../daq-buildtools/configs/Config.cmake.in MyPackageConfig.cmake.in
+cd ./mypackage
+cp ../daq-buildtools/configs/Config.cmake.in mypackageConfig.cmake.in
 ```
-and then let's look the contents of `MyPackageConfig.cmake.in`:
+and then let's look the contents of `mypackageConfig.cmake.in`:
 ```
 
 @PACKAGE_INIT@
@@ -140,12 +142,12 @@ include(${targets_file})
 
 check_required_components(@PROJECT_NAME@)
 ```
-The only part of this file you need to worry about is the comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that MyPackage depends on; this ensures that developers who call `find_package(MyPackage)` don't need to have explicit `find_package` calls on these dependencies.
+The only part of this file you need to worry about is the comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
 
 You can see a simple example of this kind of file with `./toylibrary/toylibraryConfig.cmake.in`, and a slightly less simple example with `./appfwk/appfwkConfig.cmake.in`.
 
 Once you've edited this file as described, from the base of your development area you can then run 
 ```
-./build_daq_software.sh --install --pkgname MyPackage
+./build_daq_software.sh --install --pkgname mypackage
 ```
 without receiving an error message informing you that installation isn't an option. 
