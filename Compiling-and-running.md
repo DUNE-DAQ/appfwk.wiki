@@ -1,7 +1,5 @@
 
-_*n.b.* These instructions assume you want to work with the latest code. If you wish to work with the v1 release (not just appfwk v1, but also the build system as it was when v1 was frozen), follow [[Step-by-step instructions for creating your own DAQModule package under v1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]_
-
-To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on lxplus. If you're on a system which has access to this product area, simply do the following once you're in an empty directory (we'll refer to it as "MyTopDir" on this wiki):
+To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
@@ -12,7 +10,7 @@ which will install the needed repos and provide you with a file you can then sou
 . ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
 ```
-`build_daq_software.sh` will by default skip CMake's build files' config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
+`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
 ./build_daq_software.sh --clean --install
 ```
@@ -43,14 +41,13 @@ Finally, note that both the output of your builds and your unit tests are logged
 </details>
 
 ## Running
-The commands listed above will build all the apps from the app directories in each repository. 
-In order to run, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
+In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
 In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
 ```
 . ./setup_runtime_environment
 ```
 
-Note that if you add a new repo to your development area you'll need to source the script again. 
+Note that if you add a new repo to your development area, after building your new code you'll need to source the script again. 
 
 Once the runtime environment is set, just run the application you need.  
 For example, from MyTopDir, you can run 
