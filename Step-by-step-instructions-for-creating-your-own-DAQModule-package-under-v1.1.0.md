@@ -38,10 +38,12 @@ These instructions will walk you through doing both, but of course you can skip 
 
 ## Install the example package
 
-Here are the steps for adding the *appfwk* Example package to your work area, building it, and running the example application... (For information on the *DAQModules* that are contained in the example application and how they interact, please see [[this section|Step-by-step-instructions-for-creating-your-own-DAQModule-package#Information-about-the-DAQModules-in-the-listrev-example]] later on this page.)
+Here are the steps for adding the *appfwk* Example package to your work area, building it, and running the example application... (For information on the *DAQModules* that are contained in the example application and how they interact, please see [[this section|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0#Information-about-the-DAQModules-in-the-listrev-example]] later on this page.)
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run the following command to clone the example package:
   * `git clone https://github.com/DUNE-DAQ/listrev.git`
+* Make sure you're using v1.1.0
+  * `cd listrev; git checkout v1.1.0; cd ..`
 * [if not already done in the current shell] set up the build environment for your work area
   * `source ./setup_build_environment`
 * Build the listrev in your work area by running
