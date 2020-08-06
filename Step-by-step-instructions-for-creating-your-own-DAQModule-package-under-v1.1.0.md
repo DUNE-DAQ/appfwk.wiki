@@ -5,7 +5,7 @@ New users should probably continue reading this introduction, though, to learn a
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some of these references collected for you in one place on this page:
 * [[Compiling and running the App Fwk|Compiling-and-running-under-v1.1.0]]
-* [[Creating a new package|Instructions-for-creating-a-new-package]]
+* [[Creating a new package|Creating-a-new-package-under-v1.1.0]]
 
 and last, but certainly not least
 * [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
