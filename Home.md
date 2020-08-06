@@ -23,6 +23,9 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Creating a new package|Instructions-for-creating-a-new-package ]]
 * [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
 * [[Creating a new package under v1.0.0|Creating-a-new-package]]
+
+***
+
 * [[How to write your DAQModule|How-to-write-your-DAQModule]]
 * [[Application Framework Contributor's Guide|Contributors-Guide]]
 
