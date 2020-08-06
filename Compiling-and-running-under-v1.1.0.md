@@ -1,10 +1,13 @@
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
-curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.1.0/bin/quick-start.sh
+sed -i -r 's/edits_check=true/edits_check=false/g' quick-start.sh # Since we're not using quick-start.sh from the head of develop
 chmod +x quick-start.sh
 ./quick-start.sh
 ```
-which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
+which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. Disregard the warning concerning the script's self-check being turned off; the default behavior we've switched off is that quick-start.sh attempts to ensure that it's same as the quick-start.sh at the head of develop in the central repo. 
+
+If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
@@ -22,6 +25,9 @@ And if, after the build, you want to run the unit tests, just add the `--unittes
 If you want to develop a package other than appfwk, you'll want to add the `--pkgname <package name>` option. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
 ```
 git clone https://github.com/DUNE-DAQ/listrev.git
+cd listrev
+git checkout v1.1.0
+cd ..
 ./build_daq_software.sh --install --pkgname listrev
 ```
 ...where here it's assumed you've already built and locally installed appfwk since it's a dependency of listrev. 
