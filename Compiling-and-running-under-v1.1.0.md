@@ -105,5 +105,5 @@ Use `docker run --rm -it -v /cvmfs:/cvmfs -v $PWD:/scratch dingpf/artdaq` to sta
 
 ## Next Steps
 
-* [[Creating a new package under v1.1.0|Instructions-for-creating-a-new-package-under-v1.1.0]]
+* [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1.1.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0]]
