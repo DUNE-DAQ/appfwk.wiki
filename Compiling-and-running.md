@@ -32,6 +32,12 @@ If you want to see verbose output from the compiler, all you need to do is add t
 ./build_daq_software.sh --verbose --pkgname <package whose build you're troubleshooting>
 ```
 
+To check for deviations from the coding rules described in the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md), run with the `--lint` option:
+```
+./build_daq_software.sh --lint
+```
+...though be aware that some guideline violations (e.g., having a function which tries to do unrelated things) can't be picked up by the automated linter. 
+
 You can see all the options listed if you run the script with the `--help` command, i.e.
 ```
 ./build_daq_software.sh --help
