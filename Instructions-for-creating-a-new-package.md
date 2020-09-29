@@ -1,6 +1,4 @@
 
-_JCF, Sep-28-2020: due to recent changes in the build system, these instructions are no longer up-to-date. Please use the v1.1.0 build system for the time being_
-
 ## Setting up a development area
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
