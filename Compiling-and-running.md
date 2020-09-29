@@ -1,6 +1,4 @@
 
-_JCF, Sep-28-2020: currently if you build the appfwk or listrev repos, you'll need to switch from their develop branches to their jcfreeman2/daqbuildtools_issue28_mrb branches so they work with the recently-updated build system. These branches will be merged in on a timescale of about a day_
-
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
