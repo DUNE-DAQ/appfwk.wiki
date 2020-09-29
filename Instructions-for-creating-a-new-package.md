@@ -23,7 +23,7 @@ In terms of its actual functionality, it's pretty useless (it contains a class w
 * *src*: contains the source files meant to be built into the package's shared object library/libraries
 * *include*: contains the headers users of your package should #include
 * *unittest*: contains the [unit tests](https://en.wikipedia.org/wiki/Unit_testing) you write to ensure that your individual classes, functions, etc. behave as expected
-* *test*: contains any applications you've written for the purpose of integration testing - ensuring that your software components interact as expected
+* *test*: contains any applications you've written for the purpose of [integration testing](https://en.wikipedia.org/wiki/Integration_testing) - ensuring that your software components interact as expected
 
 If your package contains applications intended not for testing but for the end user, you'd put the code for it in a subdirectory called *apps*. toylibrary doesn't have this type of application, but the appfwk package does. 
 
@@ -33,7 +33,7 @@ Along with having a standard directory structure, the C++ code itself in toylibr
 
 ## Your project's CMakeLists.txt file
 
-Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package (not to be confused with the base directory of the overall development area). To learn a bit about what that CMakeLists.txt file should look like, let's take a look at `./toylibrary/CMakeLists.txt`. Because CMake is widely used and extensively documented online, this documentation will primarily focus on DUNE-specific CMake functions. 
+Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package (not to be confused with the base directory of the overall development area). To learn a bit about what that CMakeLists.txt file should look like, let's take a look at `sourcecode/toylibrary/CMakeLists.txt`. Because CMake is widely used and extensively documented online, this documentation will primarily focus on DUNE-specific CMake functions. 
 
 Before doing anything else, we want to define the minimum version of CMake used (currently 3.12, which supports [modern CMake style](https://cliutils.gitlab.io/modern-cmake/)) as well as the name and version of the project. Concerning the version: it may not literally be the case that the code you're working with is exactly the same as the version-in-question's release code, because you may be on a feature branch, or there may have been commits to the develop branch since the last release. 
 ```
@@ -45,7 +45,7 @@ Next, we want to make CMake functions written specifically for DUNE DAQ developm
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../daq-buildtools/cmake ${CMAKE_MODULE_PATH})
 include(DAQ)
 ```
-This is currently (Aug-5-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions. It imports the `DAQ` CMake module which is located in the daq-buildtools repo that's downloaded when you ran quick-start.sh. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
+This is currently (Sep-29-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions, though in the near future this will be accomplished by treating daq-buildtools as a package, `find_package(daq-buildtools)`.  It imports the `DAQ` CMake module which is located in the daq-buildtools repo that's downloaded when you ran quick-start.sh. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
 
 The next step is to call a macro from the `DAQ` module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
 ```
@@ -74,7 +74,7 @@ Another function currently provided by the DAQ CMake module is `daq_add_unit_tes
 ```
 daq_add_unit_test(ValueWrapper_test)
 ```
-If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them as arguments; in the above example, this isn't needed because ValueWrapper is a template class which is instantiated within the unit test code itself. You can see this linking, however, in `sourcode/appfwk/CMakeLists.txt`.  
+If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `sourcecode/<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them as arguments; in the above example, this isn't needed because ValueWrapper is a template class which is instantiated within the unit test code itself. You can see this linking, however, in `sourcode/appfwk/CMakeLists.txt`.  
 
 At the bottom of CMakeLists.txt, you'll see the following function:
 ```
@@ -86,7 +86,7 @@ The signature of this function is hopefully self-explanatory; basically when you
 
 While a lot can be learned from looking at the CMakeLists.txt file and reading this documentation, realize that CMake is a full-blown programming language, and like any programming language, the more familiar you are with it the easier life will be. It's extensively documented online; in particular, if you want to learn more about specific CMake functions you can go [here](https://cmake.org/cmake/help/v3.17/manual/cmake-commands.7.html) for a reference guide of CMake commands, or, if you've sourced `setup_build_environment` (so CMake is set up), you can even learn at the command line via `cmake --help-command <name of command>`
 
-When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro in `./appfwk/CMakeLists.txt`, which helps avoid boilerplate while instantiating appfwk's FanOutDAQModule template class for various types and giving these instantiations well-motivated names. 
+When you write code in CMake good software development principles generally apply. Writing your own macros and functions you can live up to the [Don't Repeat Yourself principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); an example of this can be found in the definition of the `MakeDataTypeLibraries` macro in `sourcecode/appfwk/CMakeLists.txt`, which helps avoid boilerplate while instantiating appfwk's FanOutDAQModule template class for various types and giving these instantiations well-motivated names. 
 
 Another thing to be aware of: since you're using a single CMakeLists.txt file, the scope of your decisions can extend to all ensuing code. So, e.g., if you add the line `link_libraries( bloated_library_with_extremely_common_symbol_names )` then all ensuing targets from `add_executable`, `add_library`, etc., will get that linked in. For this reason, prefer a target-specific call such as `target_link_libraries(executable_that_really_needs_this_library bloated_library_with_extremely_common_symbol_names)` instead. In modern CMake it's considered a best practice to avoid functions which globally link in libraries or include directories, and to make things target-specific instead. 
 
@@ -128,7 +128,7 @@ A major thing you should be aware of is that when you call CMake's `find_package
 cd ./sourcecode/mypackage
 cp ../../daq-buildtools/configs/Config.cmake.in mypackageConfig.cmake.in
 ```
-and then let's look the contents of `mypackageConfig.cmake.in`:
+and then let's look at the opening lines of `mypackageConfig.cmake.in`:
 ```
 
 @PACKAGE_INIT@
@@ -138,15 +138,10 @@ include(CMakeFindDependencyMacro)
 # Insert find_dependency() calls for your package's dependencies in                                                        
 # the place of this comment. Make sure they match up with the                                                              
 # find_package calls in your package's CMakeLists.txt file                                                                 
-
-set_and_check(targets_file ${CMAKE_CURRENT_LIST_DIR}/@PROJECT_NAME@Targets.cmake)
-include(${targets_file})
-
-check_required_components(@PROJECT_NAME@)
 ```
-The only part of this file you need to worry about is the comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
+The only part of this file you need to worry about is the "Insert find_dependency()..." comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
 
-You can see a simple example of this kind of file with `./sourcode/toylibrary/toylibraryConfig.cmake.in`, and a slightly less simple example with `./sourcecode/appfwk/appfwkConfig.cmake.in`.
+You can see a simple example of this kind of file with `./sourcecode/toylibrary/toylibraryConfig.cmake.in`, and a slightly less simple example with `./sourcecode/appfwk/appfwkConfig.cmake.in`.
 
 Once you've edited this file as described, from the base of your development area you can then run 
 ```
