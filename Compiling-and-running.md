@@ -15,24 +15,24 @@ git clone https://github.com/DUNE-DAQ/appfwk.git
 cd ..
 ./build_daq_software.sh --install
 ```
-`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
+`build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
 ./build_daq_software.sh --clean --install
 ```
 And if, after the build, you want to run the unit tests, just add the `--unittest` option. Note that it can be used with or without `--clean`, so, e.g.:
 ```
-./build_daq_software.sh --clean --install --unittest  # Blow away the contents of ./build/appfwk, run config+generate+build, and then run the unit tests
+./build_daq_software.sh --clean --install --unittest  # Blow away the contents of ./build, run config+generate+build, and then run the unit tests
 ```
-..where in the above case, you blow away the contents of ./build/appfwk,  run config+generate+build, install the result in `./install` and then run the unit tests.
+..where in the above case, you blow away the contents of ./build,  run config+generate+build, install the result in `./install` and then run the unit tests.
 
-To build more packages, just add them to the `./sourcecode` subdirectory as we did with appfwk. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
+To build more packages, add them to the `./sourcecode` subdirectory as we did with appfwk. However, make sure to perform a clean build after you do this, since CMake isn't automatically aware you added a repo. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/listrev.git
 cd ..
-./build_daq_software.sh --install
+./build_daq_software.sh --clean --install
 ```
-...where here it's assumed you've already built and locally installed appfwk since it's a dependency of listrev. 
+...where here it's assumed you've already cloned the appfwk repo since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
