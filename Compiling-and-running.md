@@ -1,4 +1,6 @@
 
+_JCF, Sep-28-2020: currently if you build the appfwk or listrev repos, you'll need to switch from their develop branches to their jcfreeman2/daqbuildtools_issue28_mrb branches so they work with the recently-updated build system. These branches will be merged in on a timescale of about a day_
+
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
@@ -8,6 +10,9 @@ chmod +x quick-start.sh
 which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/appfwk.git
+cd ..
 ./build_daq_software.sh --install
 ```
 `build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ the `CMakeCache.txt` file isn't found in `./build/appfwk` -- which is of course the case the first time you run it. If you want to remove all the contents of `./build/appfwk` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
@@ -20,16 +25,18 @@ And if, after the build, you want to run the unit tests, just add the `--unittes
 ```
 ..where in the above case, you blow away the contents of ./build/appfwk,  run config+generate+build, install the result in `./install` and then run the unit tests.
 
-If you want to develop a package other than appfwk, you'll want to add the `--pkgname <package name>` option. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
+To build more packages, just add them to the `./sourcecode` subdirectory as we did with appfwk. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
 ```
+cd sourcecode
 git clone https://github.com/DUNE-DAQ/listrev.git
-./build_daq_software.sh --install --pkgname listrev
+cd ..
+./build_daq_software.sh --install
 ```
 ...where here it's assumed you've already built and locally installed appfwk since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
-./build_daq_software.sh --verbose --pkgname <package whose build you're troubleshooting>
+./build_daq_software.sh --verbose 
 ```
 
 To check for deviations from the coding rules described in the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md), run with the `--lint` option:
