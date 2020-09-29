@@ -65,7 +65,7 @@ Note that if you add a new repo to your development area, after building your ne
 Once the runtime environment is set, just run the application you need.  
 For example, from MyTopDir, you can run 
 ```bash
-daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json
+daq_application -c QueryResponseCommandFacility -j build/appfwk/test/producer_consumer_dynamic_test.json
 ```
 
 This example accepts commands _configure_, _start_, _stop_, _unconfigure_, _quit_.
