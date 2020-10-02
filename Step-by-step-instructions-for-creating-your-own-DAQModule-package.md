@@ -1,3 +1,6 @@
+
+_JCF, Oct-2-2020: this page is currently no longer being kept up to date. As of this writing, the instructions on the C++ coding aspect of constructing a DAQModule are likely correct (the "How to Write a DAQ Module" section). However, the build system has evolved since this page was written. For info on the build system, see [[Compiling and running |Compiling-and-running]] and [[Creating a new package|Instructions-for-creating-a-new-package]]._
+
 # Introduction
 
 This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within the DUNE DAQ software application framework (*appfwk*). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. If you are impatient to get started, you can jump to the [[Step-by-step Instructions|Step-by-step-instructions-for-creating-your-own-DAQModule-package#step-by-step Installation instructions]] now.  
