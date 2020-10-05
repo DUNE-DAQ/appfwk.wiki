@@ -6,23 +6,25 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 Links below which contain "under vX.Y.Z" deal strictly with packages as they were versioned "vX.Y.Z", X, Y and Z all integers. Without an "under vX.Y.Z", it should be assumed that the instructions cover the behavior of the latest commits to software packages in question. 
 
+**Developers are encouraged to follow the instructions for the most recent frozen releases (v1.1.0 as of Oct-5-2020)** 
+
 ## User Documentation
 
-* [[Compiling and running|Compiling-and-running]] -- includes `quick-start.sh` instructions as well as using docker;
-* [[Compiling and running under v1.1.0|Compiling-and-running-under-v1.1.0]]
+* [[Compiling and running under v1.1.0|Compiling-and-running-under-v1.1.0]] -- includes `quick-start.sh` instructions as well as using docker;
 * [[Compiling and running under v1.0.0|Compiling-and-running-under-v1.0.0]] 
+* [[Compiling and running|Compiling-and-running]]
 
 ***
 
-* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1.1.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]
+* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
 
 ## Development Documentation
 
-* [[Creating a new package|Instructions-for-creating-a-new-package ]]
 * [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
 * [[Creating a new package under v1.0.0|Creating-a-new-package]]
+* [[Creating a new package|Instructions-for-creating-a-new-package ]]
 
 ***
 
