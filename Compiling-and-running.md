@@ -7,9 +7,19 @@ curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/qu
 chmod +x quick-start.sh
 ./quick-start.sh
 ```
-which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
+which will set up an area to place the repos you wish to build, `./sourcecode`, provide you with a file you can source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`.
+
+If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-buildtools`. You'll want to locally install this before you build any of your own packages. This installation only needs to be done once ever for a given development area. All you need to do is the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh --install
+```
+...and this will install daq-buildtools as a package in a local `./install` subdirectory. If you wish to use a different directory for installation, then after source-ing `./setup_build_environment` but before calling `./build_daq_software.sh --install`, you'll want to run the following command:
+```
+export DUNE_INSTALL_DIR=/desired/installation/directory  # Replace the value with your actual directory
+```
+For the purposes of instruction - as well as the fact that it's very likely that your package depends on it - we'll now download and install the appfwk package. Assuming you're in the same shell, do the following:
+```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/appfwk.git
 cd ..
