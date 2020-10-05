@@ -1,4 +1,6 @@
 
+_If you're not actively developing the build system itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions for the most recent frozen release._
+
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
