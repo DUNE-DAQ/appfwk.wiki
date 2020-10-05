@@ -1,3 +1,4 @@
+_If you're not actively developing the build system itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions for the most recent frozen release._
 
 _JCF, Oct-2-2020: this page is currently no longer being kept up to date. As of this writing, the instructions on the C++ coding aspect of constructing a DAQModule are likely correct (the "How to Write a DAQ Module" section). However, the build system has evolved since this page was written. For info on the build system, see [[Compiling and running |Compiling-and-running]] and [[Creating a new package|Instructions-for-creating-a-new-package]]._
 
