@@ -9,22 +9,21 @@ chmod +x quick-start.sh
 ```
 which will set up an area to place the repos you wish to build, `./sourcecode`, provide you with a file you can source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`.
 
-If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-buildtools`. You'll want to locally install this before you build any of your own packages. This installation only needs to be done once ever for a given development area. All you need to do is the following:
-```
-. ./setup_build_environment  # Only needs to be done once in a given shell
-./build_daq_software.sh --install
-```
-...and this will install daq-buildtools as a package in a local `./install` subdirectory. If you wish to use a different directory for installation, then after source-ing `./setup_build_environment` but before calling `./build_daq_software.sh --install`, you'll want to run the following command:
-```
-export DUNE_INSTALL_DIR=/desired/installation/directory  # Replace the value with your actual directory
-```
-For the purposes of instruction - as well as the fact that it's very likely that your package depends on it - we'll now download and install the appfwk package. Assuming you're in the same shell, do the following:
+If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-buildtools`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk repo is simple:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/appfwk.git
 cd ..
+```
+We're about to build and install daq-buildtools and the appfwk package which depends on it. By default, the scripts will create a subdirectory of MyTopDir called ./install and install the packages there. If you wish to install them in another location, you'll want to set the environment variable DBT_INSTALL_DIR to the desired installation path before taking any further action.
+
+Now, do the following:
+```
+. ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
 ```
+...and this will build daq-buildtools and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed DBT_INSTALL_DIR to. 
+
 `build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ either the `CMakeCache.txt` file isn't found in `./build` or you've just added a new repo to `./sourcecode`. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
 ./build_daq_software.sh --clean --install
@@ -35,25 +34,25 @@ And if, after the build, you want to run the unit tests, just add the `--unittes
 ```
 ..where in the above case, you blow away the contents of ./build,  run config+generate+build, install the result in `./install` and then run the unit tests.
 
-To build more packages, add them to the `./sourcecode` subdirectory as we did with appfwk. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
+To check for deviations from the coding rules described in the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md), run with the `--lint` option:
+```
+./build_daq_software.sh --lint
+```
+...though be aware that some guideline violations (e.g., having a function which tries to do unrelated things) can't be picked up by the automated linter. 
+
+To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/listrev.git
 cd ..
 ./build_daq_software.sh --install
 ```
-...where here it's assumed you've already cloned the appfwk repo since it's a dependency of listrev. 
+...where here it's assumed you've already cloned and built the appfwk repo since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
 ./build_daq_software.sh --verbose 
 ```
-
-To check for deviations from the coding rules described in the [DUNE C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md), run with the `--lint` option:
-```
-./build_daq_software.sh --lint
-```
-...though be aware that some guideline violations (e.g., having a function which tries to do unrelated things) can't be picked up by the automated linter. 
 
 You can see all the options listed if you run the script with the `--help` command, i.e.
 ```
@@ -64,8 +63,7 @@ Finally, note that both the output of your builds and your unit tests are logged
 </details>
 
 ## Running
-In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
-In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
+In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
 ```
 . ./setup_runtime_environment
 ```
