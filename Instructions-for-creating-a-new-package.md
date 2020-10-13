@@ -8,16 +8,16 @@ By the time you've set up the development environment as described in the linked
 
 ## A package's subdirectory structure
 
-To learn a bit more about how to structure your package so that it can be incorporated into the DUNE DAQ software suite, we'll play with a contrived package called "toylibrary". It's actually contained within a subdirectory of the daq-buildtools repo; however, in order to be able to build toylibrary we'll want to copy it into the base directory of the development area. Assuming you're already in the base directory, just do 
+To learn a bit more about how to structure your package so that it can be incorporated into the DUNE DAQ software suite, we'll play with a contrived package called "toylibrary". It's actually contained within a subdirectory of the daq-buildtools repo; however, in order to be able to build toylibrary we'll want to copy it into the `./sourcecode` directory so the build syste, can work with it. Assuming you're already in the base directory, just do 
 ```
-cp -rp daq-buildtools/toylibrary sourcecode
+cp -rp sourcecode/daq-buildtools/toylibrary sourcecode
 ```
 You can now build it using the normal commands:
 ```
-. ./setup_build_environment
+. ./setup_build_environment 
 ./build_daq_software.sh --install --clean
 ```
-In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular DUNE DAQ packages which provide a libraries other developers want to link against. In fact, if you run `ls sourcecode/appfwk` and `ls sourcecode/toylibrary`, you'll notice many subdirectories in common. These include:
+In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular DUNE DAQ packages which provide a library other developers want to link against. In fact, if you run `ls sourcecode/appfwk` and `ls sourcecode/toylibrary`, you'll notice many subdirectories in common. These include:
 
 * *src*: contains the source files meant to be built into the package's shared object library/libraries
 * *include*: contains the headers users of your package should #include
@@ -37,14 +37,13 @@ Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the 
 Before doing anything else, we want to define the minimum version of CMake used (currently 3.12, which supports [modern CMake style](https://cliutils.gitlab.io/modern-cmake/)) as well as the name and version of the project. Concerning the version: it may not literally be the case that the code you're working with is exactly the same as the version-in-question's release code, because you may be on a feature branch, or there may have been commits to the develop branch since the last release. 
 ```
 cmake_minimum_required(VERSION 3.12)
-project(toylibrary VERSION 1.1.0)
+project(toylibrary VERSION 1.2.0)
 ```
 Next, we want to make CMake functions written specifically for DUNE DAQ development available. Near the top of the file, you'll see the following:
 ```
-set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../daq-buildtools/cmake ${CMAKE_MODULE_PATH})
-include(DAQ)
+find_package(daq-buildtools REQUIRED)
 ```
-This is currently (Sep-29-2020) how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions, though in the near future this will be accomplished by treating daq-buildtools as a package, `find_package(daq-buildtools)`.  It imports the `DAQ` CMake module which is located in the daq-buildtools repo that's downloaded when you ran quick-start.sh. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
+This is how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions; when `find_package` is called here it imports daq-buildtools' `DAQ` CMake module. Note that by convention all functions/macros within the module (`daq-buildtools/cmake/DAQ.cmake`) begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
 
 The next step is to call a macro from the `DAQ` module which sets up a standard DUNE CMake environment for your CMakeLists.txt file:
 ```
@@ -61,23 +60,27 @@ To get specific, daq_setup_environment() will do the following:
 
 Next you'll see calls to CMake's [find_package](https://cmake.org/cmake/help/v3.17/command/find_package.html) function, which makes toylibrary's dependencies available. Comments in the file explain why the dependencies are selected. 
 
-Then, you'll see a call to a function called `daq_point_build_to`. CMake commands which are specific to the code in a particular subdirectory tree of your project should be clustered in the same location of the the CMakeLists.txt file, and they should be prefaced with the name of the subdirectory wrapped in the `daq_point_build_to` CMake function. E.g., for the code in `./toylibrary/src` we have:
+Then, you'll see a call to a function called `daq_add_library`. 
 ```
-daq_point_build_to( src )
+daq_add_library(IntPrinter.cpp LINK_LIBRARIES ers::ers)
+```
+What `daq_add_library` does here is create the main project library. It looks in the project's `./src` subdirectory for a file called `IntPrinter.cpp`, which it then compiles and links against the ERS library. The result is output in the build area as a library named after the project itself, in a subdirectory of the same name as the source file it used - `build/toylibrary/src/libtoylibrary.so`. When `--install` is selected, as it was in the instructions above, this library in turn is installed in a subdirectory of the installation area called `toylibrary/lib64/libtoylibrary.so`. 
 
-add_library(               toylibrary       src/IntPrinter.cpp )
+The next function you see called in the CMakeLists.txt file is `daq_add_application`:
 ```
-Here, `daq_point_build_to(src)` will ensure that the ensuing target(s) -- here, the toylibrary shared object file -- will be placed in a subdirectory of `./build/toylibrary` directory (build directory) whose path mirrors the path of the source itself. To get concrete, this command means that after a successful build we'll have an executable, `./build/toylibrary/src/libtoylibrary.so`, where that path is given relative to the base of your entire development area. Without this function call it would end up as `./build/toylibrary/libtoylibrary.so`. With a small project such as toylibrary the benefit may not be obvious, but it becomes more so when many libraries, applications, unit tests, etc. are built within a project.  
+daq_add_application( toylibrary_test_program toylibrary_test_program.cxx TEST LINK_LIBRARIES ${Boost_PROGRAM_OPTIONS_LIBRARY} toylibrary )
+```
+which searches in the projects' `test/apps/` subdirectory for a file called `toylibrary_test_program.cxx`, builds it, and links against the project's main library which we created via the previous `daq_add_library` command as well as a Boost library used to parse program input. The output application is named after the first argument to the function, `toylibrary_test_program`; it can be found in `build/toylibrary/test/apps/toylibrary_test_program`. Since "TEST" was selected, the application won't be placed in the install area despite `--install` being used. Note that if the "TEST" argument hadn't been supplied, along with the installation occuring, the build system would have looked in a subdirectory of the project called `apps/` rather than `test/apps/` for the source file. In this sense, `toylibrary_test_program` is an example of an integration test program of interest to a project's developers but not its users. 
 
 Another function currently provided by the DAQ CMake module is `daq_add_unit_test`. Examples of this function's use can be found at the bottom of the `sourcecode/toylibrary/CMakeLists.txt` file, e.g.:
 ```
 daq_add_unit_test(ValueWrapper_test)
 ```
-If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `sourcecode/<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them as arguments; in the above example, this isn't needed because ValueWrapper is a template class which is instantiated within the unit test code itself. You can see this linking, however, in `sourcode/appfwk/CMakeLists.txt`.  
+If you pass this function a name, e.g., `MyComponent_test`, it will create a unit test executable off of a source file called `sourcecode/<your packagename>/unittest/MyComponent_test.cxx`, and handle linking in the Boost unit test dependencies. You can also optionally have it link in other libraries by providing them after the `LINK_LIBRARIES` argument as in other functions; in the above example, this isn't needed because ValueWrapper is a template class which is instantiated within the unit test code itself. You can see this linking, however, in `sourcode/appfwk/CMakeLists.txt`.  
 
 At the bottom of CMakeLists.txt, you'll see the following function:
 ```
-daq_install(TARGETS toylibrary)
+daq_install()
 ```
 The signature of this function is hopefully self-explanatory; basically when you call it it will install the targets (executables, shared object libraries) you wish to make available to others who want to use your package in a directory called `./install/<pkgname>` (here, of course, that would be `./install/toylibrary`). You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
 
