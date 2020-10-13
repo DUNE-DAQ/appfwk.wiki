@@ -1,4 +1,3 @@
-_If you're not actively developing the build system itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions for the most recent frozen release._
 
 ## Setting up a development area
 
