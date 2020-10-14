@@ -117,7 +117,6 @@ Docker image recommended to use is [dingpf/artdaq:latest](https://hub.docker.com
 
 Use `docker run --rm -it -v /cvmfs:/cvmfs -v $PWD:/scratch dingpf/artdaq` to start the container, where it mounts your local working directory as `/scratch` inside the container. You can then treat `/scratch` as the empty MyTopDir directory referred to in the instructions at the top of this page. 
 
-## Next Steps
+## Next Step
 
-* [[Creating a new package|Instructions-for-creating-a-new-package ]]
-* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
+[[Creating a new package under v1.2.0|Creating-a-new-package-under-v1.2.0]]
