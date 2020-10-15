@@ -7,20 +7,23 @@ chmod +x quick-start.sh
 ```
 which will set up an area to place the repos you wish to build, `./sourcecode`, provide you with a file you can source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`.
 
-If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-buildtools`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk repo is simple:
+If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-buildtools`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk is simple:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/appfwk.git
+git clone https://github.com/DUNE-DAQ/cmdlib.git
 cd ..
 ```
-We're about to build and install daq-buildtools and the appfwk package which depends on it. By default, the scripts will create a subdirectory of MyTopDir called ./install and install the packages there. If you wish to install them in another location, you'll want to set the environment variable DBT_INSTALL_DIR to the desired installation path before taking any further action.
+Note that in those commands we not only downloaded the appfwk repo but also the cmdlib repo; this is because appfwk depends on cmdlib, and this package isn't (yet, Oct-15-2020) available via ups. 
+
+We're about to build and install daq-buildtools, the cmdlib package which depends on it, and the appfwk package which in turn depends on cmdlib. By default, the scripts will create a subdirectory of MyTopDir called ./install and install the packages there. If you wish to install them in another location, you'll want to set the environment variable DBT_INSTALL_DIR to the desired installation path before taking any further action.
 
 Now, do the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
 ```
-...and this will build daq-buildtools and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed DBT_INSTALL_DIR to. 
+...and this will build daq-buildtools, cmdlib and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed DBT_INSTALL_DIR to. 
 
 `build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ either the `CMakeCache.txt` file isn't found in `./build` or you've just added a new repo to `./sourcecode`. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
@@ -38,14 +41,14 @@ To check for deviations from the coding rules described in the [DUNE C++ Style G
 ```
 ...though be aware that some guideline violations (e.g., having a function which tries to do unrelated things) can't be picked up by the automated linter. 
 
-To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. E.g., if we want to build listrev (a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki), from MyTopDir we can do the following:
+To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. Be aware, though: if you're developing a new repo which itself depends on another new repo, daq-buildtools may not already know about this dependency; in this case, you'll want to first build and install the second repo, and THEN build and install the first repo. "New" in this context means "not found on https://github.com/DUNE-DAQ as of Oct-15-2020". Fortunately, this doesn't apply to our example here, listrev, a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki. From MyTopDir we can do the following:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/listrev.git
 cd ..
 ./build_daq_software.sh --install
 ```
-...where here it's assumed you've already cloned and built the appfwk repo since it's a dependency of listrev. 
+...where here it's assumed you've already cloned appfwk since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
