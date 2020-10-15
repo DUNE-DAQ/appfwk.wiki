@@ -25,6 +25,8 @@ Now, do the following:
 ```
 ...and this will build daq-buildtools, cmdlib and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed DBT_INSTALL_DIR to. 
 
+To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. Be aware, though: if you're developing a new repo which itself depends on another new repo, daq-buildtools may not already know about this dependency; in this case, you'll want to first build and install the second repo, and THEN build and install the first repo. "New" in this context means "not found on https://github.com/DUNE-DAQ as of Oct-15-2020". 
+
 `build_daq_software.sh` will by default skip CMake's config+generate stages and go straight to the build stage _unless_ either the `CMakeCache.txt` file isn't found in `./build` or you've just added a new repo to `./sourcecode`. If you want to remove all the contents of `./build` and run config+generate+build, all you need to do is add the `--clean` option, i.e.
 ```
 ./build_daq_software.sh --clean --install
@@ -40,15 +42,6 @@ To check for deviations from the coding rules described in the [DUNE C++ Style G
 ./build_daq_software.sh --lint
 ```
 ...though be aware that some guideline violations (e.g., having a function which tries to do unrelated things) can't be picked up by the automated linter. 
-
-To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. Be aware, though: if you're developing a new repo which itself depends on another new repo, daq-buildtools may not already know about this dependency; in this case, you'll want to first build and install the second repo, and THEN build and install the first repo. "New" in this context means "not found on https://github.com/DUNE-DAQ as of Oct-15-2020". Fortunately, this doesn't apply to our example here, listrev, a simple DAQModule package written by Kurt Biery and documented elsewhere on this wiki. From MyTopDir we can do the following:
-```
-cd sourcecode
-git clone https://github.com/DUNE-DAQ/listrev.git
-cd ..
-./build_daq_software.sh --install
-```
-...where here it's assumed you've already cloned appfwk since it's a dependency of listrev. 
 
 If you want to see verbose output from the compiler, all you need to do is add the `--verbose` option:
 ```
