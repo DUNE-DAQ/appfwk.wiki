@@ -47,8 +47,9 @@ Finally, note that both the output of your builds and your unit tests are logged
 
 ## Running
 In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. 
-In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
+In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain the path to your compiled `src` and `test` sub-directories. This is handled by the `./setup_runtime_environment` script, which can be found in the daq-buildtools repo which was downloaded: 
 ```
+cp daq-buildtools/scripts/setup_runtime_environment . 
 . ./setup_runtime_environment
 ```
 
