@@ -1,5 +1,5 @@
 
-_If you're not actively developing the build system itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions for the most recent frozen release._
+_**If you're not actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions for building with the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v1.2.0 . If your CMakeLists.txt file was developed using an earlier version of daq-builtools, see https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.0 to stay up-to-date**_
 
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
 ```
