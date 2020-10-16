@@ -1,4 +1,4 @@
-**_If you're not actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions which assume the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.0_**
+**_JCF, Oct-16-2020: If you're not actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system - you don't want to be here. Instead, you want to follow the instructions which assume the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.0_**
 
 ## Setting up a development area
 
