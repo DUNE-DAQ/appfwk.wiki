@@ -7,7 +7,7 @@ chmod +x quick-start.sh
 ```
 which will install the needed repos and provide you with a file you can then source to set up the build environment, `setup_build_environment`, and an executable script you can run for builds, `build_daq_software.sh`. Disregard the warning concerning the script's self-check being turned off; the default behavior we've switched off is that quick-start.sh attempts to ensure that it's same as the quick-start.sh at the head of develop in the central repo. 
 
-If, after running `quick-start.sh`, you want to build the appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
+If, after running `quick-start.sh`, you want to build the v1.1.0 appfwk package and install it in a local subdirectory called `./install` right away, all you need to do is the following:
 ```
 . ./setup_build_environment  # Only needs to be done once in a given shell
 ./build_daq_software.sh --install
@@ -52,6 +52,7 @@ In order to do that, the environmental variable `CET_PLUGIN_PATH` has to contain
 cp daq-buildtools/scripts/setup_runtime_environment . 
 . ./setup_runtime_environment
 ```
+(answer "y" to the `cp: overwrite ‘./setup_runtime_environment’?` prompt)
 
 Note that if you add a new repo to your development area, after building your new code you'll need to source the script again. 
 
