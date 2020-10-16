@@ -65,6 +65,7 @@ In order to run the applications built during the above procedure, the system ne
 Note that if you add a new repo to your development area, after building your new code you'll need to source the script again. 
 
 Once the runtime environment is set, just run the application you need.  
+_JCF, Oct-16-2020: the set of arguments below no longer works; QueryResponseCommandFacility doesn't exist anymore_
 For example, from MyTopDir, you can run 
 ```bash
 daq_application -c QueryResponseCommandFacility -j build/appfwk/test/producer_consumer_dynamic_test.json
