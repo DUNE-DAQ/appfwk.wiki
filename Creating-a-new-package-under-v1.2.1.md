@@ -11,7 +11,9 @@ To learn a bit more about how to structure your package so that it can be incorp
 ```
 cp -rp sourcecode/daq-buildtools/toylibrary sourcecode
 ```
-You can now build it using the normal commands:
+Since toylibrary doesn't depend on any other repos, and no repos depend on toylibrary, we won't need to add its name to the `build_order` list in `sourcecode/CMakeLists.txt` to tell daq-buildtools what packages to build before toylibrary, and what packages to build after. However, adding it will get rid of a warning message which would otherwise appear. 
+
+You can now build toylibrary using the normal commands:
 ```
 . ./setup_build_environment 
 ./build_daq_software.sh --install --clean
