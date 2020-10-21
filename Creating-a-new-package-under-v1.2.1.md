@@ -139,7 +139,7 @@ As you've seen, there are a number of differences between how you'd build a pack
 
 * These functions make assumptions about paths and filenames of your source and header files which standard CMake functions (`add_library`, etc.) don't. E.g., `daq_add_library` wants source files' names given relative to your project's `./src` subdirectory; if you pass it `src/MyLib.cpp` as a source file it'll look for `src/src/MyLib.cpp`. 
 
-* They also take it upon themselves to perform the role of v1.1.0's now-removed `daq_point_build_to` function. E.g., `daq_add_library` will stick your library in `<your dev area>/build/<packagename>/src` without you needing to take any action.
+* They also take it upon themselves to perform the role of v1.1.0's now-removed `daq_point_build_to` function. E.g., `daq_add_library` will stick your library in `<your dev area>/build/<packagename>/src` without you needing to take any action. Note that some functions will look for your file in a different location depending on the arguments you provide; e.g. `daq_add_application` will look for source files in `test/apps/` if you provide it the `TEST` argument, and in `apps/` if you don't. 
 
 * Similarly, the convenience functions will implicitly add their target to the list of things to install from your package. So, e.g., if you call `daq_add_library` in your CMakeLists.txt, you don't need to explicitly tell `daq_install()` to install it. 
 
@@ -149,4 +149,7 @@ _daq_define_exportname()
 install(TARGETS logging EXPORT ${DAQ_PROJECT_EXPORTNAME} )
 ```
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For future daq-buildtools versions we'll look into simplifying this, since the point of the DUNE DAQ functions is to reduce boilerplate, not add it. 
+
+* The `<packagename>Config.cmake.in` file described earlier in this wiki has changed location, as you may have noticed: from the base of your repo to its `./cmake` subdirectory. Additionally, improvements have been made to the "template" `./sourcecode/daq-buildtools/configs/Config.cmake.in` to account for the fact that daq-buildtools v1.2.1 can support builds of multiple repositories at once, so you'll want to discard your existing `<packagename>Config.cmake.in` and step through the instructions in the "Installing your project as a local package" section of this wiki to recreate it. 
+
 
