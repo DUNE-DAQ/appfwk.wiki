@@ -132,3 +132,21 @@ Once you've edited this file as described, from the base of your development are
 ./build_daq_software.sh --install 
 ```
 without receiving an error message informing you that installation isn't an option. 
+
+## Switching from daq-buildtools v1.1.0 to v1.2.1
+
+As you've seen, there are a number of differences between how you'd build a package against daq-buildtools v1.1.0 vs. v1.2.1. The primary difference from the perspective of your project's CMakeLists.txt file is that it can now use a set of convenience functions to build its primary shared object library, its applications, etc. These functions are `daq_add_library`, `daq_add_plugin`, `daq_add_application`, and `daq_add_unit_test`. You'll need to read the in-file documentation of the convenience functions in `./sourcecode/daq-buildtools/cmake/DAQ.cmake` to fully understand what they offer, but a few things should be pointed out here:
+
+* These functions make assumptions about paths and filenames of your source and header files which standard CMake functions (`add_library`, etc.) don't. E.g., `daq_add_library` wants source files' names given relative to your project's `./src` subdirectory; if you pass it `src/MyLib.cpp` as a source file it'll look for `src/src/MyLib.cpp`. 
+
+* They also take it upon themselves to perform the role of v1.1.0's now-removed `daq_point_build_to` function. E.g., `daq_add_library` will stick your library in `<your dev area>/build/<packagename>/src` without you needing to take any action.
+
+* Similarly, the convenience functions will implicitly add their target to the list of things to install from your package. So, e.g., if you call `daq_add_library` in your CMakeLists.txt, you don't need to explicitly tell `daq_install()` to install it. 
+
+* Not all use cases for desired targets are covered by the convenience functions. As new ones come up with relative frequency, new convenience functions can be added, but for the time being there are situations where you'll need to use standard CMake functions- e.g., if you want to export only headers in target form via an INTERFACE library. A downside of not using a convenience function is that you'll need to add these two lines to get your nonstandard target installed:
+```
+_daq_define_exportname()
+install(TARGETS logging EXPORT ${DAQ_PROJECT_EXPORTNAME} )
+```
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For future daq-buildtools versions we'll look into simplifying this, since the point of the DUNE DAQ functions is to reduce boilerplate, not add it. 
+
