@@ -146,7 +146,7 @@ As you've seen, there are a number of differences between how you'd build a pack
 * Not all use cases for desired targets are covered by the convenience functions. As new ones come up with relative frequency, new convenience functions can be added, but for the time being there are situations where you'll need to use standard CMake functions- e.g., if you want to export only headers in target form via an INTERFACE library. A downside of not using a convenience function is that you'll need to add these two lines to get your nonstandard target installed:
 ```
 _daq_define_exportname()
-install(TARGETS logging EXPORT ${DAQ_PROJECT_EXPORTNAME} )
+install(TARGETS <your target's name> EXPORT ${DAQ_PROJECT_EXPORTNAME} )
 ```
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For future daq-buildtools versions we'll look into simplifying this, since the point of the DUNE DAQ functions is to reduce boilerplate, not add it. 
 
