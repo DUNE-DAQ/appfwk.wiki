@@ -125,7 +125,7 @@ include(CMakeFindDependencyMacro)
 ```
 The only part of this file you need to worry about is the "Insert find_dependency()..." comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
 
-You can see a simple example of this kind of file with `./sourcecode/toylibrary/cmake/toylibraryConfig.cmake.in`, and a slightly less simple example with `./sourcecode/appfwk/cmake/appfwkConfig.cmake.in`.
+You can see an example of this kind of file with `./sourcecode/appfwk/cmake/appfwkConfig.cmake.in`.
 
 Once you've edited this file as described, from the base of your development area you can then run 
 ```
