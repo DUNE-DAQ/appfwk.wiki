@@ -139,6 +139,8 @@ As you've seen, there are a number of differences between how you'd build a pack
 
 * These functions make assumptions about paths and filenames of your source and header files which standard CMake functions (`add_library`, etc.) don't. E.g., `daq_add_library` wants source files' names given relative to your project's `./src` subdirectory; if you pass it `src/MyLib.cpp` as a source file it'll look for `src/src/MyLib.cpp`. 
 
+* All these functions have a LINK_LIBRARIES argument which lets you link libraries without needing to separately call CMake's `target_link_libraries`. This includes `daq_add_unit_test`, which existed in v1.1.0 but didn't use this argument in v1.1.0. 
+
 * They also take it upon themselves to perform the role of v1.1.0's now-removed `daq_point_build_to` function. E.g., `daq_add_library` will stick your library in `<your dev area>/build/<packagename>/src` without you needing to take any action. Note that some functions will look for your file in a different location depending on the arguments you provide; e.g. `daq_add_application` will look for source files in `test/apps/` if you provide it the `TEST` argument, and in `apps/` if you don't. 
 
 * Similarly, the convenience functions will implicitly add their target to the list of things to install from your package. So, e.g., if you call `daq_add_library` in your CMakeLists.txt, you don't need to explicitly tell `daq_install()` to install it. 
