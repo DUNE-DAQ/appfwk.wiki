@@ -60,6 +60,9 @@ Finally, note that both the output of your builds and your unit tests are logged
 </details>
 
 ## Running
+
+_JCF, Nov-6-2020: This section is under modification_
+
 In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
 ```
 . ./setup_runtime_environment
@@ -68,14 +71,29 @@ In order to run the applications built during the above procedure, the system ne
 Note that if you add a new repo to your development area, after building your new code you'll need to source the script again. 
 
 Once the runtime environment is set, just run the application you need.  
-_JCF, Oct-16-2020: the set of arguments below no longer works; QueryResponseCommandFacility doesn't exist anymore_
-For example, from MyTopDir, you can run 
-```bash
-daq_application -c QueryResponseCommandFacility -j build/appfwk/test/producer_consumer_dynamic_test.json
+
+We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. For the purposes of the demo we'll use the [restcmd](https://github.com/DUNE-DAQ/restcmd) library, so we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
 ```
-
-This example accepts commands _configure_, _start_, _stop_, _unconfigure_, _quit_.
-
+. /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+bash$ setup pistache v2020_10_07 -q e19:prof
+```
+You may want to add these two commands to your copy of `setup_build_environment` so you don't need to worry about them in the future. Now let's clone and build restcmd the way we would any other package. Assuming we're in the base of the development area:
+```
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/restcmd.git
+cd ..
+./build_daq_software.sh --install
+```
+And now let's start up daq_application:
+```
+daq_application --commandFacility rest://localhost:12345
+```
+To control it, let's open up a second terminal, set up the environment, and start sending it commands:
+```
+cd MyTopDir
+. setup_runtime_environment
+python ./sourcecode/restcmd/scripts/send-cmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
+```
 <details><summary>daq_application Command Line Arguments</summary>
 
 Use `daq_application --help` to see all of the possible options:
