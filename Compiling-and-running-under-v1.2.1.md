@@ -75,7 +75,7 @@ Once the runtime environment is set, just run the application you need.
 We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. For the purposes of the demo we'll use the [restcmd](https://github.com/DUNE-DAQ/restcmd) library, so we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
 ```
 . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
-bash$ setup pistache v2020_10_07 -q e19:prof
+setup pistache v2020_10_07 -q e19:prof
 ```
 You may want to add these two commands to your copy of `setup_build_environment` so you don't need to worry about them in the future. Now let's clone and build restcmd the way we would any other package. Assuming we're in the base of the development area:
 ```
@@ -86,14 +86,31 @@ cd ..
 ```
 And now let's start up daq_application:
 ```
+. ./setup_runtime_environment   # Needed to pick up restcmd libraries and applications
 daq_application --commandFacility rest://localhost:12345
 ```
 To control it, let's open up a second terminal, set up the environment, and start sending it commands:
 ```
 cd MyTopDir
-. setup_runtime_environment
+. ./setup_runtime_environment
 python ./sourcecode/restcmd/scripts/send-cmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
 ```
+You'll now see
+```
+Target url: http://localhost:12345/command
+This is a list of commands.
+Interactive mode. Type the ID of the next command to send, or type 'end' to finish.
+
+Available commands: [u'init', u'conf', u'start', u'stop']
+Press enter a command to send next: 
+```
+And what you want to first is type `"init"`. The surrounding quotes are needed, otherwise you're exited out. You can look in the other terminal running daq_application to see it responding to the commands. Next, type `"conf"` to execute the configuration, and then `"start"` to begin the actual process of moving vectors between the two modules. You should see output like the following:
+```
+2020-Nov-06 13:22:51,876 DEBUG_0 [dunedaq::appfwk::FakeDataProducerDAQModule::do_work(...) at /home/jcfree/daqbuild_xcheck_instructions/sourcecode/appfwk/test/plugins/FakeDataProducerDAQModule.cpp:118] Produced vector 272 with contents {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8} and size 10 DAQModule: fdp
+2020-Nov-06 13:22:52,860 DEBUG_0 [dunedaq::appfwk::FakeDataConsumerDAQModule::do_work(...) at /home/jcfree/daqbuild_xcheck_instructions/sourcecode/appfwk/test/plugins/FakeDataConsumerDAQModule.cpp:122] Received vector 272: {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8} DAQModule: fdc
+```
+To stop this, send the "stop" command. Ctrl-c will exit you out of these applications. 
+
 <details><summary>daq_application Command Line Arguments</summary>
 
 Use `daq_application --help` to see all of the possible options:
