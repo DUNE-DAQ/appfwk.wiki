@@ -62,8 +62,6 @@ Finally, note that both the output of your builds and your unit tests are logged
 
 ## Running
 
-_JCF, Nov-6-2020: This section is under modification_
-
 In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `./setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is source it:
 ```
 . ./setup_runtime_environment
