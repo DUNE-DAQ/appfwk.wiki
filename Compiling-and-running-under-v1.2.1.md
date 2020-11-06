@@ -71,7 +71,12 @@ Note that if you add a new repo to your development area, after building your ne
 
 Once the runtime environment is set, just run the application you need.  
 
-We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. For the purposes of the demo we'll use the [restcmd](https://github.com/DUNE-DAQ/restcmd) library, so we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
+We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. The package that interface (cmdlib) the modules with the command sending functionality, is already cloned. It comes with a basic implementation that is capable of sending available command objects from a pre-loaded file, by typing their command IDs to standard input. This command facility is useful for local, test oriented use-cases. In the same runtime area, launch the application like this:
+```
+daq_application -c stdin://sourcecode/appfwk/schema/fdpc-job.json
+```
+
+For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
 ```
 . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
 setup pistache v2020_10_07 -q e19:prof
