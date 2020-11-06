@@ -1,7 +1,7 @@
+_JCF, Nov-6-2020: for v1.2.1, it was discovered in the last day or two that you need your current directory in your PATH variable. When logging in to a shell, please execute "export PATH=.:${PATH}". This will not be necessary in later daq-buildtools versions._
 
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
-```
-export PATH=.:${PATH}    
+``` 
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.2.1/bin/quick-start.sh
 chmod +x quick-start.sh
 ./quick-start.sh
@@ -116,12 +116,9 @@ To stop this, send the "stop" command. Ctrl-c will exit you out of these applica
 
 Use `daq_application --help` to see all of the possible options:
 ```
-$ ./build/appfwk/apps/daq_application --help
-./build/appfwk/apps/daq_application known arguments (additional arguments will be stored and passed on):
-  -c [ --commandFacility ] arg CommandFacility plugin name
-  -m [ --configManager ] arg   ConfigurationManager plugin name
-  -s [ --service ] arg         Service plugin(s) to load
-  -j [ --configJson ] arg      JSON Application configuration file name
+bash$ daq_application --help
+daq_application known arguments (additional arguments will be stored and passed on):
+  -c [ --commandFacility ] arg CommandFacility URI
   -h [ --help ]                produce help message
 ```
 
