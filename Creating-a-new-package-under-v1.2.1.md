@@ -83,6 +83,10 @@ daq_install()
 ```
 When you call it it will install the targets (executables, shared object libraries) you wish to make available to others who want to use your package in a directory called `<your installation directory>/<pkgname>` (by default that would be `./install/toylibrary`). You'll also need to add a special file to your project for this function to work; this is discussed more fully in the "Installing your project as a local package" section later in this document. 
 
+## In-depth documentation of the DUNE DAQ CMake functions
+
+...can be found in the DAQ module file itself, in the comments above each function: https://github.com/DUNE-DAQ/daq-buildtools/blob/v1.2.1/cmake/DAQ.cmake
+
 ## If your package relies on nonstandard dependencies
 
 As you've discovered from the Compiling-and-Running section you were pointed to at the start of this Wiki, `quick-start.sh` constructs a file called `setup_build_environment` which does what it says it's going to do. It performs ups setups of dependencies (Boost, etc.) which `appfwk` specifically, and in general most likely any package you'll write, rely on. If you have any new dependencies which are stored as ups products in the /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products/ ups products area, you'll want to add them by looking for the `setup_returns` variable in `setup_build_environment`. You'll see there are several packages where for each package, there's a ups setup followed by an appending of the return value of the setup to `setup_returns`. You should do the same for each dependency you want to add, e.g.
@@ -153,5 +157,4 @@ install(TARGETS <your target's name> EXPORT ${DAQ_PROJECT_EXPORTNAME} )
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For future daq-buildtools versions we'll look into simplifying this, since the point of the DUNE DAQ functions is to reduce boilerplate, not add it. 
 
 * The `<packagename>Config.cmake.in` file described earlier in this wiki has changed location, as you may have noticed: from the base of your repo to its `./cmake` subdirectory. Additionally, improvements have been made to the "template" `./sourcecode/daq-buildtools/configs/Config.cmake.in` to account for the fact that daq-buildtools v1.2.1 can support builds of multiple repositories at once, so you'll want to discard your existing `<packagename>Config.cmake.in` and step through the instructions in the "Installing your project as a local package" section of this wiki to recreate it. 
-
 
