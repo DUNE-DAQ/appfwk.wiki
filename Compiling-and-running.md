@@ -3,18 +3,21 @@
 
 # Getting started
 
-## Clone `daq-buildtools`
+## System requirements
 
-This step doesn't have to be run more than once per daq-buildtools version. Each cloned daq-buildtools can serve as many work areas as the developer wishes.
+To get set up, you'll need access to the ups product area /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products, as is the case, e.g., on the lxplus machines at CERN. 
 
+## Setup `daq-buildtools`
+`daq-buildtools` is a simple package that provides environment and building utilities for the DAQ Suite. 
+Each cloned daq-buildtools can serve as many work areas as the developer wishes. 
+
+The repository can simply be cloned via
 ```bash
 git clone https://github.com/DUNE-DAQ/daq-buildtools.git
 ```
+This step doesn't have to be run more than once per daq-buildtools version. 
 
-## Load the dbt (daq-buildtools) environment
-
-The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
-
+When using The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
 ```bash
 source daq-buildtools/setup_dbt.sh
 ```
@@ -24,8 +27,8 @@ Added /your/path/to/daq-buildtools/bin to PATH
 Added /your/path/to/daq-buildtools/scripts to PATH
 DBT setuptools loaded
 ```
-
 After this step `daq-buildtools` scripts and aliases will be accessible from your commandline regardless of the current working directory. They include `quick-start.sh`, `build_daq_software.sh` and the aliases `setup_build_environment` and `setup_runtime_environment` which are used in the following sections.
+
 ## Creating a development area (AKA work area)
 
 To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
