@@ -13,7 +13,7 @@ Each cloned daq-buildtools can serve as many work areas as the developer wishes.
 
 The repository can simply be cloned via
 ```bash
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v1.3.0
 ```
 This step doesn't have to be run more than once per daq-buildtools version. 
 
@@ -50,17 +50,11 @@ MyTopDir/
 If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-cmake`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk is simple:
 ```
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/cmdlib.git
-git clone https://github.com/DUNE-DAQ/appfwk.git
+git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop
+git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
 cd ..
 ```
 Note that in those commands we not only downloaded the `appfwk` repo but also the `cmdlib` repo; this is because `appfwk` depends on `cmdlib`, and this package isn't (yet, Oct-15-2020) available via ups. 
-
-**Warning**: For these packages to build correctly,  `find_package(daq-buildtools)` must be replaced by `find_package(daq-cmake)`, for instance using `find` and `sed`:
-
-```
-find -mindepth 2 -name CMakeLists.txt -exec sed -i 's/\(find_package(\s*\)daq-buildtools/\1daq-cmake/' \{\} \;
-```
 
 ## Adding extra UPS products and product pools
 
@@ -155,9 +149,8 @@ daq_application -c stdin://sourcecode/appfwk/schema/fdpc-job.json
 For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
 ```sh
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/restcmd.git
+git clone https://github.com/DUNE-DAQ/restcmd.git -b develop
 cd ..
-find -mindepth 2 -name CMakeLists.txt -exec sed -i 's/\(find_package(\s*\)daq-buildtools/\1daq-cmake/' \{\} \;
 build_daq_software.sh --install
 ```
 And now let's start up daq_application:
