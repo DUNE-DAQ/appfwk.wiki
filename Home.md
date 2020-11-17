@@ -17,7 +17,7 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Compiling and running|Compiling-and-running]]
 
 ***
-* [[Step-by-step instructions for creating your own DAQModule package under v1.2.1|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.2.1]]
+* [[Step-by-step instructions for creating your own DAQModule package under v2.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v2.0.0]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1.1.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0]]
 * [[Step-by-step instructions for creating your own DAQModule package under v1.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]
 * [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
