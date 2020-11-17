@@ -25,6 +25,12 @@ As a refresher:
 
 </details>
 
+Within the DAQ Suite v2, the system has been enriched by automated generated code tools. References to this can be found at these links
+* Presentations by Brett from previous meeting
+* [Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html)
+* [Moo](https://brettviren.github.io/moo/buildsys.html#intro)
+
+
 # Step-by-step Installation instructions
 
 Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running-under-v1.1.0]]. After you've gone through those instructions, for our purposes the first build command we'll want to run will one which installs appfwk in a local `./install` subdirectory. 
