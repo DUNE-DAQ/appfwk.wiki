@@ -1,3 +1,5 @@
+**_JCF, Nov-17-2020: My message below from two weeks ago doesn't apply if you're working toward getting your package to build against daq-builtools' head of develop since we're going to have a new frozen release in a couple of days_**
+
 **_JCF, Nov-3-2020: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions which assume the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.1_**
 
 ## Setting up a development area
@@ -41,7 +43,7 @@ project(toylibrary VERSION 1.2.0)
 ```
 Next, we want to make CMake functions written specifically for DUNE DAQ development available. Near the top of the file, you'll see the following:
 ```
-find_package(daq-buildtools REQUIRED)
+find_package(daq-cmake REQUIRED)
 ```
 This is how we ensure that the CMakeLists.txt file has access to the standard DUNE DAQ CMake functions previously mentioned. When `find_package` is called here it imports daq-buildtools' `DAQ` CMake module. Note that by convention all functions/macros within the module begin with `daq_`, so as to distinguish them from functions/macros from CMake modules written outside of DUNE DAQ. 
 
