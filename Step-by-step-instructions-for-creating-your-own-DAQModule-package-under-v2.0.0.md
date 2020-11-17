@@ -89,9 +89,11 @@ Here are the commands to create your own software package that depends on appfwk
 
 ## Planning your DAQ Module
 
-## How to create a schema file
+## How to create the inputs for the automatically generated code
 
-## How to create a command file
+### How to create a schema file
+
+### How to create a command file
 
 ## How to write the C++ code of the DAQModule
 <!--
@@ -138,6 +140,7 @@ add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 
 # Running examples
 
+<!--
 ## Running the example package
 Assuming you installed your software as described in the previous sections, these are the instructions to run the code:
 * set up the runtime environment setup script by running this command:
@@ -246,3 +249,4 @@ In a fresh shell, here are the steps that you would use to run the Fanout exampl
   * `start`
   * `stop`
   * `quit`
+-->
