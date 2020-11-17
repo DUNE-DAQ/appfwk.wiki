@@ -33,6 +33,7 @@ Within the DAQ Suite v2, the system has been enriched by automated generated cod
 
 # Step-by-step Installation instructions
 
+<!-- 
 Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running-under-v1.1.0]]. After you've gone through those instructions, for our purposes the first build command we'll want to run will one which installs appfwk in a local `./install` subdirectory. 
   * `./build_daq_software.sh --install`
 You can then link your own code against your local installation of appfwk. 
@@ -42,6 +43,7 @@ At this point, you could either check out the example DAQModule package, build i
 These instructions will walk you through doing both, but of course you can skip to the latter by scrolling to the dedicated section.
 
 ## Install the example package
+
 
 Here are the steps for adding the *appfwk* Example package to your work area, building it, and running the example application... (For information on the *DAQModules* that are contained in the example application and how they interact, please see [[this section|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0#Information-about-the-DAQModules-in-the-listrev-example]] later on this page.)
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
@@ -56,8 +58,11 @@ Here are the steps for adding the *appfwk* Example package to your work area, bu
 
 In order to run the example package follow the instruction in the [[dedicated section|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0#Running the example package]].
 
-## Create your own software package 
+-->
 
+# Create your own software package 
+
+<!--
 Here are the commands to create your own software package that depends on appfwk:
 * create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
 * copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/v1.1.0/CMakeLists.txt))
@@ -76,7 +81,20 @@ Here are the commands to create your own software package that depends on appfwk
   * `./build_daq_software.sh --pkgname <your package name>`
 * at this point, you'll have a decent start on your own *DAQModule* package.  Of course, you'll need to rename and modify the `RandomDataListGenerator` *DAQModule* to do whatever you want your first *DAQModule* to do.  And, when you get the point of running your *DAQProcess* that uses your *DAQModule*(s), you'll need to create a JSON *process configuration* file to use for that, but hopefully the *listrev* example package will help.
 
-### How to write a DAQModule
+-->
+
+### File locations
+
+# How to write a DAQModule
+
+## Planning your DAQ Module
+
+## How to create a schema file
+
+## How to create a command file
+
+## How to write the C++ code of the DAQModule
+<!--
 From the C++ point of view, DAQ modules are implementation of a [[DAQ Module interface|DAQModules]]. 
 That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
 The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
@@ -96,15 +114,11 @@ register_command("start",  & MyNewDAQModule::do_start);
 ```
 
 It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
-
-<!--
-## Good practices
-Every piece of code that is related to the application framework will be part of a large suite of software that will require long term maintenance and support given the long lifetime of the DUNE experiment.
-It is important that the [style guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md) is respected.
 -->
 
 ### How to make your DAQModule a plugin of the appfmw
 
+<!--
 DAQModules need to be created with a factory pattern simply via their name.
 In the application framework this is done using [CETlib](https://github.com/DUNE-DAQ/appfwk/wiki/Third-Party-Software). 
 In order to do that, each implementation (`cpp` file) needs to have a call to the macro `DEFINE_DUNE_DAQ_MODULE(<name_including_namespace>)` for example
@@ -117,6 +131,10 @@ For example:
 ```CMake
 add_library(appfwk_DummyModule_duneDAQModule test/DummyModule.cpp)
 ```
+
+
+-->
+
 
 # Running examples
 
