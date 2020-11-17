@@ -11,11 +11,9 @@ This page draws from, and references, several other Wiki pages in the *appfwk* r
 and last, but certainly not least
 * [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
 
-This page assumes a basic understanding of how modules are combined to form processes within *appfwk* v1.  
-A brief recap can be found in the following snippet. 
-<details> 
-A reference for this is the <a href="https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf"> sneak peak talk </a> given by Eric Flumerfelt on 15-Jun-2020.  
-
+A brief recap of the main idea behind *appfwk* the can be found in a [presentation about v1](https://indico.fnal.gov/event/43856/contributions/188824/attachments/129646/157355/Sneak_peek_into_the_application_framework.pdf)
+This snipped provides a quick summary.
+<details>
 As a refresher:
 * a *DAQProcess* contains one or more *DAQModules*
 * when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues* (the diagrams that are included [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1#information-about-the-daqmodules-in-the-listrev-example]] might help explain this)
