@@ -25,7 +25,7 @@ As a refresher:
 
 </details>
 
-Within the DAQ Suite v2, the system has been enriched by automated generated code tools. References to this can be found at these links
+Since DAQ Suite v2, the system has been enriched with automated generated code tools. References to this can be found at these links
 * Presentations by Brett from previous meeting
 * [Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html)
 * [Moo](https://brettviren.github.io/moo/buildsys.html#intro)
@@ -33,12 +33,12 @@ Within the DAQ Suite v2, the system has been enriched by automated generated cod
 
 # Step-by-step Installation instructions
 
-<!-- 
-Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running-under-v1.1.0]]. After you've gone through those instructions, for our purposes the first build command we'll want to run will one which installs appfwk in a local `./install` subdirectory. 
-  * `./build_daq_software.sh --install`
-You can then link your own code against your local installation of appfwk. 
-* If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions [[later on this page|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0#running-the-fanout-example-in-the-appfwk-repo]] for doing that. 
 
+Instructions on setting up a work area in which you can create your new package can be found [[here|Compiling-and-running]]. After you've created your own working area, for our purposes the first things to do is to add the packages your new package will depend on and compile them. Most likely your dependencies will include `appfwk` and `cmdlib` as per the installation instructions. 
+For future reference we'll call your working area `WORK_DIR`, which is the directory that at this point should contain the following automatic generated sub-directories: `build`, `dbt-pyvenv`, `install`, `log` and `sourcecode`.
+
+
+<!-- 
 At this point, you could either check out the example DAQModule package, build it, and run the example application (recommended), or you could jump to [[creating your own package|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0#Create-your-own-software-package]].  
 These instructions will walk you through doing both, but of course you can skip to the latter by scrolling to the dedicated section.
 
