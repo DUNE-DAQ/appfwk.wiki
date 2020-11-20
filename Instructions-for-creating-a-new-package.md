@@ -86,7 +86,7 @@ When you call it it will install the targets (executables, shared object librari
 
 ## In-depth documentation of the DUNE DAQ CMake functions
 
-...can be found in the DAQ module file itself, in the comments above each function: https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake
+...can be found in the DAQ module file itself, in the comments above each function: https://github.com/DUNE-DAQ/daq-cmake/blob/develop/cmake/DAQ.cmake 
 
 ## If your package relies on nonstandard dependencies
 
