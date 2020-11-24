@@ -164,7 +164,7 @@ To control it, let's open up a second terminal, set up the environment, and star
 ```sh
 cd MyTopDir
 setup_runtime_environment
-python ./sourcecode/restcmd/scripts/send-cmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
+python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
 ```
 You'll now see
 ```txt
