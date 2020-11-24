@@ -96,7 +96,6 @@ Here are the commands to create your own software package that depends on appfwk
 ### How to create a command file
 
 ## How to write the C++ code of the DAQModule
-<!--
 From the C++ point of view, DAQ modules are implementation of a [[DAQ Module interface|DAQModules]]. 
 That means that apart from the constructor (that receives a name) only one method has to be implemented: `init()`.  
 The function has to handle all those configuration items that are not supposed to be reconfigurable during the run. 
@@ -106,7 +105,7 @@ The most important thing that `init` has to do is to call `register_command` in 
 Each function has to be a set of operations that changes the internal status of the module according to the command that it is implementing. 
 The prototype of each function is in the form 
 ```C++
-void do_something( const vector<string> & args ) ;
+void do_something( const nlohmann::json & ) ;
 ```
 The function can be virtual and the system is able to pick the most downstream specification. 
 
@@ -116,7 +115,6 @@ register_command("start",  & MyNewDAQModule::do_start);
 ```
 
 It is expected that the operations of the DAQ Module are carried on in other threads under the control of the DAQModule itself. 
--->
 
 ### How to make your DAQModule a plugin of the appfmw
 
