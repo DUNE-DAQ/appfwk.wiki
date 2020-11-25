@@ -145,8 +145,9 @@ We're now going to go through a demo in which we'll send vectors from appfwk's F
 ```
 daq_application -c stdin://sourcecode/appfwk/schema/fdpc-job.json
 ```
+And, in sequence, try the commands which are listed at the prompt: init, conf, start, stop. Hit Ctrl-c to exit. 
 
-For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
+For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
 ```sh
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b dunedaq-v2.0.0
