@@ -26,9 +26,11 @@ DBT setuptools loaded
 ```
 After this step `daq-buildtools` scripts and aliases will be accessible from your commandline regardless of the current working directory. They include `quick-start.sh`, `build_daq_software.sh` and the aliases `setup_build_environment` and `setup_runtime_environment` which are used in the following sections.
 
+Each time that you want to work with a _dunedaq-v2.0.0_ software area in a fresh Linux shell, you'll need to set up `daq-buildtools` using the `setup_dbt.sh` script, as described above.
+
 ## Creating a development area (AKA work area)
 
-To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
+To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system, created an empty directory, and 'cd'-ed into that directory (we'll refer to it as "MyTopDir" on this wiki):
 ```sh
 quick-start.sh
 ```
