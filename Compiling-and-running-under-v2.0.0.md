@@ -47,14 +47,13 @@ MyTopDir/
     └── CMakeLists.txt
 ```
 
-If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-cmake`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk is simple:
+If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-cmake`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction, let's build the listrev package. Downloading the appfwk is simple:
 ```
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/cmdlib.git -b dunedaq-v2.0.0
-git clone https://github.com/DUNE-DAQ/appfwk.git -b dunedaq-v2.0.0
+git clone https://github.com/DUNE-DAQ/listrev.git -b dunedaq-v2.0.0
 cd ..
 ```
-Note that in those commands we not only downloaded the `appfwk` repo but also the `cmdlib` repo; this is because `appfwk` depends on `cmdlib`, and this package isn't (yet, Oct-15-2020) available via ups. Not also the assumption above is that you aren't developing either of them; if you were, then you'd want to replace `-b dunedaq-v2.0.0` with `-b <branch you want to work on>`.
+Not the assumption above is that you aren't developing listrev; if you were, then you'd want to replace `-b dunedaq-v2.0.0` with `-b <branch you want to work on>`.
 
 ## Adding extra UPS products and product pools
 
@@ -87,16 +86,16 @@ after editing the `.dunedaq_area` file.
 
 
 ## Compiling
-We're about to build and install `daq-cmake`, the `cmdlib` package which depends on it, and the `appfwk` package which in turn depends on `cmdlib`. By default, the scripts will create a subdirectory of MyTopDir called `./install `and install the packages there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path before taking any further action.
+We're about to build and install `daq-cmake` and the `listrev` package. By default, the scripts will create a subdirectory of MyTopDir called `./install `and install any packages you build off your repos there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path before taking any further action.
 
 Now, do the following:
 ```sh
 setup_build_environment  # Only needs to be done once in a given shell
 build_daq_software.sh --install
 ```
-...and this will build `daq-cmake`, cmdlib and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed `DBT_INSTALL_DIR` to. 
+...and this will build `daq-cmake` and listrev in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed `DBT_INSTALL_DIR` to. 
 
-To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. Be aware, though: if you're developing a new repo which itself depends on another new repo, `daq-buildtools` may not already know about this dependency. "New" in this context means "not found on https://github.com/DUNE-DAQ as of ~Nov-10-2020". If this is the case, you have one of two options:
+To work with more repos, add them to the `./sourcecode` subdirectory as we did with listrev. Be aware, though: if you're developing a new repo which itself depends on another new repo, `daq-buildtools` may not already know about this dependency. "New" in this context means "not found on https://github.com/DUNE-DAQ as of ~Nov-10-2020". If this is the case, you have one of two options:
 
 * (Recommended) Add the names of your new packages to the `build_order` list found near the bottom of `./sourcecode/CMakeLists.txt`, placing them in the list in the relative order in which you want them to be built. 
 * First clone, build and install your new base repo, and THEN clone, build and install your other new repo which depends on your new base repo. 
@@ -139,15 +138,9 @@ setup_runtime_environment
 
 Note that if you add a new repo to your development area, after building your new code you'll need to run the script again. 
 
-Once the runtime environment is set, just run the application you need.  
+Once the runtime environment is set, just run the application you need. listrev, however, has no applications; it's just libraries which get added to LD_LIBRARY_PATH.  
 
-We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. The package that interface (cmdlib) the modules with the command sending functionality, is already cloned. It comes with a basic implementation that is capable of sending available command objects from a pre-loaded file, by typing their command IDs to standard input. This command facility is useful for local, test oriented use-cases. In the same runtime area, launch the application like this:
-```
-daq_application -c stdin://sourcecode/appfwk/schema/fdpc-job.json
-```
-And, in sequence, try the commands which are listed at the prompt: init, conf, start, stop. Hit Ctrl-c to exit. 
-
-For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
+We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module.  For a use-case where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
 ```sh
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b dunedaq-v2.0.0
