@@ -1,7 +1,5 @@
 
-**_JCF, Nov-17-2020: My message below from two weeks ago doesn't apply if you're working toward getting your package to build against daq-builtools' head of develop since we're going to have a new frozen release in a couple of days_**
-
-**_JCF, Nov-3-2020: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions for building with the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v1.2.1 . If your CMakeLists.txt file was developed using an earlier version of daq-builtools, see https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.1 to stay up-to-date._**
+**_JCF, Nov-24-2020: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions for building with the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.0.0._**
 
 # Getting started
 
