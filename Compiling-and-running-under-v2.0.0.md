@@ -14,7 +14,7 @@ git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b dunedaq-v2.0.0
 ```
 This step doesn't have to be run more than once per daq-buildtools version. 
 
-When using The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
+The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
 ```bash
 source daq-buildtools/setup_dbt.sh
 ```
@@ -51,7 +51,7 @@ git clone https://github.com/DUNE-DAQ/cmdlib.git -b dunedaq-v2.0.0
 git clone https://github.com/DUNE-DAQ/appfwk.git -b dunedaq-v2.0.0
 cd ..
 ```
-Note that in those commands we not only downloaded the `appfwk` repo but also the `cmdlib` repo; this is because `appfwk` depends on `cmdlib`, and this package isn't (yet, Oct-15-2020) available via ups. 
+Note that in those commands we not only downloaded the `appfwk` repo but also the `cmdlib` repo; this is because `appfwk` depends on `cmdlib`, and this package isn't (yet, Oct-15-2020) available via ups. Not also the assumption above is that you aren't developing either of them; if you were, then you'd want to replace `-b dunedaq-v2.0.0` with `-b <branch you want to work on>`.
 
 ## Adding extra UPS products and product pools
 
