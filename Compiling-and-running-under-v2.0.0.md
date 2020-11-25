@@ -38,6 +38,7 @@ which will set up an area to place the repos you wish to build.
 MyTopDir/
 ├── .dunedaq_area
 ├── build
+├── dbt-pyvenv
 ├── log
 └── sourcecode
     └── daq-cmake
@@ -155,7 +156,7 @@ And now let's start up daq_application:
 setup_runtime_environment   # Needed to pick up restcmd libraries and applications
 daq_application --commandFacility rest://localhost:12345
 ```
-To control it, let's open up a second terminal, set up the environment, and start sending it commands:
+To control it, let's open up a second terminal, set up the daq-buildtools' setup_dbt.sh script as you did in the first terminal, and start sending daq_application commands:
 ```sh
 cd MyTopDir
 setup_runtime_environment
