@@ -43,11 +43,10 @@ MyTopDir/
 ├── dbt-pyvenv
 ├── log
 └── sourcecode
-    └── daq-cmake
     └── CMakeLists.txt
 ```
 
-If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-cmake`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction, let's build the listrev package. Downloading the appfwk is simple:
+For the purposes of instruction, let's build the `listrev` package. Downloading it is simple:
 ```
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/listrev.git -b dunedaq-v2.0.0
@@ -67,16 +66,21 @@ dune_products_dirs=(
 
 dune_products=(
     "cmake v3_17_2"
-    # "gdb v9_2"
+    "gdb v9_2"
     "gcc v8_2_0 e19:prof"
     "boost v1_70_0 e19:prof"
     "cetlib v3_10_00 e19:prof"
-    "TRACE v3_15_09"
+    "TRACE v3_16_02"
     "folly v2020_05_25 e19:prof"
     "ers v0_26_00c e19:prof"
     "nlohmann_json v3_9_0b e19:prof"
     "ninja v1_10_0"
     "pistache v2020_10_07 e19:prof"
+    "cmdlib v1_0_1 e19:prof"
+    "restcmd v1_0_1 e19:prof"
+    "daq_cmake v1_1_0 e19:prof"
+    "appfwk v2_0_0 e19:prof"
+    "listrev v2_0_0 e19:prof"
 )
 
 dune_python="v3_8_3b"
