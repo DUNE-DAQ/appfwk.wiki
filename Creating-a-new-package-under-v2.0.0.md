@@ -99,11 +99,13 @@ find_package(mypackage)
 
 For starters, you'll want to call the DAQ module's `daq_install()` function at the bottom of your CMakeLists.txt file, as described earlier in this document. 
 
-A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `mypackageConfig.cmake` in a predetermined set of directories, including the one you defined (or allowed to default to `./install`) when you initially set up your development area as described elsewhere in the documentation. What a standard `mypackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-buildtools package. Assuming you've got a `./sourcecode/mypackage` repo in your development area, you can do the following:
+A major thing you should be aware of is that when you call CMake's `find_package` function, it will look for a file with the name `mypackageConfig.cmake` in a predetermined set of directories, including the one you defined (or allowed to default to `./install`) when you initially set up your development area as described elsewhere in the documentation. What a standard `mypackageConfig.cmake` file should look like with modern CMake is documented in many places on the web, but in order to make life as easy as possible there's a templatized version of this file in the daq-cmake package. Assuming you've got a `./sourcecode/mypackage` repo in your development area, you can do the following:
 ```
 cd ./sourcecode/mypackage
 mkdir cmake
-cp ../daq-cmake/configs/Config.cmake.in cmake/mypackageConfig.cmake.in
+cd cmake
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-cmake/dunedaq-v2.0.0/configs/Config.cmake.in
+mv Config.cmake.in mypackageConfig.cmake.in
 ```
 and then let's look at the opening lines of `mypackageConfig.cmake.in`:
 ```
@@ -118,7 +120,7 @@ include(CMakeFindDependencyMacro)
 ```
 The only part of this file you need to worry about is the "Insert find_dependency()..." comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
 
-You can see a simple example of this kind of file with `./sourcecode/toylibrary/cmake/toylibraryConfig.cmake.in`, and a slightly less simple example with `./sourcecode/appfwk/cmake/appfwkConfig.cmake.in`.
+You can see a simple example of this kind of file with `./sourcecode/toylibrary/cmake/toylibraryConfig.cmake.in`.
 
 Once you've edited this file as described, from the base of your development area you can then run 
 ```
