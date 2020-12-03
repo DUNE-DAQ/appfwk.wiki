@@ -145,9 +145,7 @@ Note that if you add a new repo to your development area, after building your ne
 
 Once the runtime environment is set, just run the application you need. listrev, however, has no applications; it's just a DAQ module plugin which get added to CET_PLUGIN_PATH.  
 
-_JCF, Nov-30-2020: In the exercise below, the particular json config file described - ./sourcecode/restcmd/test/fdpc-commands.json - no longer works, since FakeDataProducer and FakeDataConsumer are considered developer-only DAQ modules, and hence are not available in the appfwk ups product. You can, of course, try running your own json file._
-
-We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module.  For a use-case where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
+We're now going to go through a demo in which we'll use a DAQ module from listrev called RandomDataListGenerator to generate vectors of random numbers and then reverse them with listrev's ListReverser module.  For a use-case where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
 ```sh
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b dunedaq-v2.0.0
@@ -163,7 +161,7 @@ To control it, let's open up a second terminal, set up the daq-buildtools' setup
 ```sh
 cd MyTopDir
 setup_runtime_environment
-python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
+python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file ./sourcecode/listrev/test/list-reversal-app.json
 ```
 You'll now see
 ```txt
