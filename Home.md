@@ -17,12 +17,6 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Compiling and running under v1.0.0|Compiling-and-running-under-v1.0.0]] 
 * [[Compiling and running|Compiling-and-running]]
 
-***
-* [[Step-by-step instructions for creating your own DAQModule package under v2.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v2.0.0]] (under development)
-* [[Step-by-step instructions for creating your own DAQModule package under v1.1.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0]]
-* [[Step-by-step instructions for creating your own DAQModule package under v1.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]
-* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
-
 ## Development Documentation
 
 * [[Creating a new package under v2.0.0|Creating a new package under v2.0.0]]
@@ -31,6 +25,12 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
 * [[Creating a new package under v1.0.0|Creating-a-new-package]]
 * [[Creating a new package|Instructions-for-creating-a-new-package ]]
+
+***
+* [[Step-by-step instructions for creating your own DAQModule package under v2.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v2.0.0]] (_under construction_)
+* [[Step-by-step instructions for creating your own DAQModule package under v1.1.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1.1.0]]
+* [[Step-by-step instructions for creating your own DAQModule package under v1.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v1]]
+* [[Step-by-step instructions for creating your own DAQModule package|Step-by-step-instructions-for-creating-your-own-DAQModule-package]]
 
 ***
 
