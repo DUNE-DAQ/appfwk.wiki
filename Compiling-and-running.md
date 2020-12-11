@@ -100,9 +100,10 @@ Now, do the following:
 setup_build_environment  # Only needs to be done once in a given shell
 build_daq_software.sh --install
 ```
-...and this will build `daq-cmake`, cmdlib and appfwk in the local `./build` subdirectory and then install them as packages either in the local `./install` subdirectory or in whatever you pointed `DBT_INSTALL_DIR` to. 
+...and this will build `listrev` in the local `./build` subdirectory and then install it as a package either in the local `./install` subdirectory or in whatever you pointed `DBT_INSTALL_DIR` to. 
 
-To work with more repos, add them to the `./sourcecode` subdirectory as we did with appfwk. Be aware, though: if you're developing a new repo which itself depends on another new repo, `daq-buildtools` may not already know about this dependency. "New" in this context means "not found on https://github.com/DUNE-DAQ as of Oct-15-2020". If this is the case, you have one of two options:
+### Working with more repos
+To work with more repos, add them to the `./sourcecode` subdirectory as we did with listrev. Be aware, though: if you're developing a new repo which itself depends on another new repo, `daq-buildtools` may not already know about this dependency. "New" in this context means "not found on https://github.com/DUNE-DAQ as of ~Nov-10-2020". If this is the case, you have one of two options:
 
 * (Recommended) Add the names of your new packages to the `build_order` list found near the bottom of `./sourcecode/CMakeLists.txt`, placing them in the list in the relative order in which you want them to be built. 
 * First clone, build and install your new base repo, and THEN clone, build and install your other new repo which depends on your new base repo. 
@@ -145,17 +146,12 @@ setup_runtime_environment
 
 Note that if you add a new repo to your development area, after building your new code you'll need to run the script again. 
 
-Once the runtime environment is set, just run the application you need.  
+Once the runtime environment is set, just run the application you need. listrev, however, has no applications; it's just a DAQ module plugin which get added to CET_PLUGIN_PATH.  
 
-We're now going to go through a demo in which we'll send vectors from appfwk's FakeDataProducer DAQ module to its FakeDataConsumer DAQ module. The package that interface (cmdlib) the modules with the command sending functionality, is already cloned. It comes with a basic implementation that is capable of sending available command objects from a pre-loaded file, by typing their command IDs to standard input. This command facility is useful for local, test oriented use-cases. In the same runtime area, launch the application like this:
-```
-daq_application -c stdin://sourcecode/appfwk/schema/fdpc-job.json
-```
-
-For a more realistic use-case, where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. Since restcmd relies on the pistache package which isn't automatically set up in `setup_build_environment`, we'll want to first set up pistache:
+We're now going to go through a demo in which we'll use a DAQ module from listrev called RandomDataListGenerator to generate vectors of random numbers and then reverse them with listrev's ListReverser module.  For a use-case where you can send commands to the application from other services and applications, the [restcmd](https://github.com/DUNE-DAQ/restcmd) library provides a command handling implementation through HTTP. To use this plugin, we'll want to obtain and build it. 
 ```sh
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/restcmd.git -b develop
+git clone https://github.com/DUNE-DAQ/restcmd.git -b dunedaq-v2.0.0
 cd ..
 build_daq_software.sh --install
 ```
@@ -164,11 +160,11 @@ And now let's start up daq_application:
 setup_runtime_environment   # Needed to pick up restcmd libraries and applications
 daq_application --commandFacility rest://localhost:12345
 ```
-To control it, let's open up a second terminal, set up the environment, and start sending it commands:
+To control it, let's open up a second terminal, set up the daq-buildtools' setup_dbt.sh script as you did in the first terminal, and start sending daq_application commands:
 ```sh
 cd MyTopDir
 setup_runtime_environment
-python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file ./sourcecode/restcmd/test/fdpc-commands.json
+python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file ./sourcecode/listrev/test/list-reversal-app.json
 ```
 You'll now see
 ```txt
@@ -179,7 +175,7 @@ Interactive mode. Type the ID of the next command to send, or type 'end' to fini
 Available commands: [u'init', u'conf', u'start', u'stop']
 Press enter a command to send next: 
 ```
-And what you want to first is type `"init"`. The surrounding quotes are needed, otherwise you're exited out. You can look in the other terminal running daq_application to see it responding to the commands. Next, type `"conf"` to execute the configuration, and then `"start"` to begin the actual process of moving vectors between the two modules. You should see output like the following:
+And what you want to do first is type `init`. You can look in the other terminal running daq_application to see it responding to the commands. Next, type `"conf"` to execute the configuration, and then `"start"` to begin the actual process of moving vectors between the two modules. You should see output like the following:
 ```log
 2020-Nov-06 13:22:51,876 DEBUG_0 [dunedaq::appfwk::FakeDataProducerDAQModule::do_work(...) at /home/jcfree/daqbuild_xcheck_instructions/sourcecode/appfwk/test/plugins/FakeDataProducerDAQModule.cpp:118] Produced vector 272 with contents {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8} and size 10 DAQModule: fdp
 2020-Nov-06 13:22:52,860 DEBUG_0 [dunedaq::appfwk::FakeDataConsumerDAQModule::do_work(...) at /home/jcfree/daqbuild_xcheck_instructions/sourcecode/appfwk/test/plugins/FakeDataConsumerDAQModule.cpp:122] Received vector 272: {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8} DAQModule: fdc
@@ -197,6 +193,7 @@ daq_application known arguments (additional arguments will be stored and passed 
 ```
 
 </details>
+
 
 <details><summary>Some additional information</summary>
 
