@@ -13,11 +13,11 @@ Each cloned daq-buildtools can serve as many work areas as the developer wishes.
 
 The repository can simply be cloned via
 ```bash
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v1.3.0
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b develop
 ```
 This step doesn't have to be run more than once per daq-buildtools version. 
 
-When using The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
+The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
 ```bash
 source daq-buildtools/setup_dbt.sh
 ```
@@ -29,9 +29,11 @@ DBT setuptools loaded
 ```
 After this step `daq-buildtools` scripts and aliases will be accessible from your commandline regardless of the current working directory. They include `quick-start.sh`, `build_daq_software.sh` and the aliases `setup_build_environment` and `setup_runtime_environment` which are used in the following sections.
 
+Each time that you want to work with a _dunedaq-v2.0.0_ software area in a fresh Linux shell, you'll need to set up `daq-buildtools` using the `setup_dbt.sh` script, as described above.
+
 ## Creating a development area (AKA work area)
 
-To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. If you're on a system which has access to this product area, simply do the following after you've logged in to your system and created an empty directory (we'll refer to it as "MyTopDir" on this wiki):
+Once you've sourced `setup_dbt.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "MyTopDir" on this wiki) and 'cd' into it. Then run:
 ```sh
 quick-start.sh
 ```
@@ -41,20 +43,19 @@ which will set up an area to place the repos you wish to build.
 MyTopDir/
 ├── .dunedaq_area
 ├── build
+├── dbt-pyvenv
 ├── log
 └── sourcecode
-    └── daq-cmake
     └── CMakeLists.txt
 ```
 
-If you look in `./sourcecode` you'll see there's a repo already downloaded, `./sourcecode/daq-cmake`. This will be needed in order to build any other standard DUNE DAQ packages. For the purposes of instruction - as well as the fact that it's very likely that your own package will depend on it - let's also build the appfwk package. Downloading the appfwk is simple:
+For the purposes of instruction, let's build the `listrev` package. Downloading it is simple:
 ```
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop
-git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+git clone https://github.com/DUNE-DAQ/listrev.git -b dunedaq-v2.0.0
 cd ..
 ```
-Note that in those commands we not only downloaded the `appfwk` repo but also the `cmdlib` repo; this is because `appfwk` depends on `cmdlib`, and this package isn't (yet, Oct-15-2020) available via ups. 
+Note the assumption above is that you aren't developing listrev; if you were, then you'd want to replace `-b dunedaq-v2.0.0` with `-b <branch you want to work on>`.
 
 ## Adding extra UPS products and product pools
 
@@ -67,17 +68,22 @@ dune_products_dirs=(
 )
 
 dune_products=(
-    "cmake v3_17_2"
-    # "gdb v9_2"
+     "cmake v3_17_2"
+    "gdb v9_2"
     "gcc v8_2_0 e19:prof"
     "boost v1_70_0 e19:prof"
     "cetlib v3_10_00 e19:prof"
-    "TRACE v3_15_09"
+    "TRACE v3_16_02"
     "folly v2020_05_25 e19:prof"
     "ers v0_26_00c e19:prof"
     "nlohmann_json v3_9_0b e19:prof"
     "ninja v1_10_0"
     "pistache v2020_10_07 e19:prof"
+    "cmdlib v1_0_1 e19:prof"
+    "restcmd v1_0_1 e19:prof"
+    "daq_cmake v1_1_0 e19:prof"
+    "appfwk v2_0_0 e19:prof"
+    "listrev v2_0_0 e19:prof"
 )
 
 dune_python="v3_8_3b"
@@ -87,7 +93,7 @@ after editing the `.dunedaq_area` file.
 
 
 ## Compiling
-We're about to build and install `daq-cmake`, the `cmdlib` package which depends on it, and the `appfwk` package which in turn depends on `cmdlib`. By default, the scripts will create a subdirectory of MyTopDir called `./install `and install the packages there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path before taking any further action.
+We're about to build and install the `listrev` package. (&#x1F534; Note: if you are working with other packages, have a look at the [Working with more repos](#working-with-more-repos) subsection before running the following build command.) By default, the scripts will create a subdirectory of MyTopDir called `./install `and install any packages you build off your repos there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path after the `setup_build_environment` command described below, but before the `build_daq_software.sh` command. 
 
 Now, do the following:
 ```sh
