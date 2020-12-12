@@ -19,7 +19,7 @@ This step doesn't have to be run more than once per daq-buildtools version.
 
 The `dbt` setup script has to be sourced to make the `dbt` scripts available in the commandline regardless of the current work directory. Run:
 ```bash
-source daq-buildtools/setup_dbt.sh
+source daq-buildtools/dbt-setup-env.sh
 ```
 ..and you'll see something like:
 ```
@@ -27,26 +27,27 @@ Added /your/path/to/daq-buildtools/bin to PATH
 Added /your/path/to/daq-buildtools/scripts to PATH
 DBT setuptools loaded
 ```
-After this step `daq-buildtools` scripts and aliases will be accessible from your commandline regardless of the current working directory. They include `quick-start.sh`, `build_daq_software.sh` and the aliases `setup_build_environment` and `setup_runtime_environment` which are used in the following sections.
+After this step `daq-buildtools` scripts and aliases will be accessible from your commandline regardless of the current working directory. They include `dbt-create.sh`, `dbt-build.sh` and the aliases `dbt-setup-build-environment` and `dbt-setup-runtime-environment` which are used in the following sections.
 
-Each time that you want to work with a _dunedaq-v2.0.0_ software area in a fresh Linux shell, you'll need to set up `daq-buildtools` using the `setup_dbt.sh` script, as described above.
+Each time that you want to work with a DUNE DAQ development area in a fresh Linux shell, you'll need to set up `daq-buildtools` using the `dbt-setup-env.sh` script, as described above.
 
 ## Creating a development area (AKA work area)
 
-Once you've sourced `setup_dbt.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "MyTopDir" on this wiki) and 'cd' into it. Then run:
+Once you've sourced `dbt-setup-env.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "MyTopDir" on this wiki) and 'cd' into it. Then run:
 ```sh
-quick-start.sh
+dbt-create.sh <release>  # dunedaq-v2.0.0 is most recent release as of Dec-12-2020
 ```
 which will set up an area to place the repos you wish to build.
 
 ```txt
-MyTopDir/
-├── .dunedaq_area
+MyTopDir
 ├── build
 ├── dbt-pyvenv
+├── dbt-settings
 ├── log
 └── sourcecode
-    └── CMakeLists.txt
+    ├── CMakeLists.txt
+    └── dbt-build-order.cmake
 ```
 
 For the purposes of instruction, let's build the `listrev` package. Downloading it is simple:
