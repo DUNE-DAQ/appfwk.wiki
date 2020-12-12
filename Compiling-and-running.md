@@ -35,7 +35,7 @@ Each time that you want to work with a DUNE DAQ development area in a fresh Linu
 
 Once you've sourced `dbt-setup-env.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "MyTopDir" on this wiki) and 'cd' into it. Then run:
 ```sh
-dbt-create.sh <release>  # dunedaq-v2.0.0 is most recent release as of Dec-12-2020
+dbt-create.sh <release>  # dunedaq-v2.0.0 is the most recent release as of Dec-12-2020
 ```
 which will set up an area to place the repos you wish to build.
 
@@ -142,7 +142,7 @@ Finally, note that both the output of your builds and your unit tests are logged
 
 ## Running
 
-In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `setup_runtime_environment` script which was placed in MyTopDir when you ran quick-start.sh; all you need to do is the following:
+In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `dbt-setup-runtime-environment` script which was placed in MyTopDir when you ran dbt-create.sh; all you need to do is the following:
 ```
 dbt-setup-runtime-environment
 ```
@@ -156,7 +156,7 @@ We're now going to go through a demo in which we'll use a DAQ module from listre
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b dunedaq-v2.0.0
 cd ..
-build_daq_software.sh --install
+dbt-build.sh --install
 ```
 And now let's start up daq_application:
 ```sh
