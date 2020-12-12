@@ -15,8 +15,8 @@ rm -rf daq-cmake
 ```
 You can now build it using the normal commands:
 ```
-setup_build_environment  # Assumption is you've already sourced daq-buildtools' setup_dbt.sh
-build_daq_software.sh --install
+dbt-setup-build-environment  # Assumption is you've already sourced daq-buildtools' dbt-setup-env.sh
+dbt-build.sh --install
 ```
 In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular DUNE DAQ packages which provide a library other developers want to link against. For starters, take a look at the subdirectories, `ls sourcecode/toylibrary`:
 
