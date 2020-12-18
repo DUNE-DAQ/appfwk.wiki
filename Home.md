@@ -15,7 +15,7 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Compiling and running under v1.2.0|Compiling-and-running-under-v1.2.0]] 
 * [[Compiling and running under v1.1.0|Compiling-and-running-under-v1.1.0]] 
 * [[Compiling and running under v1.0.0|Compiling-and-running-under-v1.0.0]] 
-* [[Compiling and running|Compiling-and-running]]
+* [[Compiling and running (unreleased)|Compiling-and-running]]
 
 ## Development Documentation
 
@@ -24,7 +24,7 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 * [[Creating a new package under v1.2.0|Creating-a-new-package-under-v1.2.0]] 
 * [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
 * [[Creating a new package under v1.0.0|Creating-a-new-package]]
-* [[Creating a new package|Instructions-for-creating-a-new-package ]]
+* [[Creating a new package (unreleased)|Instructions-for-creating-a-new-package]]
 
 ***
 * [[Step-by-step instructions for creating your own DAQModule package under v2.0.0|Step-by-step-instructions-for-creating-your-own-DAQModule-package-under-v2.0.0]] (_under construction_)
