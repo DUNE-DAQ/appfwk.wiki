@@ -185,7 +185,7 @@ Interactive mode. Type the ID of the next command to send, or type 'end' to fini
 Available commands: [u'init', u'conf', u'start', u'stop']
 Press enter a command to send next: 
 ```
-And you can again type `init`, etc. However, unlike previously, now you'll want to look in the other terminal running daq_application to see it responding to the commands. As before, Ctrl-c will exit you out of these applications.
+And you can again send init, conf, etc., *except* you'll want to type quotes around the commands (so, e.g., `"init"` rather than `init`). Unlike previously, now you'll want to look in the other terminal running daq_application to see it responding to the commands. As before, Ctrl-c will exit you out of these applications.
 
 <details><summary>daq_application Command Line Arguments</summary>
 
