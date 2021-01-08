@@ -172,7 +172,7 @@ daq_application --commandFacility rest://localhost:12345
 To control it, let's open up a second terminal, set up the daq-buildtools' `setup_dbt.sh` script as you did in the first terminal, and start sending daq_application commands:
 ```
 cd MyTopDir
-dbt-setup-runtime-environment
+setup_runtime_environment
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/restcmd/dunedaq-v2.0.0/scripts/send-restcmd.py
 python ./send-restcmd.py --interactive --file ./sourcecode/listrev/test/list-reversal-app.json
 ```
