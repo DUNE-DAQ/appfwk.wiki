@@ -91,7 +91,7 @@ dune_products=(
     "package_declared_by_user v1_2_3 e19:prof"
 )
 
-dune_python="v3_8_3b"
+dune_python_version="v3_8_3b"
 ```
 As the names suggest, `dune_products_dirs` contains the list of UPS product pools and `dune_products` contains the list of UPS products sourced by `dbt-setup-build-environment` (described below). If you've already sourced `dbt-setup-build-environment` before editing the `dbt-settings` file, you'll need to log into a fresh shell and source `dbt-setup-env.sh` and `dbt-setup-build-environment` again. 
 
