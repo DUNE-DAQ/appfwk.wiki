@@ -225,4 +225,4 @@ To view the TRACE messages in the memory buffer, you can use the following addit
 
 ## Next Step
 
-* [[Creating a new package|Instructions-for-creating-a-new-package ]]
+* [[Creating a new package under v2.1.0|Creating a new package under v2.1.0]]
