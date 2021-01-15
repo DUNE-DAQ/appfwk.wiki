@@ -6,11 +6,11 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 Links below which contain "under vX.Y.Z" deal strictly with packages as they were versioned "vX.Y.Z", X, Y and Z all integers. Without an "under vX.Y.Z", it should be assumed that the instructions cover the behavior of the latest commits to software packages in question. 
 
-**Developers are encouraged to follow the instructions for the most recent frozen releases (v2.0.0 as of Nov-24-2020)** 
+**Developers are encouraged to follow the instructions for the most recent frozen releases (dunedaq-v2.1.0 as of Jan-15-2021)** 
 
 ## User Documentation
 
-* [[Compiling and running under v2.1.0|Compiling-and-running-under-v2.1.0]] (_under construction_)
+* [[Compiling and running under v2.1.0|Compiling-and-running-under-v2.1.0]] 
 * [[Compiling and running under v2.0.0|Compiling-and-running-under-v2.0.0]] 
 * [[Compiling and running under v1.2.1|Compiling-and-running-under-v1.2.1]] 
 * [[Compiling and running under v1.2.0|Compiling-and-running-under-v1.2.0]] 
@@ -20,6 +20,7 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 
 ## Development Documentation
 
+* [[Creating a new package under v2.1.0|Creating a new package under v2.1.0]] (_under construction_)
 * [[Creating a new package under v2.0.0|Creating a new package under v2.0.0]]
 * [[Creating a new package under v1.2.1|Creating-a-new-package-under-v1.2.1]] 
 * [[Creating a new package under v1.2.0|Creating-a-new-package-under-v1.2.0]] 
