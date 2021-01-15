@@ -11,7 +11,7 @@ Each cloned daq-buildtools can serve as many work areas as the developer wishes.
 
 The repository can simply be cloned via
 ```bash
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b develop
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b dunedaq-v2.1.0
 ```
 This step doesn't have to be run more than once per daq-buildtools version. 
 
