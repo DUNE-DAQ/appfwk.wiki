@@ -1,5 +1,5 @@
 
-**_JCF, Nov-24-2020: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions for building with the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.0.0._**
+**_JCF, Jan-15-2021: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions for building with the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0._**
 
 # Getting started
 
