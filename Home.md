@@ -19,10 +19,6 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 
 * [[Creating a new package under v2.1.0|Creating a new package under v2.1.0]] 
 * [[Creating a new package under v2.0.0|Creating a new package under v2.0.0]]
-* [[Creating a new package under v1.2.1|Creating-a-new-package-under-v1.2.1]] 
-* [[Creating a new package under v1.2.0|Creating-a-new-package-under-v1.2.0]] 
-* [[Creating a new package under v1.1.0|Creating-a-new-package-under-v1.1.0]]
-* [[Creating a new package under v1.0.0|Creating-a-new-package]]
 * [[Creating a new package (unreleased)|Instructions-for-creating-a-new-package]]
 * [[Creating a new package (older versions)|Creating-a-new-package-old]]
 
