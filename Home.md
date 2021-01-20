@@ -18,6 +18,10 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 
 ## Development Documentation
 
+* [Development Workflow (Gitflow)](https://github.com/DUNE-DAQ/daq-release/blob/develop/doc/development_workflow_gitflow.md)
+
+***
+
 * [[Creating a new package under v2.2.0|Creating a new package under v2.2.0]] 
 * [[Creating a new package under v2.1.0|Creating a new package under v2.1.0]] 
 * [[Creating a new package under v2.0.0|Creating a new package under v2.0.0]]
@@ -33,7 +37,6 @@ Links below which contain "under vX.Y.Z" deal strictly with packages as they wer
 ***
 
 * [[How to write your DAQModule|How-to-write-your-DAQModule]]
-* [Development Workflow (Gitflow)](https://github.com/DUNE-DAQ/daq-release/blob/develop/doc/development_workflow_gitflow.md)
 * [[Application Framework Contributor's Guide|Contributors-Guide]]
 
 ## Reference Documentation
