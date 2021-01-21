@@ -188,7 +188,7 @@ To control it, let's open up a second terminal, set up the daq-buildtools' dbt-s
 ```sh
 cd MyTopDir
 dbt-setup-runtime-environment
-python `which send-restcmd.py` --interactive --file ./sourcecode/listrev/test/list-reversal-app.json
+send-restcmd.py --interactive --file ./sourcecode/listrev/test/list-reversal-app.json
 ```
 You'll now see
 ```txt
