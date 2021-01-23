@@ -201,7 +201,7 @@ Press enter a command to send next:
 ```
 And you can again type `init`, etc. _but_ enclosed in quotes this time. Also unlike previously, now you'll want to look in the other terminal running `daq_application` to see it responding to the commands. As before, Ctrl-c will exit you out of these applications. 
 
-<details><summary>daq_application Command Line Arguments</summary>
+<details><summary>`daq_application` Command Line Arguments</summary>
 
 Use `daq_application --help` to see all of the possible options:
 ```sh
