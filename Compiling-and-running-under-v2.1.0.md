@@ -101,7 +101,7 @@ We're about to build and install the `listrev` package. (&#x1F534; Note: if you 
 
 Now, do the following:
 ```sh
-dbt-setup-build-environment  # Only needs to be done once in a given shell
+dbt-setup-build-environment  # Only needs to be done once in a given shell; establishes python virtual environment
 dbt-build.sh --install
 ```
 ...and this will build `listrev` in the local `./build` subdirectory and then install it as a package either in the local `./install` subdirectory or in whatever you pointed `DBT_INSTALL_DIR` to. 
