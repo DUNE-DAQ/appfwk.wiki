@@ -3,7 +3,7 @@
 
 ## System requirements
 
-To get set up, you'll need access to the ups product area /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products, as is the case, e.g., on the lxplus machines at CERN. 
+To get set up, you'll need access to the ups product area `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, as is the case, e.g., on the lxplus machines at CERN. 
 
 ## Setup `daq-buildtools`
 `daq-buildtools` is a simple package that provides environment and building utilities for the DAQ Suite. 
@@ -31,7 +31,7 @@ Each time that you want to work with a DUNE DAQ development area in a fresh Linu
 
 ## Creating a development area (AKA work area)
 
-Once you've sourced `dbt-setup-env.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "MyTopDir" on this wiki) and 'cd' into it. Then run:
+Once you've sourced `dbt-setup-env.sh`, you're now ready to create a development area. Create an empty directory (give it any name, but we'll refer to it as "`MyTopDir`" on this wiki) and 'cd' into it. Then run:
 ```sh
 dbt-create.sh <release>  # dunedaq-v2.2.0 is the most recent release as of Jan-20-2021
 ```
@@ -103,7 +103,7 @@ As the names suggest, `dune_products_dirs` contains the list of UPS product pool
 
 
 ## Compiling
-We're about to build and install the `listrev` package. (&#x1F534; Note: if you are working with other packages, have a look at the [Working with more repos](#working-with-more-repos) subsection before running the following build command.) By default, the scripts will create a subdirectory of MyTopDir called `./install `and install any packages you build off your repos there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path after the `dbt-setup-build-environment` command described below, but before the `dbt-build.sh` command. 
+We're about to build and install the `listrev` package. (&#x1F534; Note: if you are working with other packages, have a look at the [Working with more repos](#working-with-more-repos) subsection before running the following build command.) By default, the scripts will create a subdirectory of `MyTopDir` called `./install `and install any packages you build off your repos there. If you wish to install them in another location, you'll want to set the environment variable `DBT_INSTALL_DIR` to the desired installation path after the `dbt-setup-build-environment` command described below, but before the `dbt-build.sh` command. 
 
 Now, do the following:
 ```sh
@@ -151,16 +151,16 @@ Finally, note that both the output of your builds and your unit tests are logged
 
 ## Running
 
-In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `dbt-setup-runtime-environment` script which was placed in MyTopDir when you ran dbt-create.sh; all you need to do is the following:
+In order to run the applications built during the above procedure, the system needs to be instructed on where to look for the libraries that can be used to instantiate objects. This is handled by the `dbt-setup-runtime-environment` script which was placed in `MyTopDir` when you ran dbt-create.sh; all you need to do is the following:
 ```
 dbt-setup-runtime-environment
 ```
 
 Note that if you add a new repo to your development area, after building your new code you'll need to run the script again. 
 
-Once the runtime environment is set, just run the application you need. listrev, however, has no applications; it's just a DAQ module plugin which get added to CET_PLUGIN_PATH.  
+Once the runtime environment is set, just run the application you need. listrev, however, has no applications; it's just a DAQ module plugin which get added to `CET_PLUGIN_PATH`.  
 
-We're now going to go through a demo in which we'll use a DAQ module from listrev called RandomDataListGenerator to generate vectors of random numbers and then reverse them with listrev's ListReverser module.  
+We're now going to go through a demo in which we'll use a DAQ module from listrev called `RandomDataListGenerator` to generate vectors of random numbers and then reverse them with listrev's ListReverser module.  
 
 One of the packages that's part of the standard DUNE DAQ package suite which gets set up when you run `dbt-setup-build-environment` is cmdlib. This package comes with a basic implementation that is capable of sending available command objects from a pre-loaded file, by typing their command IDs to standard input. This command facility is useful for local, test oriented use-cases. In the same runtime area, launch the application like this:
 ```
@@ -184,7 +184,7 @@ For a more realistic use-case where you can send commands to the application fro
 ```sh
 daq_application --commandFacility rest://localhost:12345
 ```
-To control it, let's open up a second terminal, set up the daq-buildtools' dbt-setup-env.sh script as you did in the first terminal, and start sending daq_application commands:
+To control it, let's open up a second terminal, set up the daq-buildtools' dbt-setup-env.sh script as you did in the first terminal, and start sending `daq_application` commands:
 ```sh
 cd MyTopDir
 dbt-setup-runtime-environment
@@ -199,7 +199,7 @@ Interactive mode. Type the ID of the next command to send, or type 'end' to fini
 Available commands: [u'init', u'conf', u'start', u'stop']
 Press enter a command to send next: 
 ```
-And you can again type `init`, etc. _but_ enclosed in quotes this time. Also unlike previously, now you'll want to look in the other terminal running daq_application to see it responding to the commands. As before, Ctrl-c will exit you out of these applications. 
+And you can again type `init`, etc. _but_ enclosed in quotes this time. Also unlike previously, now you'll want to look in the other terminal running `daq_application` to see it responding to the commands. As before, Ctrl-c will exit you out of these applications. 
 
 <details><summary>daq_application Command Line Arguments</summary>
 
