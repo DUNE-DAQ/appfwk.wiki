@@ -11,7 +11,7 @@ Each cloned daq-buildtools can serve as many work areas as the developer wishes.
 
 The repository can simply be cloned via
 ```bash
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b dunedaq-v2.2.0
 ```
 This step doesn't have to be run more than once per daq-buildtools version. 
 
@@ -51,7 +51,7 @@ MyTopDir
 For the purposes of instruction, let's build the `listrev` package. Downloading it is simple:
 ```
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/listrev.git -b v2.0.1
+git clone https://github.com/DUNE-DAQ/listrev.git -b dunedaq-v2.2.0
 cd ..
 ```
 Note the assumption above is that you aren't developing listrev; if you were, then you'd want to replace `-b dunedaq-v2.2.0` with `-b <branch you want to work on>`.
