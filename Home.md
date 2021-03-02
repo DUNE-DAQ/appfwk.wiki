@@ -6,7 +6,7 @@ This wiki lives in the **appfwk** but it supposed to serve as a guideline for al
 
 Links below which contain "under vX.Y.Z" deal strictly with packages as they were versioned "vX.Y.Z", X, Y and Z all integers. Without an "under vX.Y.Z", it should be assumed that the instructions cover the behavior of the latest commits to software packages in question. 
 
-**Developers are encouraged to follow the instructions for the most recent frozen releases (dunedaq-v2.2.0 as of Jan-15-2021)** 
+**Developers are encouraged to follow the instructions for the most recent frozen releases (dunedaq-v2.3.0 as of Mar-2-2021)** 
 
 ## User Documentation
 
