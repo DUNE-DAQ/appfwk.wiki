@@ -1,31 +1,8 @@
-**_JCF, Jan-15-2021: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions which assume the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v2.1.0_**
+**_JCF, Mar-2-2021: You don't want to be here unless you're actively developing the build system (daq-buildtools) itself - as opposed to a DUNE DAQ package which is designed to work within the build system. Instead, you want to follow the instructions which assume the most recent frozen daq-buildtools release: https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v2.3.0_**
 
 ## Setting up a development area
 
 To create a new package, you'll want to install a DUNE-DAQ development environment and then create a new CMake project for the package. How to install and build the DUNE-DAQ development environment is described [[here|Compiling-and-running]].
-
-
-## A package's subdirectory structure
-
-To learn a bit more about how to structure your package so that it can be incorporated into the DUNE DAQ software suite, we'll play with a contrived package called "toylibrary". It's actually contained within a subdirectory of the daq-cmake repo; however, in order to be able to build toylibrary we'll want to copy it into the `./sourcecode` directory so the build system can work with it. Assuming you're already in the base directory, do the following: 
-```
-git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
-mv daq-cmake/toylibrary sourcecode
-rm -rf daq-cmake
-```
-You can now build it using the normal commands:
-```
-dbt-setup-build-environment  # Assumption is you've already sourced daq-buildtools' dbt-setup-env.sh
-dbt-build.sh --install
-```
-In terms of its actual functionality, it's pretty useless (it contains a class which can wrap an integer, and another class which can print that wrapped integer). However, its functionality is beside the point; toylibrary contains many features which DUNE DAQ packages have in common, in particular DUNE DAQ packages which provide a library other developers want to link against. For starters, take a look at the subdirectories, `ls sourcecode/toylibrary`:
-
-* *src*: contains the source files meant to be built into the package's shared object library/libraries
-* *include*: contains the headers users of your package should #include
-* *unittest*: contains the [unit tests](https://en.wikipedia.org/wiki/Unit_testing) you write to ensure that your individual classes, functions, etc. behave as expected
-* *test*: contains any applications or plugins you've written for the purpose of [integration testing](https://en.wikipedia.org/wiki/Integration_testing) - ensuring that your software components interact as expected
-
-If your package contains applications intended not for testing but for the end user, you'd put the code for it in a subdirectory called *apps*. toylibrary doesn't have this type of application, but, e.g., the appfwk package does. Similarly, plugins not intended for testing but for the end user would go in *plugins*. 
 
 ## Coding rules
 
@@ -33,7 +10,7 @@ Along with having a standard directory structure, the C++ code itself in toylibr
 
 ## Your project's CMakeLists.txt file
 
-Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package (not to be confused with the base directory of the overall development area). To learn a bit about what that CMakeLists.txt file should look like, let's take a look at `sourcecode/toylibrary/CMakeLists.txt`. Because CMake is widely used and extensively documented online, this documentation will primarily focus on DUNE-specific CMake functions. The full documentation of the DUNE-specific CMake functions for users can be found as comments in the body of the CMake module which contains them (see https://github.com/DUNE-DAQ/daq-cmake/blob/develop/cmake/DAQ.cmake. Depending on your learning style, however, you may find it easier to start learning about some of what these functions are capable of by reading on in this wiki. 
+Every DUNE DAQ package should have one and only one CMakeLists.txt file, in the base directory of the package (not to be confused with the base directory of the overall development area). To learn a bit about what that CMakeLists.txt file should look like, get a clone of the daq-cmake repo (`git clone https://github.com/DUNE-DAQ/daq-cmake.git`) and let's take a look at `toylibrary/CMakeLists.txt`. Because CMake is widely used and extensively documented online, this documentation will primarily focus on DUNE-specific CMake functions. The full documentation of the DUNE-specific CMake functions for users can be found as comments in the body of the CMake module which contains them (see https://github.com/DUNE-DAQ/daq-cmake/blob/develop/cmake/DAQ.cmake). Depending on your learning style, however, you may find it easier to start learning about some of what these functions are capable of by reading on in this wiki. 
 
 At the top of CMakeLists.txt: before doing anything else, we want to define the minimum version of CMake used (currently 3.12, which supports [modern CMake style](https://cliutils.gitlab.io/modern-cmake/)) as well as the name and version of the project. Concerning the version: it may not literally be the case that the code you're working with is exactly the same as the version-in-question's release code, because you may be on a feature branch, or there may have been commits to the develop branch since the last release. 
 ```
@@ -50,7 +27,7 @@ The next step is to call a macro from the `DAQ` module which sets up a standard 
 ```
 daq_setup_environment()
 ```
-To get specific, daq_setup_environment() will do the following:
+Among other things daq_setup_environment() will do the following:
 * Enforce the use of standard, extension-free C++17
 * Ensure all code within the project can find the project's public headers
 * Allow our linter scripts to work with the code 
@@ -122,7 +99,7 @@ include(CMakeFindDependencyMacro)
 ```
 The only part of this file you need to worry about is the "Insert find_dependency()..." comment. In place of this comment, you'll want to call CMake's `find_dependency` function (details [here](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)) for each package that mypackage depends on; this ensures that developers who call `find_package(mypackage)` don't need to have explicit `find_package` calls on these dependencies.
 
-You can see a simple example of this kind of file with `./sourcecode/toylibrary/cmake/toylibraryConfig.cmake.in`.
+You can see a simple example of this kind of file with `toylibrary/cmake/toylibraryConfig.cmake.in`.
 
 Once you've edited this file as described, from the base of your development area you can then run 
 ```
