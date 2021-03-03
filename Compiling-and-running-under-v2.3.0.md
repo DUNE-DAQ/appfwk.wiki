@@ -58,7 +58,7 @@ Note the assumption above is that you aren't developing listrev; if you were, th
 
 ## Adding extra UPS products and product pools
 
-_n.b. Some packages which were available through ups setup for dunedaq-v2.2.0, such as dfmessages, need to be built off their repo for dunedaq-v2.3.0_
+_n.b. Some packages which were available through ups setup for dunedaq-v2.2.0, such as dfmessages, need to be built off their repo for dunedaq-v2.3.0. Also be aware that often sets of repos in the work area will only build together if the right set of branches for those repos is chosen; contact your group or look at the minidaqapp wiki for further details_)
 
 Sometimes it is necessary to tweak the baseline list of UPS products or even UPS product pools to add extra dependencies. 
 This can be easily done by editing the `dbt-settings` file copied over from daq-buildtools by `dbt-create.sh` and adding the new entries to `dune_products_dirs`  and `dune_daqpackages` as needed. See "/example/of/additional/user/declared/product/pool" and "package_declared_by_user v1_2_3 e19:prof" in the example of an edited `dbt-settings` file, below:
