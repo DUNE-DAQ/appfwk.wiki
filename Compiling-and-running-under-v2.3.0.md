@@ -175,7 +175,8 @@ We're now going to go through a demo in which we'll use a DAQ module from listre
 
 One of the packages that's part of the standard DUNE DAQ package suite which gets set up when you run `dbt-setup-build-environment` is cmdlib. This package comes with a basic implementation that is capable of sending available command objects from a pre-loaded file, by typing their command IDs to standard input. This command facility is useful for local, test oriented use-cases. In the same runtime area, launch the application like this:
 ```
-daq_application -n <some name for the application instance> -c stdin://sourcecode/listrev/test/list-reversal-app.json
+python -m listrev.app_confgen
+daq_application -n <some name for the application instance> -c stdin://listrev-app.json
 ```
 and (keeping in mind that you'll want to scroll the contents below horizontally to see the full output) you'll see something like
 ```
