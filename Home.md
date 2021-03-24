@@ -1,3 +1,8 @@
+
+_JCF, Mar-24-2021: documentation for DUNE DAQ release dunedaq-v2.4.0 can be found [here](https://dune-daq-sw.readthedocs.io/en/latest/). Only use this wiki for dunedaq-v2.3.0 and earlier_
+
+--------
+
 Welcome to the Dune DAQ wiki!
 
 This area can be used as a collaborative working area for documentation that has not yet been finalized. Once the task force has agreed to adopt a document, it should be placed in the repository, and the links here should be updated accordingly.
