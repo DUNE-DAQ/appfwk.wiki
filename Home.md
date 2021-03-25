@@ -1,5 +1,5 @@
 
-_JCF, Mar-24-2021: documentation for DUNE DAQ release dunedaq-v2.4.0 can be found [here](https://dune-daq-sw.readthedocs.io/en/latest/). Only use this wiki for dunedaq-v2.3.0 and earlier_
+_**JCF, Mar-24-2021: documentation for DUNE DAQ release dunedaq-v2.4.0 can be found [here](https://dune-daq-sw.readthedocs.io/en/latest/). Only use this wiki for dunedaq-v2.3.0 and earlier**_
 
 --------
 
