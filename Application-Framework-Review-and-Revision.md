@@ -36,7 +36,6 @@ Here, "application framework" refers to common code and utilities that are share
 ## Explicity Out-Of-Scope
 
 * nd*, fd*
-* rcif
 
 # Review Targets
 
