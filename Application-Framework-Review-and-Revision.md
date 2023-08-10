@@ -44,9 +44,9 @@ Here, "application framework" refers to common code and utilities that are share
 * Code Style
 * Linting (e.g. clang-tidy)
 * Documentation
-** Comments
-** User Guides
-** API Documentation
+  * Comments
+  * User Guides
+  * API Documentation
 
 ## Software Design
 
