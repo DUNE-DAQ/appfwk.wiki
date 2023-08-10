@@ -26,14 +26,16 @@ Here, "application framework" refers to common code and utilities that are share
 
 # Packages
 
-## Explicitly In-Scope
+## Entirely In-Scope
 
 * appfwk
 * ipm
 * iomanager
 * utilities
 
-## Explicity Out-Of-Scope
+## Partially In-Scope (Along with specific in-scope classes/subdirectories)
+
+## Entirely Out-Of-Scope
 
 * nd*, fd*
 
