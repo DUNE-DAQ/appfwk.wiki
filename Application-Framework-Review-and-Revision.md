@@ -52,6 +52,7 @@ Here, "application framework" refers to common code and utilities that are share
 
 ## Software Design
 
+* Code organization
 * Use of of consistent design patterns
 * Code maintainability across packages
 * Clarity of purpose
