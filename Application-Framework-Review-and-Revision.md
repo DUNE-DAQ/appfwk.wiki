@@ -50,6 +50,11 @@ Here, "application framework" refers to common code and utilities that are share
   * User Guides
   * API Documentation
 
+## Quality Assurance
+
+* Unit Test Coverage
+* Integration tests
+
 ## Software Design
 
 * Code organization
