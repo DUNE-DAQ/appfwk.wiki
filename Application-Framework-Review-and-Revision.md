@@ -16,7 +16,11 @@ Here, "application framework" refers to common code and utilities that are share
 ## Utilities
 
 * Name resolution
-* Operational Monitoring Interface
+* Operational Monitoring Interface. Three items need to change in the near future and will require review. 
+   1. `get_info` might change to reflect the use of a new protobuf schema for operational monitoring
+   2. We need to develop a new interface that is able to push_info. This has to be done in a way that creates consistent source_id structure with respect to the standard `get_info`. 
+   3. ERS objects are not aware of the DAQModule that generated them. Is it possible to find a way for anything in the appfwk to obtain the name of the DAQModule that created it? 
+
 * Command Interface
 
 ## Common Implementations
