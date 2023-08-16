@@ -38,6 +38,10 @@ Here, "application framework" refers to common code and utilities that are share
 * utilities
 
 ## Partially In-Scope (Along with specific in-scope classes/subdirectories)
+* opmonlib
+* ers
+* erskafka
+* kafkaopmon
 
 ## Entirely Out-Of-Scope
 
