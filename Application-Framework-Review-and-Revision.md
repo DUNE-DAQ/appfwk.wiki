@@ -10,6 +10,7 @@ Here, "application framework" refers to common code and utilities that are share
 
 * DAQ Applications
 * DAQ Modules
+* Services
 * Connections between DAQ Modules
 * Instantiation and Initialization
 
