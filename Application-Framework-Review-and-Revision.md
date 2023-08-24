@@ -49,6 +49,24 @@ Here, "application framework" refers to common code and utilities that are share
 
 # Review Targets
 
+## Framework Architecture
+* Class structure
+* APIs
+* Interactions
+
+## Software Design
+
+* Code organization
+* Use of consistent design patterns
+* Code maintainability across packages
+* Clarity of purpose
+* Encapsulation
+
+## Quality Assurance
+
+* Unit Test Coverage
+* Integration tests
+
 ## Technical Debt
 
 * Code Style
@@ -59,15 +77,5 @@ Here, "application framework" refers to common code and utilities that are share
   * User Guides
   * API Documentation
 
-## Quality Assurance
 
-* Unit Test Coverage
-* Integration tests
 
-## Software Design
-
-* Code organization
-* Use of of consistent design patterns
-* Code maintainability across packages
-* Clarity of purpose
-* Encapsulation
