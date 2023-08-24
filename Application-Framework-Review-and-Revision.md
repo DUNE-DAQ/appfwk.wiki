@@ -23,6 +23,8 @@ Here, "application framework" refers to common code and utilities that are share
    3. ERS objects are not aware of the DAQModule that generated them. Is it possible to find a way for anything in the appfwk to obtain the name of the DAQModule that created it? 
 
 * Command Interface
+* Serialization
+    1. address DUNE_DAQ_SERIALIZABLE ambiguity/non-uniqueness/failure modes
 
 ## Common Implementations
 
