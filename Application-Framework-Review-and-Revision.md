@@ -28,7 +28,7 @@ Here, "application framework" refers to common code and utilities that are share
 
 * Command Interface
 * Serialization
-    1. address DUNE_DAQ_SERIALIZABLE ambiguity/non-uniqueness/failure modes
+    1. Review use of serializable declaration (`DUNE_DAQ_SERIALIZABLE`) potentially addressing ambiguity/non-uniqueness/failure modes
 
 ## Common Implementations
 
