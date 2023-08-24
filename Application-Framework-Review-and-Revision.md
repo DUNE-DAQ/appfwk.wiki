@@ -11,7 +11,11 @@ Here, "application framework" refers to common code and utilities that are share
 * DAQ Applications
 * DAQ Modules
 * Services
+   1. Role, definition, interaction with modules, implementation guidelines
+   2. New services (e.g. REST interface for on-demand monitoring info)
 * Connections between DAQ Modules
+   1. IOManager interfaces
+   2. Encapsulation within module
 * Instantiation and Initialization
 
 ## Utilities
